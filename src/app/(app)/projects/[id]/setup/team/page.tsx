@@ -2,8 +2,10 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { Banner, PageFallback } from "@/components/banner";
-import { ProjectSetupHeader } from "@/components/project-setup-header";
+import { ProjectSetupHeader, isSetupComplete } from "@/components/project-setup-header";
+import { leaveFinishedSetup } from "@/lib/setup-redirect";
 import { EmployeeAvatar } from "@/components/employee-avatar";
+import { CancelEditLink } from "@/components/setup-summary";
 import { addProjectMemberAction } from "@/app/actions/project-setup";
 import { formatDateTime, readMessage } from "@/lib/format";
 import { canManageProject } from "@/lib/permissions";
@@ -47,9 +49,11 @@ async function TeamTab({
     getProjectTeam(id),
   ]);
   if (!project) notFound();
+  if (isSetupComplete(project) && query.edit !== "1") leaveFinishedSetup(id, query);
 
   const flash = readMessage(query);
   const canEdit = canManageProject(user, project);
+  const editing = canEdit && (query.edit === "1" || roster.members.length <= 1);
 
   return (
     <>
@@ -57,10 +61,10 @@ async function TeamTab({
       <ProjectSetupHeader project={project} />
 
       <section className="card stack" style={{ gap: "1rem", maxWidth: "820px" }}>
-        <h3 style={{ margin: 0, fontSize: "1.4rem" }}>Project members</h3>
-        <p className="hint">Choose employees from one list. Team assignments are not required.</p>
+        <h2 style={{ margin: 0 }}>Project members</h2>
+        {editing ? <p className="hint">Choose employees from one list. Team assignments are not required.</p> : null}
 
-        {canEdit ? (
+        {editing ? (
           <form action={addProjectMemberAction} className="row" style={{ gap: "0.6rem" }}>
             <input type="hidden" name="projectId" value={id} />
             <label htmlFor="project-member" className="sr-only">Choose a project member</label>
@@ -116,6 +120,9 @@ async function TeamTab({
             </table>
           </div>
         ) : <p className="hint">No project members have been added.</p>}
+        {editing && roster.members.length > 1 ? (
+          <div className="form-actions"><CancelEditLink href={`/projects/${id}/setup/team`} /></div>
+        ) : null}
       </section>
     </>
   );

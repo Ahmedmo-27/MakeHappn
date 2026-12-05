@@ -35,7 +35,6 @@ export async function saveProjectSetupAction(formData: FormData): Promise<void> 
     await getCurrentUser();
     await updateProjectSetup(projectId, {
       brief: field(formData, "brief"),
-      creativeLeadId: field(formData, "creativeLeadId") || null,
       scopeItems: fieldList(formData, "scopeItems"),
     });
     refresh();

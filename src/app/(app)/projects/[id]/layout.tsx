@@ -3,17 +3,17 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { PageFallback } from "@/components/banner";
-import { ProjectTabs } from "@/components/project-tabs";
+import { ModuleTabs } from "@/components/module-tabs";
+import { EditProjectButton } from "@/components/project-edit-button";
+import { isSetupComplete } from "@/components/project-setup-header";
 import { orEmpty } from "@/lib/db";
 import { canManageProject, canViewFinancials, canViewProject } from "@/lib/permissions";
 import { getCurrentUser } from "@/lib/session";
 import { getProjectById } from "@/services/projects";
 import {
-  STAGE_LABELS,
-  PROJECT_STATUS_LABELS,
+  PROJECT_PROPOSAL_STATUS_LABELS,
   STUDIO_PRODUCT_LABELS,
-  PROJECT_STAGES,
-  type ProjectStage,
+  type ProjectProposalStatus,
 } from "@/lib/domain";
 
 export default function ProjectLayout({
@@ -47,11 +47,14 @@ async function ProjectFrame({
   const client = project.clientId as unknown as { name?: string; brandName?: string } | null;
   const lead = project.projectLeadId as unknown as { _id?: unknown; name?: string; title?: string } | null;
   const clientName = client?.brandName || client?.name || "Client";
-  const stageInfo = STAGE_LABELS[project.stage];
-  const currentStageIndex = PROJECT_STAGES.indexOf(project.stage);
-
-  const canViewCommercials = canViewFinancials(user, project);
   const canEdit = canManageProject(user, project);
+  const canSeeProposal = canViewFinancials(user, project);
+  const proposalStatus = (project.proposalStatus ?? null) as ProjectProposalStatus | null;
+  const sectionTabs = [
+    { href: `/projects/${id}/setup`, label: "Setup" },
+    ...(canSeeProposal ? [{ href: `/projects/${id}/proposal`, label: "Proposal" }] : []),
+    { href: `/projects/${id}/board`, label: "Tasks" },
+  ];
 
   return (
     <div className="page page-wide">
@@ -59,7 +62,7 @@ async function ProjectFrame({
         <p className="kicker" style={{ margin: 0 }}>
           <Link href="/projects">← All Projects</Link>
         </p>
-        <span style={{ fontWeight: 700, fontSize: "0.85rem", letterSpacing: "0.05em", color: "var(--accent)" }}>
+        <span style={{ fontWeight: 600, fontSize: "var(--text-sm)", color: "var(--muted)", fontFamily: "var(--font-data)" }}>
           {project.code}
         </span>
       </div>
@@ -68,21 +71,9 @@ async function ProjectFrame({
         <div>
           <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", flexWrap: "wrap", marginBottom: "0.25rem" }}>
             <h1 className="title-compact" style={{ margin: 0 }}>{project.name}</h1>
-            <span className={`status status-${project.status}`}>
-              {PROJECT_STATUS_LABELS[project.status]}
-            </span>
-            <span
-              style={{
-                fontSize: "0.75rem",
-                fontWeight: 600,
-                padding: "0.2rem 0.5rem",
-                borderRadius: "999px",
-                background: project.health === "at_risk" ? "var(--danger-soft)" : project.health === "blocked" ? "var(--danger-soft)" : "var(--good-soft)",
-                color: project.health === "at_risk" ? "var(--danger)" : project.health === "blocked" ? "var(--danger)" : "var(--good)",
-              }}
-            >
-              {project.health.replace("_", " ").toUpperCase()}
-            </span>
+            {canSeeProposal && proposalStatus ? (
+              <span className="badge badge-info">Proposal: {PROJECT_PROPOSAL_STATUS_LABELS[proposalStatus]}</span>
+            ) : null}
           </div>
 
           <p className="lede" style={{ margin: "0.25rem 0" }}>
@@ -97,43 +88,10 @@ async function ProjectFrame({
             ))}
           </div>
         </div>
-        {canEdit ? (
-          <Link className="btn btn-ghost" href={`/projects/${id}/edit`}>
-            Edit project
-          </Link>
-        ) : null}
+        {canEdit ? <EditProjectButton projectId={id} setupComplete={isSetupComplete(project)} /> : null}
       </header>
 
-      {/* 11-Stage Pipeline Visual Tracker. Not a .card: cards invert ink to black, and this strip sits on the black canvas. */}
-      <div className="stage-pipeline">
-        <div className="stage-pipeline-meta">
-          <span className="stage-pipeline-name">
-            STAGE {stageInfo.number}: {stageInfo.title.toUpperCase()}
-          </span>
-          <span className="stage-pipeline-phase">
-            Macro Phase: <strong>{stageInfo.macroPhase}</strong>
-          </span>
-        </div>
-
-        <div className="stage-track" role="img" aria-label={`Stage ${stageInfo.number}: ${stageInfo.title}`}>
-          {PROJECT_STAGES.map((st, idx) => {
-            const isCompleted = idx < currentStageIndex;
-            const isCurrent = idx === currentStageIndex;
-            const isBypassed = project.bypassedStages?.includes(st as ProjectStage);
-            const state = isBypassed ? " skipped" : isCompleted ? " done" : isCurrent ? " current" : "";
-
-            return (
-              <span
-                key={st}
-                className={`seg${state}`}
-                title={`Stage ${STAGE_LABELS[st].number}: ${STAGE_LABELS[st].short}${isBypassed ? " (Bypassed)" : ""}`}
-              />
-            );
-          })}
-        </div>
-      </div>
-
-      <ProjectTabs projectId={id} canViewCommercials={canViewCommercials} />
+      {sectionTabs.length > 1 ? <ModuleTabs tabs={sectionTabs} ariaLabel="Project sections" style={{ marginTop: 0 }} /> : null}
 
       <Suspense fallback={<PageFallback label="Loading tab content" />}>
         {children}

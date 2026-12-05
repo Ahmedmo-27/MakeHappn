@@ -11,6 +11,23 @@ export function fieldList(formData: FormData, name: string): string[] {
     .filter(Boolean);
 }
 
+/** One "Label | https://link" per line. */
+export function parseReferenceLinks(text: string): Array<{ label: string; url: string }> {
+  return text.split(/\r?\n/).filter((line) => line.trim()).map((line) => {
+    const separator = line.indexOf("|");
+    if (separator < 1) throw new Error("Use Label | https://link for each reference");
+    return { label: line.slice(0, separator).trim(), url: line.slice(separator + 1).trim() };
+  });
+}
+
+/** Whole working days, or null when the field is empty. */
+export function parseLeadTime(value: string): number | null {
+  if (!value) return null;
+  const days = Number(value);
+  if (!Number.isInteger(days) || days < 0) throw new Error("Lead time must be a whole number of working days");
+  return days;
+}
+
 export function escapeRegex(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }

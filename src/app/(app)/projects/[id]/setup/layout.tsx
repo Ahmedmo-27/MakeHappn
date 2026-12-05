@@ -1,4 +1,7 @@
-import { ModuleTabs } from "@/components/module-tabs";
+import { SetupSteps } from "@/components/setup-steps";
+import { isSetupComplete } from "@/components/project-setup-header";
+import { orEmpty } from "@/lib/db";
+import { getProjectById } from "@/services/projects";
 
 export default async function ProjectSetupLayout({
   children,
@@ -8,6 +11,7 @@ export default async function ProjectSetupLayout({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
+  const project = await orEmpty(() => getProjectById(id), null);
   const tabs = [
     { href: `/projects/${id}/setup`, label: "1 · Overview & Scope", exact: true },
     { href: `/projects/${id}/setup/team`, label: "2 · Team" },
@@ -17,7 +21,7 @@ export default async function ProjectSetupLayout({
 
   return (
     <div className="stack" style={{ gap: "1.25rem" }}>
-      <ModuleTabs tabs={tabs} ariaLabel="Project setup steps" />
+      <SetupSteps tabs={tabs} complete={Boolean(project && isSetupComplete(project))} />
       {children}
     </div>
   );

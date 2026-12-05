@@ -1,15 +1,28 @@
 import Link from "next/link";
 import { connection } from "next/server";
 import { Banner } from "@/components/banner";
+import { AutoSubmitSelect } from "@/components/auto-submit-select";
 import { SubmitButton } from "@/components/submit-button";
+import { Avatar, DueChip, PriorityMark, StatusPill, nextAction, readableTaskTitle } from "@/components/tasks/task-ui";
 import { DATA_OFFLINE, orEmpty } from "@/lib/db";
-import { formatDate, readMessage } from "@/lib/format";
-import { STATUS_LABEL } from "@/lib/domain";
+import { utcToday, readMessage } from "@/lib/format";
 import { getCurrentUser } from "@/lib/session";
-import { createLeaveFormAction, linkDependencyFormAction } from "@/app/actions/studio-ops";
-import { rosterForOps, studioTasks } from "@/services/studio-ops";
+import { createLeaveFormAction } from "@/app/actions/studio-ops";
+import { quickTaskStatusAction } from "@/app/actions/task-workspace";
+import { rosterForOps, studioTasks, type StudioTask } from "@/services/studio-ops";
 
 export type TaskWorkbenchView = "mine" | "team" | "week" | "overdue";
+
+const VIEW_PATH: Record<TaskWorkbenchView, string> = {
+  mine: "/tasks",
+  team: "/tasks/team",
+  week: "/tasks/week",
+  overdue: "/tasks/overdue",
+};
+const FOCUSES = ["overdue", "soon", "review"] as const;
+type Focus = (typeof FOCUSES)[number];
+const PRIORITY_RANK: Record<string, number> = { urgent: 0, high: 1, medium: 2, low: 3 };
+const DAY = 86_400_000;
 
 function idOf(value: unknown) {
   if (value && typeof value === "object" && "_id" in value) return String((value as { _id: unknown })._id);
@@ -30,108 +43,220 @@ export async function TaskWorkbench({
   const roster = loaded?.[1] ?? [];
   const flash = readMessage(params);
   const now = new Date();
-  const weekEnd = new Date(now);
-  weekEnd.setDate(now.getDate() + 7);
-  const soon = new Date(now);
-  soon.setDate(now.getDate() + 3);
+  const today = utcToday(now).getTime();
+  const dayOf = (task: StudioTask) => (task.dueDate ? utcToday(new Date(task.dueDate)).getTime() : null);
+  const isOverdue = (task: StudioTask) => task.status !== "done" && dayOf(task) !== null && dayOf(task)! < today;
+  const isSoon = (task: StudioTask) =>
+    task.status !== "done" && dayOf(task) !== null && dayOf(task)! >= today && dayOf(task)! <= today + 3 * DAY;
+  const isReview = (task: StudioTask) => task.status === "in_review";
+  const focusTests: Record<Focus, (task: StudioTask) => boolean> = { overdue: isOverdue, soon: isSoon, review: isReview };
 
   const mine = (owner: unknown) => idOf(owner) === user.id;
   const open = tasks.filter((task) => task.status !== "done");
-  const filtered = open.filter((task) => {
+  const includeCompleted = view !== "overdue" && params.completed === "yes";
+  const projectId = typeof params.project === "string" ? params.project : "";
+  const ownerId = typeof params.owner === "string" ? params.owner : "";
+  const focus = FOCUSES.find((item) => item === params.focus);
+
+  const inView = (includeCompleted ? tasks : open).filter((task) => {
     if (view === "team") return true;
-    if (view === "overdue") return task.dueDate && new Date(task.dueDate) < now;
-    if (view === "week") return task.dueDate && new Date(task.dueDate) <= weekEnd;
+    if (view === "overdue") return isOverdue(task);
+    if (view === "week") return dayOf(task) !== null && dayOf(task)! <= today + 7 * DAY;
     return mine(task.accountableOwnerId);
   });
-  const reminders = open.filter(
-    (task) => mine(task.accountableOwnerId) && task.dueDate && new Date(task.dueDate) >= now && new Date(task.dueDate) <= soon,
+  const base = inView.filter((task) =>
+    (!projectId || task.projectId?._id === projectId) &&
+    (!ownerId || task.accountableOwnerId?._id === ownerId),
   );
+  const visible = focus ? base.filter(focusTests[focus]) : base;
+  const counts = {
+    all: base.length,
+    overdue: base.filter(isOverdue).length,
+    soon: base.filter(isSoon).length,
+    review: base.filter(isReview).length,
+  };
   const doneThisWeek = tasks.filter(
-    (task) => task.status === "done" && task.updatedAt && new Date(task.updatedAt) >= new Date(now.getTime() - 7 * 86400000),
-  );
+    (task) => task.status === "done" && task.updatedAt && new Date(task.updatedAt).getTime() >= now.getTime() - 7 * DAY,
+  ).length;
+
+  function href(next: Partial<Record<"focus" | "completed" | "project" | "owner", string>> = {}) {
+    const merged = { focus: focus ?? "", completed: includeCompleted ? "yes" : "", project: projectId, owner: ownerId, ...next };
+    const query = new URLSearchParams(Object.entries(merged).filter(([, value]) => value)).toString();
+    return query ? `${VIEW_PATH[view]}?${query}` : VIEW_PATH[view];
+  }
+  const filtered = Boolean(focus || projectId || ownerId);
 
   const load = roster.map((person) => {
     const owned = open.filter((task) => idOf(task.accountableOwnerId) === String(person._id));
     const hours = person.weeklyCapacityHours || 40;
     return { person, count: owned.length, hours, pressure: Math.round((owned.length * 4 / hours) * 100) };
-  });
+  }).sort((a, b) => b.pressure - a.pressure);
 
   const isOwner = user.role === "owner";
+  const projects = new Map(
+    tasks.flatMap((task) => task.projectId ? [[task.projectId._id, task.projectId] as const] : []),
+  );
+  const owners = new Map(
+    tasks.flatMap((task) => task.accountableOwnerId ? [[task.accountableOwnerId._id, task.accountableOwnerId] as const] : []),
+  );
+
+  const urgency = (task: StudioTask) => [
+    task.status === "done" ? 1 : 0,
+    isOverdue(task) ? 0 : 1,
+    dayOf(task) ?? Number.MAX_SAFE_INTEGER,
+    PRIORITY_RANK[task.priority] ?? 2,
+  ];
+  const compareUrgency = (a: StudioTask, b: StudioTask) => {
+    const left = urgency(a);
+    const right = urgency(b);
+    for (let index = 0; index < left.length; index += 1) {
+      if (left[index] !== right[index]) return left[index] - right[index];
+    }
+    return 0;
+  };
+  const groups = new Map<string, { project: StudioTask["projectId"]; tasks: StudioTask[] }>();
+  for (const task of [...visible].sort(compareUrgency)) {
+    const key = task.projectId?._id ?? "unavailable";
+    const group = groups.get(key) ?? { project: task.projectId, tasks: [] };
+    group.tasks.push(task);
+    groups.set(key, group);
+  }
+  const orderedGroups = [...groups.entries()].sort(
+    ([, a], [, b]) => b.tasks.filter(isOverdue).length - a.tasks.filter(isOverdue).length,
+  );
+
+  const chips: Array<{ id: "" | Focus; label: string; count: number }> = [
+    { id: "", label: "All open", count: counts.all },
+    { id: "overdue", label: "Overdue", count: counts.overdue },
+    { id: "soon", label: "Due in 3 days", count: counts.soon },
+    { id: "review", label: "In review", count: counts.review },
+  ];
 
   return (
     <>
       <Banner error={flash.error ?? (loaded ? undefined : DATA_OFFLINE)} notice={flash.notice} />
-      <div className="kpi-grid">
-        <div className="kpi">
-          <span className="kpi-label">Open in this view</span>
-          <span className="kpi-value">{filtered.length}</span>
-        </div>
-        <div className="kpi">
-          <span className="kpi-label">Reminders, next 3 days</span>
-          <span className="kpi-value">{reminders.length}</span>
-        </div>
-        <div className="kpi is-good">
-          <span className="kpi-label">Completed in 7 days</span>
-          <span className="kpi-value">{doneThisWeek.length}</span>
-        </div>
+
+      <div className="tw-toolbar">
+        <nav className="tw-chips" aria-label="Quick filters">
+          {chips.map((chip) => {
+            const active = (focus ?? "") === chip.id;
+            const tone = chip.id === "overdue" && chip.count > 0 ? " is-danger" : "";
+            return (
+              <Link key={chip.id || "all"} href={href({ focus: chip.id })} className={`tw-chip-link${active ? " is-active" : ""}${tone}`} aria-current={active ? "true" : undefined}>
+                {chip.label}<b>{chip.count}</b>
+              </Link>
+            );
+          })}
+        </nav>
+        <p className="tw-toolbar-note">{doneThisWeek} completed in the last 7 days</p>
       </div>
 
       <div className="split">
-        <section className="panel">
-          <div className="section-head">
-            <h2>Work list</h2>
-          </div>
-          {filtered.length === 0 ? (
-            <p className="muted">Nothing in this view.</p>
+        <section className="stack task-project-list" aria-label="Tasks by project">
+          <form className="tw-filters" action={VIEW_PATH[view]}>
+            {focus ? <input type="hidden" name="focus" value={focus} /> : null}
+            {includeCompleted ? <input type="hidden" name="completed" value="yes" /> : null}
+            <AutoSubmitSelect className="select" name="project" defaultValue={projectId} aria-label="Filter by project">
+              <option value="">All projects</option>
+              {[...projects.values()].map((project) => (
+                <option key={project._id} value={project._id}>{project.code} · {project.name}</option>
+              ))}
+            </AutoSubmitSelect>
+            <AutoSubmitSelect className="select" name="owner" defaultValue={ownerId} aria-label="Filter by team member">
+              <option value="">All members</option>
+              {[...owners.values()].map((owner) => (
+                <option key={owner._id} value={owner._id}>{owner.name}{owner.title ? ` · ${owner.title}` : ""}</option>
+              ))}
+            </AutoSubmitSelect>
+            <noscript><button className="btn btn-ghost" type="submit">Apply</button></noscript>
+            {view !== "overdue" ? (
+              <Link className="tw-toggle" href={href({ completed: includeCompleted ? "" : "yes" })} aria-pressed={includeCompleted}>
+                {includeCompleted ? "Hide completed" : "Show completed"}
+              </Link>
+            ) : null}
+            {filtered ? <Link className="tw-clear" href={VIEW_PATH[view]}>Clear filters</Link> : null}
+          </form>
+
+          {visible.length === 0 ? (
+            <div className="tw-empty">
+              <span className="tw-empty-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+              </span>
+              {filtered ? (
+                <>
+                  <h2>No tasks match these filters</h2>
+                  <p>Try a different project or person, or clear the filters.</p>
+                  <p><Link className="btn btn-ghost" href={VIEW_PATH[view]}>Clear filters</Link></p>
+                </>
+              ) : view === "mine" ? (
+                <>
+                  <h2>You&apos;re all caught up</h2>
+                  <p>Nothing is assigned to you right now. When a project lead gives you a task, it will show up here.</p>
+                  <p className="tw-empty-actions">
+                    <Link className="btn btn-primary" href="/tasks/team">See team tasks</Link>
+                    <Link className="btn btn-ghost" href="/projects">Browse projects</Link>
+                  </p>
+                </>
+              ) : (
+                <>
+                  <h2>{view === "overdue" ? "Nothing is overdue" : "No tasks in this view"}</h2>
+                  <p>{view === "overdue" ? "Every task is on schedule. Nice work." : "Tasks appear here when they are due this week."}</p>
+                </>
+              )}
+            </div>
           ) : (
-            <ul className="attn-list">
-              {filtered.map((task) => {
-                const project = task.projectId as unknown as { _id?: unknown; code?: string; name?: string } | null;
-                const owner = task.accountableOwnerId as unknown as { name?: string } | null;
-                const deps = (task.dependsOnTaskIds ?? []) as unknown as Array<{ title?: string; status?: string } | string>;
-                const blocked = deps.some((dep) => typeof dep === "object" && dep.status && dep.status !== "done");
-                const overdue = task.dueDate && new Date(task.dueDate) < now && task.status !== "done";
-                return (
-                  <li key={String(task._id)}>
-                    <div className="card stack" style={{ gap: "0.45rem" }}>
-                      <div className="row">
-                        <strong>{task.title}</strong>
-                        <span className={overdue ? "badge badge-danger" : "badge"}>{STATUS_LABEL[task.status]}</span>
-                      </div>
-                      <p className="muted" style={{ margin: 0 }}>
-                        {owner?.name ?? "Unassigned"} · {task.priority} · {task.dueDate ? formatDate(task.dueDate) : "No deadline"}
-                        {project?._id ? ` · ${project.code}` : ""}
-                      </p>
-                      {blocked ? <p className="hint">Waiting on a dependency that is not done.</p> : null}
-                      {deps.length > 0 ? (
-                        <p className="hint">
-                          Depends on {deps.map((dep) => (typeof dep === "object" ? dep.title : "task")).filter(Boolean).join(", ")}
-                        </p>
-                      ) : null}
-                      <form action={linkDependencyFormAction} className="row" style={{ gap: "0.5rem", alignItems: "end" }}>
-                        <input type="hidden" name="taskId" value={String(task._id)} />
-                        <label className="field" style={{ flex: 1 }}>
-                          <span>Add dependency</span>
-                          <select className="select" name="dependsOnId" required>
-                            <option value="">Choose a task</option>
-                            {tasks
-                              .filter((other) => String(other._id) !== String(task._id))
-                              .slice(0, 40)
-                              .map((other) => (
-                                <option key={String(other._id)} value={String(other._id)}>
-                                  {other.title}
-                                </option>
-                              ))}
-                          </select>
-                        </label>
-                        <SubmitButton variant="ghost">Link</SubmitButton>
-                      </form>
-                      {project?._id ? <Link href={`/projects/${String(project._id)}/board`}>Open board</Link> : null}
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
+            orderedGroups.map(([key, group]) => {
+              const overdueCount = group.tasks.filter(isOverdue).length;
+              const openCount = group.tasks.filter((task) => task.status !== "done").length;
+              const doneCount = group.tasks.length - openCount;
+              return (
+                <details className="tw-group" key={key} open>
+                  <summary>
+                    <span className="tw-group-title">
+                      <span className="tw-group-code">{group.project?.code ?? "Project unavailable"}</span>
+                      <strong>{group.project?.name ?? "Unlinked tasks"}</strong>
+                    </span>
+                    <span className="tw-group-meta">
+                      {overdueCount > 0 ? <span className="tw-chip tw-chip-danger">{overdueCount} overdue</span> : null}
+                      <span className="tw-group-count">{openCount} open{doneCount ? ` · ${doneCount} done` : ""}</span>
+                    </span>
+                  </summary>
+                  {group.project ? (
+                    <p className="tw-group-links"><Link href={`/projects/${group.project._id}/board`}>Open project board →</Link></p>
+                  ) : null}
+                  <ul className="tw-rows">
+                    {group.tasks.map((task) => {
+                      const owner = task.accountableOwnerId;
+                      const action = mine(owner) ? nextAction(task.status) : null;
+                      return (
+                        <li key={String(task._id)} className={`tw-row${isOverdue(task) ? " is-overdue" : ""}${task.status === "done" ? " is-done" : ""}`}>
+                          <div className="tw-row-main">
+                            <Link className="tw-row-title" href={`/tasks/${task._id}`}>{readableTaskTitle(task.title)}</Link>
+                            <div className="tw-row-meta">
+                              <StatusPill status={task.status} />
+                              {task.priority === "urgent" || task.priority === "high" ? <PriorityMark priority={task.priority} /> : null}
+                              {view !== "mine" ? <span>{owner?.name ?? "Unassigned"}</span> : null}
+                            </div>
+                          </div>
+                          <div className="tw-row-side">
+                            <DueChip due={task.dueDate} status={task.status} />
+                            {view !== "mine" ? <Avatar name={owner?.name} title={owner?.title} decorative /> : null}
+                            {action ? (
+                              <form action={quickTaskStatusAction}>
+                                <input type="hidden" name="taskId" value={String(task._id)} />
+                                <input type="hidden" name="status" value={action.to} />
+                                <input type="hidden" name="returnTo" value={href()} />
+                                <SubmitButton variant="ghost" className="btn btn-ghost tw-quick">{action.label}</SubmitButton>
+                              </form>
+                            ) : null}
+                          </div>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </details>
+              );
+            })
           )}
         </section>
 
@@ -140,27 +265,30 @@ export async function TaskWorkbench({
             <div className="section-head">
               <h2>Weekly workload</h2>
             </div>
-            {load.map(({ person, count, hours, pressure }) => (
-              <div key={String(person._id)} className="row" style={{ marginBottom: "0.6rem" }}>
-                <span>{person.name}</span>
-                <span className="muted">
-                  {count} open · {hours}h capacity · {pressure}% loaded
-                </span>
-              </div>
-            ))}
+            <ul className="tw-load">
+              {load.map(({ person, count, hours, pressure }) => (
+                <li key={String(person._id)}>
+                  <div className="tw-load-head">
+                    <span>{person.name}</span>
+                    <span className="muted">{count} open · {pressure}%</span>
+                  </div>
+                  <div className="tw-meter" role="img" aria-label={`${person.name}: ${pressure}% of ${hours}h weekly capacity`}>
+                    <span className={pressure > 100 ? "is-over" : pressure > 75 ? "is-high" : ""} style={{ width: `${Math.min(pressure, 100)}%` }} />
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
-          <div className="card form-card">
+          <div className="panel">
             <h2>Leave</h2>
             {isOwner ? (
               <p className="muted" style={{ marginTop: 0 }}>
                 Review and manage leave on <Link href="/people/leave">Team leave</Link>.
               </p>
             ) : (
-              <>
-                <p className="hint" style={{ marginTop: 0 }}>
-                  Requests are reviewed under Team leave after you submit.
-                </p>
-                <form action={createLeaveFormAction} className="stack">
+              <details className="disclosure">
+                <summary>Request leave</summary>
+                <form action={createLeaveFormAction} className="stack" style={{ marginTop: "1rem" }}>
                   <input type="hidden" name="userId" value={user.id} />
                   <label className="field">
                     <span>From</span>
@@ -174,9 +302,10 @@ export async function TaskWorkbench({
                     <span>Reason</span>
                     <input className="input" name="reason" />
                   </label>
+                  <p className="hint">Requests are reviewed under Team leave after you submit.</p>
                   <SubmitButton>Send request</SubmitButton>
                 </form>
-              </>
+              </details>
             )}
           </div>
         </section>

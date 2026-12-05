@@ -13,6 +13,7 @@ import {
   type StudioCurrency,
 } from "@/lib/domain";
 import { Project, type IProject, type IProjectMilestone } from "@/models/Project";
+import { ProjectProposal } from "@/models/ProjectProposal";
 import { Activity } from "@/models/Activity";
 import { Task } from "@/models/Task";
 import { Deliverable } from "@/models/Deliverable";
@@ -218,23 +219,18 @@ export async function updateProject(projectId: string, input: UpdateProjectInput
   return project;
 }
 
-/** Overview & Scope tab: brief, creative lead, and the selected scope items. */
+/** Overview & Scope tab: brief and the selected scope items. */
 export async function updateProjectSetup(
   projectId: string,
   input: {
     brief?: string;
-    creativeLeadId?: string | null;
     scopeItems?: string[];
   },
 ) {
   await connectDB();
-  if (input.creativeLeadId && !Types.ObjectId.isValid(input.creativeLeadId)) {
-    throw new Error("Choose a valid creative lead");
-  }
 
   const update: Record<string, unknown> = {
     brief: input.brief?.trim() ?? "",
-    creativeLeadId: input.creativeLeadId ? new Types.ObjectId(input.creativeLeadId) : null,
     scopeItems: [...new Set(input.scopeItems ?? [])],
   };
   const project = await Project.findByIdAndUpdate(projectId, { $set: update }, { returnDocument: "after" });
@@ -425,12 +421,15 @@ export async function getProjectById(id: string) {
   await connectDB();
   if (!Types.ObjectId.isValid(id)) return null;
 
-  return Project.findById(id)
+  const project = await Project.findById(id)
     .populate("clientId", "name brandName contacts billingAddress")
     .populate("projectLeadId", "name email title role functionalRoles")
-    .populate("creativeLeadId", "name title")
     .populate("teamUserIds", "name email title role laneIds functionalRoles")
     .lean();
+  if (!project) return null;
+
+  const proposal = await ProjectProposal.findOne({ projectId: project._id }).select("status").lean();
+  return { ...project, proposalStatus: proposal?.status ?? null };
 }
 
 export async function listProjects(filter: {
@@ -661,7 +660,7 @@ export async function patchProjectFields(projectId: string, fields: Record<strin
     "projectType", "keyRequirements", "scopeIncluded", "scopeExcluded", "mainContactName",
     "leadSource", "paymentTerms", "contingencyAmount", "internalEffortHours", "externalCostEstimate",
     "depositReceived", "budgetApproved", "confirmationNotes", "fxRateToBase", "revisionFeeRevenue",
-    "revisionFeeCost", "revisionFeeDays", "creativeLeadId", "clientFeedback", "assetLinks", "qualityChecklist",
+    "revisionFeeCost", "revisionFeeDays", "clientFeedback", "assetLinks", "qualityChecklist",
   ];
   const update: Record<string, unknown> = {};
   for (const key of allowed) {

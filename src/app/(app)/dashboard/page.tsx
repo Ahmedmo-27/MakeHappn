@@ -139,11 +139,15 @@ async function DashboardOverview({
                 <p key={String(goal._id)}><strong>Q{goal.quarter} {goal.year}</strong> · {goal.title} · {goal.progress}% · {goal.target}</p>
               ))}
               <form action={createGoalFormAction} className="stack">
-                <label className="field"><span>Year</span><input className="input" name="year" type="number" defaultValue={now.getFullYear()} /></label>
-                <label className="field"><span>Quarter</span><input className="input" name="quarter" type="number" min="1" max="4" defaultValue={Math.floor(now.getMonth() / 3) + 1} /></label>
+                <div className="form-row form-row-2">
+                  <label className="field"><span>Year</span><input className="input" name="year" type="number" defaultValue={now.getFullYear()} /></label>
+                  <label className="field"><span>Quarter</span><input className="input" name="quarter" type="number" min="1" max="4" defaultValue={Math.floor(now.getMonth() / 3) + 1} /></label>
+                </div>
                 <label className="field"><span>Goal</span><input className="input" name="title" required /></label>
-                <label className="field"><span>Target</span><input className="input" name="target" /></label>
-                <label className="field"><span>Progress %</span><input className="input" name="progress" type="number" min="0" max="100" defaultValue={0} /></label>
+                <div className="form-row form-row-2">
+                  <label className="field"><span>Target</span><input className="input" name="target" /></label>
+                  <label className="field"><span>Progress %</span><input className="input" name="progress" type="number" min="0" max="100" defaultValue={0} /></label>
+                </div>
                 <SubmitButton>Save goal</SubmitButton>
               </form>
             </section>

@@ -2,11 +2,13 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { Banner, PageFallback } from "@/components/banner";
-import { ProjectSetupHeader } from "@/components/project-setup-header";
+import { ProjectSetupHeader, isSetupComplete } from "@/components/project-setup-header";
+import { leaveFinishedSetup } from "@/lib/setup-redirect";
 import { SubmitButton } from "@/components/submit-button";
 import { DatePickerInput } from "@/components/date-picker-input";
+import { CancelEditLink, SummaryCard, SummaryItem } from "@/components/setup-summary";
 import { saveProjectTimelineAction } from "@/app/actions/project-setup";
-import { readMessage, toDateInput } from "@/lib/format";
+import { formatDate, readMessage, toDateInput } from "@/lib/format";
 import { countWorkingDays } from "@/lib/project-timeline";
 import { canManageProject } from "@/lib/permissions";
 import { getCurrentUser } from "@/lib/session";
@@ -38,6 +40,7 @@ async function TimelineTab({
   const [{ id }, query, user] = await Promise.all([params, searchParams, getCurrentUser()]);
   const [project, team] = await Promise.all([getProjectById(id), getProjectTeam(id)]);
   if (!project) notFound();
+  if (isSetupComplete(project) && query.edit !== "1") leaveFinishedSetup(id, query);
 
   const flash = readMessage(query);
   const canEdit = canManageProject(user, project);
@@ -49,16 +52,52 @@ async function TimelineTab({
   const startDate = project.startDate ? toDateInput(project.startDate) : "";
   const deliveryDate = project.deliveryDate ? toDateInput(project.deliveryDate) : "";
   const workdays = startDate && deliveryDate ? countWorkingDays(startDate, deliveryDate) : null;
+  type SavedPhase = { name: string; durationDays?: number; ownerId?: { toString(): string } | string | null };
+  const phasesSet = PROJECT_SETUP_PHASES.flatMap((name) => {
+    const phase = savedPhases.get(name) as SavedPhase | undefined;
+    const ownerId = phase?.ownerId ? String(phase.ownerId) : "";
+    const owner = team.members.find((person) => person.id === ownerId);
+    return phase?.durationDays || ownerId ? [{ name, days: phase?.durationDays ?? 0, owner: owner?.name ?? "" }] : [];
+  });
+  const hasDetails = Boolean(startDate || deliveryDate || phasesSet.length);
+  const showForm = canEdit && (query.edit === "1" || !hasDetails);
 
   return (
     <>
       <Banner error={flash.error} notice={flash.notice} />
       <ProjectSetupHeader project={project} />
 
+      {!showForm ? (
+        <SummaryCard title="Timeline & Phases" maxWidth="900px">
+          <dl className="ps-list">
+            <SummaryItem label="Project start date">{startDate ? formatDate(project.startDate) : <span className="muted">Not set</span>}</SummaryItem>
+            <SummaryItem label="Delivery date">{deliveryDate ? formatDate(project.deliveryDate) : <span className="muted">Not set</span>}</SummaryItem>
+            {workdays !== null ? (
+              <SummaryItem label="Working days">{workdays} · Sunday–Thursday</SummaryItem>
+            ) : null}
+          </dl>
+          {phasesSet.length ? (
+            <div className="table-wrap">
+              <table className="data-table">
+                <thead><tr><th>Phase</th><th>Duration</th><th>Owner</th></tr></thead>
+                <tbody>
+                  {phasesSet.map((phase) => (
+                    <tr key={phase.name}>
+                      <td>{phase.name}</td>
+                      <td>{phase.days ? `${phase.days} ${phase.days === 1 ? "day" : "days"}` : "—"}</td>
+                      <td>{phase.owner || "—"}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : <p className="hint" style={{ margin: 0 }}>No phases have been scheduled.</p>}
+        </SummaryCard>
+      ) : (
       <form action={saveProjectTimelineAction} className="card stack" style={{ gap: "1.25rem", maxWidth: "900px" }}>
         <input type="hidden" name="projectId" value={id} />
         <div>
-          <h3 style={{ margin: 0, fontSize: "1.4rem" }}>Timeline &amp; Phases</h3>
+          <h2 style={{ margin: 0 }}>Timeline &amp; Phases</h2>
           <p className="hint" style={{ marginBottom: 0 }}>
             Set the project dates and fill in only the phases that apply. Duration and owner are optional for each phase.
           </p>
@@ -102,7 +141,7 @@ async function TimelineTab({
             return (
               <section key={name} className="card stack" style={{ gap: "0.8rem" }}>
                 <h4 style={{ margin: 0 }}>{name}</h4>
-                <div className="form-row" style={{ display: "grid", gridTemplateColumns: "minmax(9rem, 1fr) minmax(12rem, 2fr)", gap: "1rem" }}>
+                <div className="form-row" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 12rem), 1fr))", gap: "1rem" }}>
                   <div className="form-group">
                     <label htmlFor={`duration-${index}`}>Duration (days, optional)</label>
                     <input
@@ -132,10 +171,14 @@ async function TimelineTab({
           })}
         </div>
 
-        {canEdit ? <div className="form-actions"><SubmitButton>Save timeline &amp; phases</SubmitButton></div> : (
-          <p className="hint">Only the assigned project lead or studio leadership can edit this setup.</p>
-        )}
+        {canEdit ? (
+          <div className="form-actions">
+            <SubmitButton>Save timeline &amp; phases</SubmitButton>
+            {hasDetails ? <CancelEditLink href={`/projects/${id}/setup/timeline`} /> : null}
+          </div>
+        ) : null}
       </form>
+      )}
     </>
   );
 }

@@ -417,6 +417,10 @@ export function inquiryDecisionDue(submittedAt: Date | string): Date {
   return addWorkingDays(new Date(submittedAt), 1);
 }
 
+export function marketingReviewDue(submittedAt: Date | string): Date {
+  return addWorkingDays(new Date(submittedAt), 1);
+}
+
 export function inquiryNeedsAttention(
   inquiry: { status: string; createdAt: Date | string },
   now: Date = new Date(),
@@ -483,4 +487,118 @@ export const AVAILABILITY_LABELS: Record<AvailabilityStatus, string> = {
 
 export function isAvailabilityStatus(value: string): value is AvailabilityStatus {
   return (AVAILABILITY_STATUSES as readonly string[]).includes(value);
+}
+
+/** Client proposal (quotation + portfolio) lifecycle. Negotiation never blocks project setup. */
+export const PROJECT_PROPOSAL_STATUSES = ["draft", "sent", "negotiating", "approved", "declined"] as const;
+export type ProjectProposalStatus = (typeof PROJECT_PROPOSAL_STATUSES)[number];
+
+export const PROJECT_PROPOSAL_STATUS_LABELS: Record<ProjectProposalStatus, string> = {
+  draft: "Draft",
+  sent: "Sent to client",
+  negotiating: "Negotiating",
+  approved: "Approved",
+  declined: "Declined",
+};
+
+/** Which statuses a proposal can move to from each status. */
+export const PROJECT_PROPOSAL_TRANSITIONS: Record<ProjectProposalStatus, readonly ProjectProposalStatus[]> = {
+  draft: ["sent"],
+  sent: ["negotiating", "approved", "declined"],
+  negotiating: ["sent", "approved", "declined"],
+  approved: [],
+  declined: ["negotiating"],
+};
+
+export function isProjectProposalStatus(value: string): value is ProjectProposalStatus {
+  return (PROJECT_PROPOSAL_STATUSES as readonly string[]).includes(value);
+}
+
+export const COMMUNICATION_FORMATS = ["campaign", "single_post", "case_study", "other"] as const;
+export type CommunicationFormat = (typeof COMMUNICATION_FORMATS)[number];
+export const COMMUNICATION_FORMAT_LABELS: Record<CommunicationFormat, string> = {
+  campaign: "Campaign series - multiple content pieces",
+  single_post: "Single project post",
+  case_study: "Website feature / case study",
+  other: "Other communication",
+};
+
+export const MARKETING_PLATFORMS = ["Instagram", "Facebook", "LinkedIn", "TikTok", "YouTube", "Website", "Email", "Other"] as const;
+export type MarketingPlatform = (typeof MARKETING_PLATFORMS)[number];
+export const CONTENT_STATUSES = ["draft", "pending_review", "changes_requested", "approved", "published"] as const;
+export type ContentStatus = (typeof CONTENT_STATUSES)[number];
+export const CONTENT_STATUS_LABELS: Record<ContentStatus, string> = {
+  draft: "Draft",
+  pending_review: "Pending approval",
+  changes_requested: "Changes requested",
+  approved: "Approved",
+  published: "Published",
+};
+
+export function marketingNeedsAttention(
+  content: { status: string; reviewDueAt: Date | string | null },
+  now = new Date(),
+) {
+  return content.status === "pending_review" && content.reviewDueAt !== null &&
+    now.getTime() > new Date(content.reviewDueAt).getTime();
+}
+
+export interface MarketingPlanInput {
+  format: CommunicationFormat;
+  platform: MarketingPlatform;
+  communicationPlan: string;
+}
+
+export interface MarketingContentInput {
+  title: string;
+  caption: string;
+  assetUrl: string;
+  platform: MarketingPlatform;
+  plannedFor: string | null;
+  intent: "draft" | "submit";
+}
+
+export interface MarketingSourceProject {
+  id: string;
+  code: string;
+  name: string;
+  status: string;
+}
+
+export interface MarketingWorkspaceRecord extends MarketingPlanInput {
+  id: string;
+  name: string;
+  ownerName: string;
+  project: MarketingSourceProject | null;
+  createdAt: string;
+}
+
+export interface MarketingContentRecord {
+  id: string;
+  workspaceId: string;
+  title: string;
+  caption: string;
+  assetUrl: string;
+  platform: MarketingPlatform;
+  plannedFor: string | null;
+  status: ContentStatus;
+  submittedAt: string | null;
+  reviewDueAt: string | null;
+  needsAttention: boolean;
+  reviewNote: string;
+  events: Array<{ action: string; byName: string; note: string; at: string }>;
+}
+
+export interface MarketingOverview {
+  intake: MarketingSourceProject[];
+  workspaces: Array<MarketingWorkspaceRecord & { contentCount: number; pendingCount: number }>;
+  reviews: Array<MarketingContentRecord & { workspaceName: string }>;
+  canReview: boolean;
+}
+
+export interface MarketingWorkspaceDetail {
+  workspace: MarketingWorkspaceRecord;
+  content: MarketingContentRecord[];
+  canEdit: boolean;
+  canReview: boolean;
 }

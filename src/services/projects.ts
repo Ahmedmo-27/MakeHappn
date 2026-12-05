@@ -72,7 +72,7 @@ export function getProjectCommunicationDetails(projectId: string) {
 }
 
 export function notifyProjectTeam(projectId: string) {
-  return api<{ sentCount: number }>(`/projects/${projectId}/notify-team`);
+  return api<{ sentCount: number }>(`/projects/${projectId}/notify-team`, { body: {} });
 }
 
 export function addProjectMember(projectId: string, userId: string) {

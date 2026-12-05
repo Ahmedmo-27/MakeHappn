@@ -32,6 +32,7 @@ import { Team } from "@/models/Team";
 import { User } from "@/models/User";
 import type { BoardTask } from "@/lib/board";
 import { getAccessibleEvent } from "@/services/events";
+import { cleanBrief, type TaskBriefInput } from "@/services/task-brief";
 
 function requireReason(reason: string | undefined): string {
   const value = reason?.trim() ?? "";
@@ -577,6 +578,8 @@ export async function createProjectTask(input: {
   priority?: "urgent" | "high" | "medium" | "low";
   taskCategory?: "deliverable_prerequisite" | "continuous_support" | "operational_internal";
   isGatePrerequisite?: boolean;
+  createdById?: string | null;
+  brief?: Partial<Omit<TaskBriefInput, "description">>;
 }) {
   await connectDB();
   if (!input.title || input.title.trim().length === 0) {
@@ -593,6 +596,13 @@ export async function createProjectTask(input: {
   if (collaboratorIds.some((id) => !eligibleMemberIds.has(String(id)))) {
     throw new Error("Choose collaborators selected for this project");
   }
+  const brief = cleanBrief({
+    description: input.description ?? "",
+    expectedDeliverables: input.brief?.expectedDeliverables ?? "",
+    referenceLinks: input.brief?.referenceLinks ?? [],
+    leadTimeDays: input.brief?.leadTimeDays ?? null,
+    reviewerId: input.brief?.reviewerId ?? null,
+  }, [...eligibleMemberIds]);
   const task = await Task.create({
     projectId: toObjectId(input.projectId),
     stage: (input.stage as ProjectStage) ?? undefined,
@@ -601,7 +611,8 @@ export async function createProjectTask(input: {
     assigneeId: ownerId,
     collaboratorIds,
     title: input.title.trim(),
-    description: input.description?.trim() ?? "",
+    ...brief,
+    createdById: input.createdById ? toObjectId(input.createdById) : null,
     dueDate: input.dueDate ?? null,
     status: "todo",
     priority: input.priority ?? "medium",

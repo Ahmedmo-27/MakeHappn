@@ -26,8 +26,18 @@ export const listReviews = () => api<any[]>("/ops/reviews");
 export const createReview = (input: unknown) => api("/ops/reviews", { body: input });
 export const listProduction = (projectId?: string) => api<any[]>("/ops/production", { query: { projectId } });
 export const createProduction = (input: unknown) => api("/ops/production", { body: input });
-export const studioTasks = () => api<Array<{ status: TaskStatus; [key: string]: any }>>("/ops/tasks");
-export const linkTaskDependency = (taskId: string, dependsOnId: string) => api("/ops/dependencies", { body: { taskId, dependsOnId } });
+export interface StudioTask {
+  _id: string;
+  title: string;
+  description: string;
+  status: TaskStatus;
+  priority: string;
+  dueDate: string | null;
+  updatedAt: string;
+  projectId: { _id: string; code: string; name: string } | null;
+  accountableOwnerId: { _id: string; name: string; title?: string } | null;
+}
+export const studioTasks = () => api<StudioTask[]>("/ops/tasks");
 export const financeSnapshot = () =>
   api<{ invoices: any[]; expenses: any[]; bills: any[]; orders: any[]; projects: any[] }>("/ops/finance");
 export const clientAccounts = () =>

@@ -65,7 +65,6 @@ export interface IProject {
   revisionFeeRevenue: number;
   revisionFeeCost: number;
   revisionFeeDays: number;
-  creativeLeadId?: Types.ObjectId | null;
   clientFeedback: string;
   assetLinks: string[];
   workstreams: Array<{ key: string; name: string; lane: string }>;
@@ -173,7 +172,6 @@ const projectSchema = new Schema<IProject>(
     revisionFeeRevenue: { type: Number, default: 0, min: 0 },
     revisionFeeCost: { type: Number, default: 0, min: 0 },
     revisionFeeDays: { type: Number, default: 0, min: 0 },
-    creativeLeadId: { type: Schema.Types.ObjectId, ref: "User", default: null },
     clientFeedback: { type: String, default: "", trim: true },
     assetLinks: [{ type: String, trim: true }],
     workstreams: [

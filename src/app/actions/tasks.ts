@@ -3,12 +3,11 @@
 import { refresh } from "next/cache";
 import { unstable_rethrow } from "next/navigation";
 import { parseDateInput } from "@/lib/format";
-import { assertName, field, fieldList } from "@/lib/parse";
+import { assertName, field, fieldList, parseLeadTime, parseReferenceLinks } from "@/lib/parse";
 import { redirectWith } from "@/lib/redirect";
 import { messageOf } from "@/lib/result";
 import { getCurrentUser } from "@/lib/session";
-import { isTaskStatus, type TaskStatus } from "@/lib/domain";
-import { createProjectTask, moveProjectTaskStatus } from "@/services/tasks";
+import { createProjectTask } from "@/services/tasks";
 
 export async function createProjectTaskAction(formData: FormData) {
   const projectId = field(formData, "projectId");
@@ -38,6 +37,12 @@ export async function createProjectTaskAction(formData: FormData) {
       priority,
       taskCategory,
       isGatePrerequisite,
+      brief: {
+        expectedDeliverables: field(formData, "expectedDeliverables"),
+        referenceLinks: parseReferenceLinks(field(formData, "referenceLinks")),
+        leadTimeDays: parseLeadTime(field(formData, "leadTimeDays")),
+        reviewerId: field(formData, "reviewerId") || null,
+      },
     });
     refresh();
   } catch (error) {
@@ -45,23 +50,4 @@ export async function createProjectTaskAction(formData: FormData) {
     redirectWith(path, { error: messageOf(error) });
   }
   redirectWith(path, { notice: "Task added to project board" });
-}
-
-export async function moveProjectTaskStatusAction(formData: FormData) {
-  const projectId = field(formData, "projectId");
-  const taskId = field(formData, "taskId");
-  const status = field(formData, "status");
-  const reason = field(formData, "reason");
-  const path = `/projects/${projectId}/board`;
-
-  try {
-    const actor = await getCurrentUser();
-    if (!isTaskStatus(status)) throw new Error("Invalid task status");
-    await moveProjectTaskStatus(taskId, status as TaskStatus, actor.id, reason);
-    refresh();
-  } catch (error) {
-    unstable_rethrow(error);
-    redirectWith(path, { error: messageOf(error) });
-  }
-  redirectWith(path, { notice: "Task status updated" });
 }
