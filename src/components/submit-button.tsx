@@ -7,16 +7,20 @@ export function SubmitButton({
   variant = "primary",
   className,
   style,
+  name,
+  value,
 }: {
   children: React.ReactNode;
-  variant?: "primary" | "ghost";
+  variant?: "primary" | "ghost" | "danger" | "success";
   className?: string;
   style?: React.CSSProperties;
+  name?: string;
+  value?: string;
 }) {
   const { pending } = useFormStatus();
-  const defaultClass = variant === "primary" ? "btn btn-primary" : "btn btn-ghost";
+  const defaultClass = `btn btn-${variant}`;
   return (
-    <button className={className ?? defaultClass} style={style} disabled={pending}>
+    <button className={className ?? defaultClass} style={style} name={name} value={value} disabled={pending} aria-busy={pending}>
       {pending ? "Saving…" : children}
     </button>
   );

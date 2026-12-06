@@ -11,17 +11,25 @@ import {
   canViewProject,
   type SessionUser,
 } from "@/lib/permissions";
-import { isProjectStage } from "@/lib/domain";
+import { COMMUNICATION_FORMATS, MARKETING_PLATFORMS, CURRENCIES, isProjectStage } from "@/lib/domain";
 import * as analytics from "@/services/analytics";
+import * as clientCollections from "@/services/client-collections";
 import * as collective from "@/services/collective";
 import * as commercial from "@/services/commercial";
 import * as deliverables from "@/services/deliverables";
+import * as financeRequests from "@/services/finance-requests";
+import * as inquiries from "@/services/inquiries";
+import * as marketing from "@/services/marketing";
 import * as org from "@/services/org";
+import * as profile from "@/services/profile";
 import * as production from "@/services/production";
 import * as projects from "@/services/projects";
+import * as projectCommunications from "@/services/project-communications";
+import * as proposals from "@/services/proposals";
 import * as risks from "@/services/risks";
 import * as studio from "@/services/studio-ops";
 import * as tasks from "@/services/tasks";
+import * as taskWorkspace from "@/services/task-workspace";
 import { validate } from "@/validate";
 
 export const studioRouter = Router();
@@ -83,6 +91,57 @@ studioRouter.patch("/leads/:id", validate(loose), send(async (req) => commercial
 studioRouter.post("/leads/:id/stage", validate(z.object({ stage: z.string() })), send(async (req) => commercial.updateLeadStage(req.params.id, req.body.stage)));
 studioRouter.post("/leads/:id/owner", validate(z.object({ assignedLeadId: z.string() })), send(async (req) => commercial.updateLeadOwner(req.params.id, req.body.assignedLeadId)));
 studioRouter.post("/leads/:id/convert", send(async (req) => commercial.convertLeadToConfirmedProject(req.params.id, actor(req).id)));
+
+function requireSalesDecider(user: SessionUser) {
+  if (!canSeeAllSales(user)) throw new HttpError(403, "Only studio leadership can review inquiries");
+}
+
+studioRouter.get("/inquiries", send(async (req) => {
+  const user = actor(req);
+  return inquiries.listInquiries({ userId: canSeeAllSales(user) ? undefined : user.id });
+}));
+studioRouter.post("/inquiries", validate(loose), send(async (req) => {
+  const user = actor(req);
+  return inquiries.createInquiry(req.body, { id: user.id, name: user.name, email: user.email });
+}));
+studioRouter.get("/inquiries/:id", send(async (req) => {
+  const user = actor(req);
+  const inquiry = await inquiries.getInquiry(req.params.id);
+  const involved =
+    inquiry &&
+    (String(inquiry.submittedById) === user.id ||
+      inquiry.projectLeadIds.some((lead) => String((lead as { _id?: unknown })._id ?? lead) === user.id));
+  if (!inquiry || (!canSeeAllSales(user) && !involved)) throw new HttpError(404, "Inquiry not found");
+  return inquiry;
+}));
+studioRouter.post("/inquiries/:id/call", validate(z.object({ callAt: z.string().min(1), notes: z.string().optional() })), send(async (req) => {
+  requireSalesDecider(actor(req));
+  return inquiries.scheduleInquiryCall(req.params.id, req.body.callAt, req.body.notes);
+}));
+studioRouter.post("/inquiries/:id/approve", validate(z.object({ projectLeadIds: z.array(z.string()) })), send(async (req) => {
+  const user = actor(req);
+  requireSalesDecider(user);
+  return inquiries.approveInquiry(req.params.id, user.id, req.body.projectLeadIds);
+}));
+studioRouter.post("/inquiries/:id/start-planning", validate(z.object({ projectLeadIds: z.array(z.string()) })), send(async (req) => {
+  const user = actor(req);
+  requireSalesDecider(user);
+  return inquiries.startProjectPlanning(req.params.id, user.id, req.body.projectLeadIds);
+}));
+studioRouter.post("/inquiries/:id/leads", validate(z.object({ projectLeadIds: z.array(z.string()) })), send(async (req) => {
+  requireSalesDecider(actor(req));
+  return inquiries.assignInquiryLeads(req.params.id, req.body.projectLeadIds);
+}));
+studioRouter.post("/inquiries/:id/decline", validate(z.object({ reason: z.string().min(1) })), send(async (req) => {
+  const user = actor(req);
+  requireSalesDecider(user);
+  const { inquiry, mail } = await inquiries.declineInquiry(req.params.id, user.id, req.body.reason);
+  return { inquiry, reporterNotified: mail.sent };
+}));
+studioRouter.post("/inquiries/:id/convert", send(async (req) => {
+  requireSalesDecider(actor(req));
+  return inquiries.convertInquiryToProject(req.params.id);
+}));
 
 studioRouter.get("/proposals", send(async () => studio.listProposals()));
 studioRouter.post("/proposals", validate(loose), send(async (req) => {
@@ -147,14 +206,158 @@ studioRouter.get("/projects/:id/tasks", send(async (req) => {
   await loadProject(req.params.id, actor(req), "view");
   return tasks.listProjectBoardTasks(req.params.id);
 }));
-studioRouter.post("/projects/:id/tasks", validate(loose), send(async (req) => {
+studioRouter.get("/projects/:id/team", send(async (req) => {
+  await loadProject(req.params.id, actor(req), "view");
+  return projects.getProjectTeam(req.params.id);
+}));
+studioRouter.patch("/projects/:id/setup", validate(loose), send(async (req) => {
   await loadProject(req.params.id, actor(req), "manage");
-  return tasks.createProjectTask({ ...req.body, projectId: req.params.id });
+  return projects.updateProjectSetup(req.params.id, req.body);
+}));
+studioRouter.patch("/projects/:id/setup/timeline", validate(z.object({
+  startDate: z.string().nullable().optional(),
+  deliveryDate: z.string().nullable().optional(),
+  phases: z.array(z.object({
+    name: z.string(),
+    durationDays: z.number(),
+    ownerId: z.string().nullable().optional(),
+  })),
+})), send(async (req) => {
+  await loadProject(req.params.id, actor(req), "manage");
+  return projects.updateProjectTimeline(req.params.id, req.body);
+}));
+studioRouter.patch("/projects/:id/setup/deliverables", validate(z.object({
+  phases: z.array(z.object({ name: z.string(), deliverables: z.string() })),
+})), send(async (req) => {
+  await loadProject(req.params.id, actor(req), "manage");
+  return projects.updateProjectSetupDeliverables(req.params.id, req.body);
+}));
+studioRouter.patch("/projects/:id/setup/kickoff", validate(z.object({ kickoffAt: z.string().min(1) })), send(async (req) => {
+  await loadProject(req.params.id, actor(req), "manage");
+  return projects.updateProjectKickoff(req.params.id, req.body.kickoffAt);
+}));
+studioRouter.get("/projects/:id/communications", send(async (req) => {
+  await loadProject(req.params.id, actor(req), "manage");
+  return projectCommunications.getProjectCommunicationDetails(req.params.id);
+}));
+studioRouter.post("/projects/:id/notify-team", send(async (req) => {
+  await loadProject(req.params.id, actor(req), "manage");
+  return projectCommunications.notifyProjectTeam(req.params.id);
+}));
+
+const proposalSchema = z.object({
+  currency: z.enum(CURRENCIES),
+  lines: z.array(z.object({
+    description: z.string().max(300),
+    quantity: z.number().min(0).max(1_000_000),
+    unitAmount: z.number().min(0).max(1_000_000_000),
+  })).max(60),
+  discountPercent: z.number().min(0).max(100),
+  scopeSummary: z.string().max(3000),
+  paymentTerms: z.string().max(1000),
+  validUntil: z.string().nullable().optional(),
+  portfolio: z.array(z.object({
+    title: z.string().max(120),
+    url: z.string().max(500),
+    note: z.string().max(500),
+  })).max(20),
+  revisionNote: z.string().max(500).optional(),
+});
+studioRouter.get("/projects/:id/proposal", send(async (req) => {
+  await loadProject(req.params.id, actor(req), "finance");
+  return proposals.getProjectProposal(req.params.id);
+}));
+studioRouter.put("/projects/:id/proposal", validate(proposalSchema), send(async (req) => {
+  const user = actor(req);
+  await loadProject(req.params.id, user, "manage");
+  return proposals.saveProposal(req.params.id, req.body, { id: user.id, name: user.name });
+}));
+studioRouter.post("/projects/:id/proposal/status", validate(z.object({ status: z.string(), note: z.string().max(1000).optional() })), send(async (req) => {
+  const user = actor(req);
+  await loadProject(req.params.id, user, "manage");
+  return proposals.setProposalStatus(req.params.id, req.body.status, req.body.note ?? "", { id: user.id, name: user.name });
+}));
+const financeRequestSchema = z.object({
+  kind: z.string(),
+  title: z.string().max(200),
+  supplierName: z.string().max(120).optional(),
+  amount: z.number().max(1_000_000_000),
+  linkUrl: z.string().max(2000).optional(),
+  notes: z.string().max(2000).optional(),
+});
+const paymentSchema = z.object({
+  mode: z.enum(["full", "percent", "amount"]).optional(),
+  percent: z.number().nullable().optional(),
+  amount: z.number().nullable().optional(),
+});
+studioRouter.get("/projects/:id/finance-requests", send(async (req) => financeRequests.getProjectFinance(req.params.id, actor(req))));
+studioRouter.post("/projects/:id/finance-requests", validate(financeRequestSchema), send(async (req) => financeRequests.createFinanceRequest(req.params.id, req.body, actor(req))));
+studioRouter.get("/ops/finance-requests", send(async (req) => financeRequests.listFinanceInbox(actor(req))));
+studioRouter.post("/finance-requests/:id/review", validate(z.object({ decision: z.string(), note: z.string().max(1000).optional() })), send(async (req) => financeRequests.reviewFinanceRequest(req.params.id, req.body.decision, req.body.note ?? "", actor(req))));
+studioRouter.post("/finance-requests/:id/settle", validate(paymentSchema), send(async (req) => financeRequests.settleFinanceRequest(req.params.id, req.body, actor(req))));
+studioRouter.get("/projects/:id/client-collections", send(async (req) => clientCollections.getClientCollections(req.params.id, actor(req))));
+studioRouter.post("/projects/:id/client-invoices", validate(z.object({
+  title: z.string().max(160),
+  percent: z.number().nullable().optional(),
+  amount: z.number().nullable().optional(),
+  dueDate: z.string().nullable().optional(),
+})), send(async (req) => clientCollections.issueClientInvoice(req.params.id, req.body, actor(req))));
+studioRouter.post("/invoices/:id/collect", validate(paymentSchema), send(async (req) => clientCollections.collectClientPayment(req.params.id, req.body, actor(req))));
+studioRouter.post("/projects/:id/members", validate(z.object({ userId: z.string() })), send(async (req) => {
+  await loadProject(req.params.id, actor(req), "manage");
+  await projects.addProjectMember(req.params.id, req.body.userId);
+  return { ok: true };
+}));
+studioRouter.post("/projects/:id/members/remove", validate(z.object({ userId: z.string() })), send(async (req) => {
+  await loadProject(req.params.id, actor(req), "manage");
+  return projects.removeProjectMember(req.params.id, req.body.userId);
+}));
+studioRouter.get("/me/availability", send(async (req) => projects.getOwnAvailability(actor(req))));
+studioRouter.post("/me/availability", validate(z.object({ status: z.string(), note: z.string().optional() })), send(async (req) =>
+  projects.setOwnAvailability(actor(req), req.body.status, req.body.note ?? ""),
+));
+studioRouter.get("/me/profile", send(async (req) => profile.getOwnProfile(actor(req))));
+studioRouter.post("/me/profile", validate(z.object({
+  phone: z.string().max(40),
+  bio: z.string().max(500),
+  profileImage: z.string().max(360_000).optional(),
+})), send(async (req) => profile.updateOwnProfile(actor(req), req.body)));
+studioRouter.post("/projects/:id/tasks", validate(loose), send(async (req) => {
+  const user = actor(req);
+  await loadProject(req.params.id, user, "view");
+  return tasks.createProjectTask({ ...req.body, projectId: req.params.id, createdById: user.id });
 }));
 studioRouter.patch("/tasks/:id", validate(loose), send(async (req) => tasks.updateProjectTask({ ...req.body, taskId: req.params.id })));
-studioRouter.post("/tasks/:id/status", validate(z.object({ status: z.string(), reason: z.string().optional() })), send(async (req) => tasks.moveProjectTaskStatus(req.params.id, req.body.status, actor(req).id, req.body.reason)));
+studioRouter.post("/tasks/:id/status", validate(z.object({ status: z.string(), reason: z.string().optional() })), send(async (req) =>
+  taskWorkspace.updateWorkspaceStatus(req.params.id, actor(req), req.body.status),
+));
 studioRouter.get("/tasks/:id/comments", send(async (req) => tasks.listProjectTaskComments(req.params.id)));
 studioRouter.post("/tasks/:id/comments", validate(z.object({ body: z.string().min(1) })), send(async (req) => tasks.addProjectTaskComment(req.params.id, actor(req).id, req.body.body)));
+studioRouter.get("/tasks/:id/workspace", send(async (req) => taskWorkspace.getTaskWorkspace(req.params.id, actor(req))));
+studioRouter.patch("/tasks/:id/brief", validate(z.object({
+  description: z.string().max(8000),
+  expectedDeliverables: z.string().max(8000),
+  referenceLinks: z.array(z.object({ label: z.string().min(1).max(160), url: z.string().max(2000) })).max(20),
+  leadTimeDays: z.number().int().min(0).nullable(),
+  reviewerId: z.string().nullable(),
+})), send(async (req) => {
+  await taskWorkspace.saveTaskBrief(req.params.id, actor(req), req.body);
+  return { ok: true };
+}));
+studioRouter.post("/tasks/:id/acknowledge", send(async (req) => {
+  await taskWorkspace.acknowledgeTaskBrief(req.params.id, actor(req));
+  return { ok: true };
+}));
+studioRouter.post("/tasks/:id/submissions", validate(z.object({ notes: z.string().max(8000), url: z.string().max(2000) })), send(async (req) => {
+  await taskWorkspace.submitTaskWork(req.params.id, actor(req), req.body);
+  return { ok: true };
+}));
+studioRouter.post("/tasks/:id/workspace/status", validate(z.object({ status: z.string() })), send(async (req) =>
+  taskWorkspace.updateWorkspaceStatus(req.params.id, actor(req), req.body.status),
+));
+studioRouter.post("/tasks/:id/workspace/comments", validate(z.object({ body: z.string().min(1).max(8000) })), send(async (req) =>
+  taskWorkspace.commentOnWorkspace(req.params.id, actor(req), req.body.body),
+));
 
 studioRouter.get("/projects/:id/deliverables", send(async (req) => {
   await loadProject(req.params.id, actor(req), "view");
@@ -212,6 +415,7 @@ studioRouter.post("/projects/:id/bills", validate(loose), send(async (req) => {
 studioRouter.post("/bills/:id/pay", send(async (req) => commercial.markSupplierBillPaid(req.params.id)));
 studioRouter.post("/projects/:id/invoices", validate(loose), send(async (req) => {
   await loadProject(req.params.id, actor(req), "finance");
+  await clientCollections.assertCanInvoice(req.params.id, Number(req.body.amount));
   return commercial.createClientInvoice({ ...req.body, projectId: req.params.id });
 }));
 studioRouter.post("/invoices/:id/payments", validate(z.object({ amount: z.number().optional() })), send(async (req) => {
@@ -270,8 +474,44 @@ const opsGet: Array<[string, () => Promise<unknown>]> = [
 for (const [path, fn] of opsGet) studioRouter.get(path, send(async () => fn()));
 studioRouter.get("/ops/marketing", send(async (req) => studio.listMarketing(q(req.query.kind) as never)));
 
+const marketingPlanSchema = z.object({
+  format: z.enum(COMMUNICATION_FORMATS),
+  platform: z.enum(MARKETING_PLATFORMS),
+  communicationPlan: z.string().max(8000),
+});
+const marketingContentSchema = z.object({
+  title: z.string().max(160),
+  caption: z.string().max(8000),
+  assetUrl: z.string().max(2000),
+  platform: z.enum(MARKETING_PLATFORMS),
+  plannedFor: z.string().nullable(),
+  intent: z.enum(["draft", "submit"]),
+});
+studioRouter.get("/marketing/overview", send(async (req) => marketing.marketingOverview(actor(req))));
+studioRouter.post("/marketing/intake", validate(z.object({ projectId: z.string() })), send(async (req) =>
+  marketing.startMarketingProject(req.body.projectId, actor(req))));
+studioRouter.post("/marketing/workspaces", validate(z.object({ name: z.string().min(1).max(160) })), send(async (req) =>
+  marketing.createIndependentMarketing(req.body.name, actor(req))));
+studioRouter.get("/marketing/workspaces/:id", send(async (req) => marketing.getMarketingWorkspace(req.params.id, actor(req))));
+studioRouter.patch("/marketing/workspaces/:id", validate(marketingPlanSchema), send(async (req) =>
+  marketing.saveMarketingPlan(req.params.id, actor(req), req.body)));
+studioRouter.post("/marketing/workspaces/:id/content", validate(marketingContentSchema), send(async (req) =>
+  marketing.saveMarketingContent(req.params.id, actor(req), req.body)));
+studioRouter.patch("/marketing/workspaces/:id/content/:contentId", validate(marketingContentSchema), send(async (req) =>
+  marketing.saveMarketingContent(req.params.id, actor(req), req.body, req.params.contentId)));
+studioRouter.post("/marketing/workspaces/:id/content/:contentId/review", validate(z.object({
+  status: z.enum(["approved", "changes_requested", "published"]),
+  note: z.string().max(2000),
+})), send(async (req) => marketing.reviewMarketingContent(
+  req.params.id, req.params.contentId, actor(req), req.body.status, req.body.note,
+)));
+
 studioRouter.get("/ops/production", send(async (req) => studio.listProduction(q(req.query.projectId))));
-studioRouter.get("/ops/tasks", send(async () => studio.studioTasks()));
+studioRouter.get("/ops/tasks", send(async (req) => studio.studioTasks(actor(req))));
+studioRouter.get("/ops/sales", send(async (req) => {
+  requireCompany(actor(req), "finance");
+  return proposals.listSales();
+}));
 studioRouter.get("/ops/finance", send(async (req) => {
   requireCompany(actor(req), "finance");
   return studio.financeSnapshot();
@@ -294,4 +534,3 @@ studioRouter.post("/ops/leave", validate(loose), send(async (req) => studio.crea
 studioRouter.post("/ops/leave/:id", validate(z.object({ status: z.enum(["approved", "declined"]) })), send(async (req) => studio.setLeaveStatus(req.params.id, req.body.status)));
 studioRouter.post("/ops/reviews", validate(loose), send(async (req) => studio.createReview(req.body)));
 studioRouter.post("/ops/production", validate(loose), send(async (req) => studio.createProduction(req.body)));
-studioRouter.post("/ops/dependencies", validate(z.object({ taskId: z.string(), dependsOnId: z.string() })), send(async (req) => studio.linkTaskDependency(req.body.taskId, req.body.dependsOnId)));

@@ -6,88 +6,16 @@ import { usePathname } from "next/navigation";
 /**
  * Site-wide interaction layer. Progressive enhancement only: every effect is
  * cosmetic, so pages render and work fully without it.
- *  - spotlight: cards track the pointer (--mx / --my) for a moving glow
- *  - magnetic:  primary buttons lean toward the pointer
- *  - count-up:  numeric KPIs roll up when they scroll into view
- *  - cursor:    a soft accent halo follows the pointer on fine-pointer devices
+ *  - count-up: numeric KPIs roll up briefly when they scroll into view
  */
-const SPOT = ".card, .panel, .form-card, .kpi, .spot, .task-card, .column, .event-card, .login-card";
-const MAGNET = ".btn-primary, [data-magnetic]";
 const COUNT = "[data-countup], .kpi-value, .stat";
+
+// Streamed (Suspense) content is server HTML until React hydrates it; changing its
+// text before then causes a hydration mismatch, so only touch nodes React owns.
+const hydrated = (el: Element) => Object.keys(el).some((k) => k.startsWith("__reactFiber"));
 
 export function Interactions() {
   const pathname = usePathname();
-
-  // Pointer-driven effects (bound once)
-  useEffect(() => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const fine = window.matchMedia("(pointer: fine)").matches;
-
-    const halo = document.createElement("div");
-    halo.className = "cursor-halo";
-    if (fine && !reduce) document.body.appendChild(halo);
-
-    let magnet: HTMLElement | null = null;
-    let raf = 0;
-    let hx = -200, hy = -200, tx = -200, ty = -200;
-
-    const animated = fine && !reduce;
-    // the halo loop only runs while the halo is catching up with the pointer
-    const loop = () => {
-      hx += (tx - hx) * 0.18;
-      hy += (ty - hy) * 0.18;
-      halo.style.transform = `translate3d(${hx}px, ${hy}px, 0)`;
-      raf = Math.abs(tx - hx) + Math.abs(ty - hy) > 0.3 ? requestAnimationFrame(loop) : 0;
-    };
-    const wake = () => {
-      if (animated && !raf) raf = requestAnimationFrame(loop);
-    };
-
-    const onMove = (e: PointerEvent) => {
-      tx = e.clientX;
-      ty = e.clientY;
-      wake();
-      const target = e.target as Element | null;
-      if (!target || !(target instanceof Element)) return;
-
-      const spot = target.closest<HTMLElement>(SPOT);
-      if (spot) {
-        const r = spot.getBoundingClientRect();
-        spot.style.setProperty("--mx", `${e.clientX - r.left}px`);
-        spot.style.setProperty("--my", `${e.clientY - r.top}px`);
-      }
-
-      halo.classList.toggle("is-active", !!target.closest("a, button, summary, [role=button], input, select, textarea"));
-
-      if (reduce || !fine) return;
-      const m = target.closest<HTMLElement>(MAGNET);
-      if (magnet && magnet !== m) {
-        magnet.style.transform = "";
-        magnet = null;
-      }
-      if (m) {
-        const r = m.getBoundingClientRect();
-        const dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
-        const dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
-        m.style.transform = `translate(${dx * 4}px, ${dy * 3}px)`;
-        magnet = m;
-      }
-    };
-    const onLeave = () => {
-      tx = -200;
-      ty = -200;
-      wake();
-    };
-
-    window.addEventListener("pointermove", onMove, { passive: true });
-    document.addEventListener("pointerleave", onLeave);
-    return () => {
-      window.removeEventListener("pointermove", onMove);
-      document.removeEventListener("pointerleave", onLeave);
-      cancelAnimationFrame(raf);
-      halo.remove();
-    };
-  }, []);
 
   // Count-up numbers (re-scanned on every navigation and DOM change)
   useEffect(() => {
@@ -95,9 +23,6 @@ export function Interactions() {
     if (reduce) return;
     const seen = new WeakSet<Element>();
 
-    // Streamed (Suspense) content is server HTML until React hydrates it; touching
-    // its text before then causes a hydration mismatch, so wait for React to own it.
-    const hydrated = (el: Element) => Object.keys(el).some((k) => k.startsWith("__reactFiber"));
     const animate = (el: Element, tries = 0) => {
       if (!el.isConnected) return;
       if (!hydrated(el)) {
@@ -118,7 +43,7 @@ export function Interactions() {
           ? v.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals })
           : v.toFixed(decimals);
       const start = performance.now();
-      const duration = 1100;
+      const duration = 800;
       const step = (now: number) => {
         // Stop if React has re-rendered this node with different text
         if (!node.isConnected) return;

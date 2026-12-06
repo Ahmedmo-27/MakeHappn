@@ -6,10 +6,13 @@ import { Sticker } from "@/components/brand/sticker";
 import { Banner, PageFallback } from "@/components/banner";
 import { HealthBadge, StageTrack, loadDashboardBundle, money, pct } from "@/components/dashboard/shared";
 import { SubmitButton } from "@/components/submit-button";
+import { InquiryCard } from "@/components/inquiry-card";
+import { orEmpty } from "@/lib/db";
 import { formatDate, readMessage } from "@/lib/format";
 import { getCurrentUser } from "@/lib/session";
+import { listInquiries } from "@/services/inquiries";
 import { createDecisionFormAction, createGoalFormAction, decideFormAction } from "@/app/actions/studio-ops";
-import { STAGE_LABELS } from "@/lib/domain";
+import { STAGE_LABELS, inquiryNeedsAttention } from "@/lib/domain";
 
 const LEGACY_VIEWS: Record<string, string> = {
   business: "/dashboard/business",
@@ -44,6 +47,15 @@ async function DashboardOverview({
   const flash = readMessage(params);
   const isExec = user.role === "owner" || !!user.isExecutive;
   const data = await loadDashboardBundle(user);
+  const inquiries = await orEmpty(() => listInquiries(), []);
+  const checkedAt = new Date();
+  const pendingInquiries = inquiries
+    .filter((inquiry) => inquiry.status === "pending")
+    .sort(
+      (a, b) =>
+        Number(inquiryNeedsAttention(b, checkedAt)) - Number(inquiryNeedsAttention(a, checkedAt)) ||
+        new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+    );
   const {
     now,
     goals,
@@ -103,6 +115,22 @@ async function DashboardOverview({
           )}
         </div>
 
+        {pendingInquiries.length > 0 ? (
+          <section>
+            <div className="section-head">
+              <div>
+                <span className="section-index">New inquiries</span>
+              </div>
+              <Link href="/sales/inquiries" className="btn btn-ghost">All inquiries <span className="arrow">→</span></Link>
+            </div>
+            <div className="card-grid">
+              {pendingInquiries.map((inquiry) => (
+                <InquiryCard key={inquiry._id} inquiry={inquiry} />
+              ))}
+            </div>
+          </section>
+        ) : null}
+
         {isExec ? (
           <div className="split">
             <section className="panel">
@@ -111,11 +139,15 @@ async function DashboardOverview({
                 <p key={String(goal._id)}><strong>Q{goal.quarter} {goal.year}</strong> · {goal.title} · {goal.progress}% · {goal.target}</p>
               ))}
               <form action={createGoalFormAction} className="stack">
-                <label className="field"><span>Year</span><input className="input" name="year" type="number" defaultValue={now.getFullYear()} /></label>
-                <label className="field"><span>Quarter</span><input className="input" name="quarter" type="number" min="1" max="4" defaultValue={Math.floor(now.getMonth() / 3) + 1} /></label>
+                <div className="form-row form-row-2">
+                  <label className="field"><span>Year</span><input className="input" name="year" type="number" defaultValue={now.getFullYear()} /></label>
+                  <label className="field"><span>Quarter</span><input className="input" name="quarter" type="number" min="1" max="4" defaultValue={Math.floor(now.getMonth() / 3) + 1} /></label>
+                </div>
                 <label className="field"><span>Goal</span><input className="input" name="title" required /></label>
-                <label className="field"><span>Target</span><input className="input" name="target" /></label>
-                <label className="field"><span>Progress %</span><input className="input" name="progress" type="number" min="0" max="100" defaultValue={0} /></label>
+                <div className="form-row form-row-2">
+                  <label className="field"><span>Target</span><input className="input" name="target" /></label>
+                  <label className="field"><span>Progress %</span><input className="input" name="progress" type="number" min="0" max="100" defaultValue={0} /></label>
+                </div>
                 <SubmitButton>Save goal</SubmitButton>
               </form>
             </section>

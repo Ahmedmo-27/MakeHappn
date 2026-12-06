@@ -20,7 +20,7 @@ export interface ITask {
   _id: Types.ObjectId;
   projectId?: Types.ObjectId;
   eventId?: Types.ObjectId;
-  teamId: Types.ObjectId;
+  teamId?: Types.ObjectId | null;
   stage?: ProjectStage;
 
   // Dual Accountability
@@ -30,6 +30,13 @@ export interface ITask {
 
   title: string;
   description: string;
+  createdById?: Types.ObjectId | null;
+  expectedDeliverables: string;
+  referenceLinks: Array<{ label: string; url: string }>;
+  leadTimeDays: number | null;
+  reviewerId: Types.ObjectId | null;
+  briefAcknowledgements: Array<{ userId: Types.ObjectId; acknowledgedAt: Date }>;
+  workSubmissions: Array<{ notes: string; url: string; submittedById: Types.ObjectId; createdAt: Date }>;
   dueDate: Date | null;
   status: TaskStatus;
   priority: TaskPriority;
@@ -52,7 +59,7 @@ const taskSchema = new Schema<ITask>(
   {
     projectId: { type: Schema.Types.ObjectId, ref: "Project", index: true },
     eventId: { type: Schema.Types.ObjectId, ref: "Event", index: true },
-    teamId: { type: Schema.Types.ObjectId, ref: "Team", required: true, index: true },
+    teamId: { type: Schema.Types.ObjectId, ref: "Team", default: null, index: true },
     stage: { type: String, enum: PROJECT_STAGES, index: true },
 
     accountableOwnerId: { type: Schema.Types.ObjectId, ref: "User", default: null, index: true },
@@ -61,6 +68,23 @@ const taskSchema = new Schema<ITask>(
 
     title: { type: String, required: true, trim: true },
     description: { type: String, default: "", trim: true },
+    createdById: { type: Schema.Types.ObjectId, ref: "User", default: null },
+    expectedDeliverables: { type: String, default: "", trim: true, maxlength: 8000 },
+    referenceLinks: [{ _id: false, label: { type: String, required: true }, url: { type: String, required: true } }],
+    leadTimeDays: { type: Number, default: null, min: 0 },
+    reviewerId: { type: Schema.Types.ObjectId, ref: "User", default: null },
+    briefAcknowledgements: [{
+      _id: false,
+      userId: { type: Schema.Types.ObjectId, ref: "User", required: true },
+      acknowledgedAt: { type: Date, required: true },
+    }],
+    workSubmissions: [{
+      _id: false,
+      notes: { type: String, default: "", maxlength: 8000 },
+      url: { type: String, default: "" },
+      submittedById: { type: Schema.Types.ObjectId, ref: "User", required: true },
+      createdAt: { type: Date, required: true },
+    }],
     dueDate: { type: Date, default: null },
     status: { type: String, required: true, enum: TASK_STATUSES, default: "backlog", index: true },
     priority: { type: String, required: true, enum: TASK_PRIORITIES, default: "medium" },

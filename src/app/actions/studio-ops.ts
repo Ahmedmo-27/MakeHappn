@@ -21,7 +21,6 @@ import {
   createReview,
   createSalesTarget,
   decide,
-  linkTaskDependency,
   setLeaveStatus,
   updateCollectiveProfile,
 } from "@/services/studio-ops";
@@ -196,18 +195,6 @@ export async function createExpenseFormAction(formData: FormData) {
   } catch (error) {
     unstable_rethrow(error);
     redirectWith("/finance/expenses", { error: messageOf(error) });
-  }
-}
-
-export async function linkDependencyFormAction(formData: FormData) {
-  try {
-    await getCurrentUser();
-    await linkTaskDependency(field(formData, "taskId"), field(formData, "dependsOnId"));
-    refresh();
-    redirectWith("/tasks", { notice: "Dependency saved" });
-  } catch (error) {
-    unstable_rethrow(error);
-    redirectWith("/tasks", { error: messageOf(error) });
   }
 }
 

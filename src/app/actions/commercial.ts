@@ -18,7 +18,6 @@ import {
   createPurchaseOrder,
   recordSupplierBill,
   createClientInvoice,
-  markInvoicePaid,
 } from "@/services/commercial";
 import {
   isStudioProduct,
@@ -195,22 +194,6 @@ export async function createInvoiceFormAction(formData: FormData): Promise<void>
     });
     refresh();
     redirectWith(path, { notice: "Client milestone invoice created" });
-  } catch (error) {
-    unstable_rethrow(error);
-    redirectWith(path, { error: messageOf(error) });
-  }
-}
-
-export async function markInvoicePaidFormAction(formData: FormData): Promise<void> {
-  const projectId = field(formData, "projectId");
-  const invoiceId = field(formData, "invoiceId");
-  const path = `/projects/${projectId}/commercials/invoices`;
-
-  try {
-    await getCurrentUser();
-    await markInvoicePaid(invoiceId);
-    refresh();
-    redirectWith(path, { notice: "Client payment confirmed and logged" });
   } catch (error) {
     unstable_rethrow(error);
     redirectWith(path, { error: messageOf(error) });

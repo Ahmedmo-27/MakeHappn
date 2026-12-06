@@ -29,6 +29,7 @@ export interface IInvoice {
   amountPaid: number;
   isDeposit: boolean;
   paidAt?: Date | null;
+  payments?: Array<{ amount: number; at: Date; byName: string }>;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -51,6 +52,14 @@ const invoiceSchema = new Schema<IInvoice>(
     amountPaid: { type: Number, default: 0, min: 0 },
     isDeposit: { type: Boolean, default: false },
     paidAt: { type: Date, default: null },
+    payments: [
+      {
+        amount: { type: Number, required: true, min: 0 },
+        at: { type: Date, default: Date.now },
+        byName: { type: String, default: "" },
+        _id: false,
+      },
+    ],
   },
   { timestamps: true },
 );

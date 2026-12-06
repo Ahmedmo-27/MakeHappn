@@ -9,6 +9,7 @@ import { PurchaseOrder } from "@/models/PurchaseOrder";
 import { SupplierBill } from "@/models/SupplierBill";
 import { Task } from "@/models/Task";
 import { User } from "@/models/User";
+import type { SessionUser } from "@/lib/permissions";
 import {
   Expense,
   FollowUp,
@@ -205,20 +206,16 @@ export async function createProduction(input: {
   await ProductionUpdate.create(input);
 }
 
-export async function studioTasks() {
+export async function studioTasks(user: SessionUser) {
   await connectDB();
-  return Task.find({ projectId: { $ne: null } })
+  const projects = await Project.find(user.role === "owner" || user.isExecutive ? {} : {
+    $or: [{ projectLeadId: user.id }, { teamUserIds: user.id }],
+  }).select("_id").lean();
+  return Task.find({ projectId: { $in: projects.map((project) => project._id) } })
     .populate("projectId", "code name")
-    .populate("accountableOwnerId", "name")
-    .populate("dependsOnTaskIds", "title status")
+    .populate("accountableOwnerId", "name title")
     .sort({ dueDate: 1 })
     .lean();
-}
-
-export async function linkTaskDependency(taskId: string, dependsOnId: string) {
-  await connectDB();
-  if (taskId === dependsOnId) throw new Error("A task cannot depend on itself");
-  await Task.findByIdAndUpdate(taskId, { $addToSet: { dependsOnTaskIds: dependsOnId } });
 }
 
 export async function financeSnapshot() {

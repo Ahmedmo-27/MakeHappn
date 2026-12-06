@@ -9,8 +9,6 @@ import { canCreateProjectDirectly } from "@/lib/permissions";
 import { getCurrentUser } from "@/lib/session";
 import { listProjects } from "@/services/projects";
 import {
-  STAGE_LABELS,
-  PROJECT_STATUS_LABELS,
   STUDIO_PRODUCT_LABELS,
   type ProjectStage,
   type ProjectStatus,
@@ -61,7 +59,7 @@ async function ProjectsList({
           <p className="kicker">Studio Portfolio</p>
           <h1>Projects</h1>
           <p className="lede">
-            Enterprise creative and experiential projects. Track stage gates, products, and multidisciplinary delivery across lanes.
+            Enterprise creative and experiential projects. Open a project to set it up, build its proposal, and manage its tasks.
           </p>
         </div>
         {canCreateProjectDirectly(user) ? (
@@ -71,29 +69,27 @@ async function ProjectsList({
         ) : null}
       </header>
 
-      {/* Filter Toolbar */}
-      <div className="card" style={{ marginBottom: "1.5rem", padding: "1rem" }}>
-        <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap", alignItems: "center" }}>
-          <span className="muted" style={{ fontWeight: 600, fontSize: "0.85rem" }}>Filter by Product:</span>
+      {/* Filter chips */}
+      <nav className="chip-bar" aria-label="Filter projects by product">
+        <span className="chip-bar-label">Product</span>
+        <Link
+          href="/projects"
+          className={`chip${!productFilter ? " active" : ""}`}
+          aria-current={!productFilter ? "true" : undefined}
+        >
+          All products
+        </Link>
+        {(Object.keys(STUDIO_PRODUCT_LABELS) as StudioProduct[]).map((prod) => (
           <Link
-            href="/projects"
-            className={`badge ${!productFilter ? "badge-active" : ""}`}
-            style={{ textDecoration: "none" }}
+            key={prod}
+            href={`/projects?product=${prod}`}
+            className={`chip${productFilter === prod ? " active" : ""}`}
+            aria-current={productFilter === prod ? "true" : undefined}
           >
-            All Products
+            {STUDIO_PRODUCT_LABELS[prod]}
           </Link>
-          {(Object.keys(STUDIO_PRODUCT_LABELS) as StudioProduct[]).map((prod) => (
-            <Link
-              key={prod}
-              href={`/projects?product=${prod}`}
-              className={`badge ${productFilter === prod ? "badge-active" : ""}`}
-              style={{ textDecoration: "none" }}
-            >
-              {STUDIO_PRODUCT_LABELS[prod]}
-            </Link>
-          ))}
-        </div>
-      </div>
+        ))}
+      </nav>
 
       {projects.length === 0 ? (
         <div className="empty empty-illu">
@@ -114,24 +110,28 @@ async function ProjectsList({
         </div>
       ) : (
         <div className="card-grid project-grid">
-          {projects.map((proj, index) => {
-            const stageInfo = STAGE_LABELS[proj.stage];
+          {projects.map((proj) => {
             const product = proj.products[0];
+            const client = proj.clientId as unknown as { name?: string; brandName?: string } | null;
+            const lead = proj.projectLeadId as unknown as { name?: string } | null;
 
             return (
               <Link
                 key={proj._id.toString()}
-                className={`project-frame ${index % 2 === 0 ? "well-ink" : "well-nude"}`}
+                className="card project-card"
                 href={`/projects/${proj._id.toString()}`}
               >
-                <p className="project-frame-type">{product ? STUDIO_PRODUCT_LABELS[product] : "Project"}</p>
+                <div className="project-card-top">
+                  <span className="project-card-type">{product ? STUDIO_PRODUCT_LABELS[product] : "Project"}</span>
+                </div>
                 <h2>{proj.name}</h2>
-                <div className="project-frame-well" aria-hidden="true" />
-                <p className="project-frame-index">
-                  <span>{stageInfo.number}</span>
-                  <span>{proj.code}</span>
-                  <span>{PROJECT_STATUS_LABELS[proj.status]}</span>
-                </p>
+                {client?.brandName || client?.name ? (
+                  <p className="project-card-client">{client.brandName || client.name}</p>
+                ) : null}
+                <div className="project-card-foot">
+                  <span className="mono">{proj.code}</span>
+                  {lead?.name ? <span>Lead · {lead.name}</span> : null}
+                </div>
               </Link>
             );
           })}

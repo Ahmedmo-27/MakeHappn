@@ -31,6 +31,20 @@ export function formatCurrency(amount: number, currency = "USD"): string {
   }
 }
 
+/** Like formatCurrency, but keeps cents so part payments and percentages stay exact. */
+export function formatMoney(amount: number, currency = "USD"): string {
+  try {
+    return new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency,
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 2,
+    }).format(amount);
+  } catch {
+    return `${currency} ${amount.toLocaleString()}`;
+  }
+}
+
 export type ExperiencePhase = "live" | "upcoming" | "wrapped";
 
 export function utcToday(now = new Date()): Date {
@@ -65,6 +79,27 @@ export function experiencePhase(
   if (today.getTime() < startDate.getTime()) return "upcoming";
   if (today.getTime() > endDate.getTime()) return "wrapped";
   return "live";
+}
+
+export type DueTone = "danger" | "warn" | "info" | "muted";
+
+/** Human wording for a deadline, so people see urgency instead of decoding a date. */
+export function dueLabel(due: Date | string | null | undefined, now = new Date()): { text: string; tone: DueTone } {
+  if (!due) return { text: "No deadline", tone: "muted" };
+  const dueDate = typeof due === "string" ? new Date(due) : due;
+  const days = Math.round((utcToday(dueDate).getTime() - utcToday(now).getTime()) / 86_400_000);
+  if (days < 0) return { text: `Overdue ${-days}d`, tone: "danger" };
+  if (days === 0) return { text: "Due today", tone: "warn" };
+  if (days === 1) return { text: "Due tomorrow", tone: "warn" };
+  if (days <= 3) return { text: `Due in ${days} days`, tone: "warn" };
+  if (days <= 7) return { text: `Due in ${days} days`, tone: "info" };
+  return { text: formatDate(dueDate), tone: "muted" };
+}
+
+export function initialsOf(name: string | null | undefined): string {
+  const parts = (name ?? "").trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return "?";
+  return (parts[0][0] + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase();
 }
 
 export function parseDateInput(value: string): Date | null {
