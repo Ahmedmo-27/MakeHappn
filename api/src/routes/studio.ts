@@ -13,9 +13,11 @@ import {
 } from "@/lib/permissions";
 import { COMMUNICATION_FORMATS, MARKETING_PLATFORMS, CURRENCIES, isProjectStage } from "@/lib/domain";
 import * as analytics from "@/services/analytics";
+import * as clientCollections from "@/services/client-collections";
 import * as collective from "@/services/collective";
 import * as commercial from "@/services/commercial";
 import * as deliverables from "@/services/deliverables";
+import * as financeRequests from "@/services/finance-requests";
 import * as inquiries from "@/services/inquiries";
 import * as marketing from "@/services/marketing";
 import * as org from "@/services/org";
@@ -275,6 +277,32 @@ studioRouter.post("/projects/:id/proposal/status", validate(z.object({ status: z
   await loadProject(req.params.id, user, "manage");
   return proposals.setProposalStatus(req.params.id, req.body.status, req.body.note ?? "", { id: user.id, name: user.name });
 }));
+const financeRequestSchema = z.object({
+  kind: z.string(),
+  title: z.string().max(200),
+  supplierName: z.string().max(120).optional(),
+  amount: z.number().max(1_000_000_000),
+  linkUrl: z.string().max(2000).optional(),
+  notes: z.string().max(2000).optional(),
+});
+const paymentSchema = z.object({
+  mode: z.enum(["full", "percent", "amount"]).optional(),
+  percent: z.number().nullable().optional(),
+  amount: z.number().nullable().optional(),
+});
+studioRouter.get("/projects/:id/finance-requests", send(async (req) => financeRequests.getProjectFinance(req.params.id, actor(req))));
+studioRouter.post("/projects/:id/finance-requests", validate(financeRequestSchema), send(async (req) => financeRequests.createFinanceRequest(req.params.id, req.body, actor(req))));
+studioRouter.get("/ops/finance-requests", send(async (req) => financeRequests.listFinanceInbox(actor(req))));
+studioRouter.post("/finance-requests/:id/review", validate(z.object({ decision: z.string(), note: z.string().max(1000).optional() })), send(async (req) => financeRequests.reviewFinanceRequest(req.params.id, req.body.decision, req.body.note ?? "", actor(req))));
+studioRouter.post("/finance-requests/:id/settle", validate(paymentSchema), send(async (req) => financeRequests.settleFinanceRequest(req.params.id, req.body, actor(req))));
+studioRouter.get("/projects/:id/client-collections", send(async (req) => clientCollections.getClientCollections(req.params.id, actor(req))));
+studioRouter.post("/projects/:id/client-invoices", validate(z.object({
+  title: z.string().max(160),
+  percent: z.number().nullable().optional(),
+  amount: z.number().nullable().optional(),
+  dueDate: z.string().nullable().optional(),
+})), send(async (req) => clientCollections.issueClientInvoice(req.params.id, req.body, actor(req))));
+studioRouter.post("/invoices/:id/collect", validate(paymentSchema), send(async (req) => clientCollections.collectClientPayment(req.params.id, req.body, actor(req))));
 studioRouter.post("/projects/:id/members", validate(z.object({ userId: z.string() })), send(async (req) => {
   await loadProject(req.params.id, actor(req), "manage");
   await projects.addProjectMember(req.params.id, req.body.userId);
@@ -387,6 +415,7 @@ studioRouter.post("/projects/:id/bills", validate(loose), send(async (req) => {
 studioRouter.post("/bills/:id/pay", send(async (req) => commercial.markSupplierBillPaid(req.params.id)));
 studioRouter.post("/projects/:id/invoices", validate(loose), send(async (req) => {
   await loadProject(req.params.id, actor(req), "finance");
+  await clientCollections.assertCanInvoice(req.params.id, Number(req.body.amount));
   return commercial.createClientInvoice({ ...req.body, projectId: req.params.id });
 }));
 studioRouter.post("/invoices/:id/payments", validate(z.object({ amount: z.number().optional() })), send(async (req) => {

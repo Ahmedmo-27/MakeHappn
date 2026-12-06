@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { Banner, PageFallback } from "@/components/banner";
+import { FinanceRequestList } from "@/components/finance-requests";
 import { SubmitButton } from "@/components/submit-button";
 import { formatCurrency, formatDate, readMessage } from "@/lib/format";
 import { orEmpty } from "@/lib/db";
@@ -8,6 +9,7 @@ import { canViewFinance } from "@/lib/permissions";
 import { getCurrentUser } from "@/lib/session";
 import { createExpenseFormAction } from "@/app/actions/studio-ops";
 import { financeSnapshot } from "@/services/studio-ops";
+import { getFinanceInbox } from "@/services/finance-requests";
 
 export default function FinanceExpensesPage({
   searchParams,
@@ -39,17 +41,34 @@ async function FinanceExpenses({
     );
   }
 
-  const snapshot = await orEmpty(() => financeSnapshot(), {
-    invoices: [],
-    bills: [],
-    orders: [],
-    projects: [],
-    expenses: [],
-  });
+  const [snapshot, inbox] = await Promise.all([
+    orEmpty(() => financeSnapshot(), {
+      invoices: [],
+      bills: [],
+      orders: [],
+      projects: [],
+      expenses: [],
+    }),
+    orEmpty(() => getFinanceInbox(), []),
+  ]);
 
   return (
     <>
       <Banner error={flash.error} notice={flash.notice} />
+      <section className="panel stack" style={{ gap: "1rem", marginBottom: "1.5rem" }}>
+        <div>
+          <h2 style={{ margin: 0 }}>Project requests to review</h2>
+          <p className="hint" style={{ marginTop: "0.35rem" }}>
+            Supplier quotations, supplier payments and petty cash from every project. Approve or decline each one, then mark approved payments as settled once they are paid.
+          </p>
+        </div>
+        <FinanceRequestList
+          requests={inbox}
+          returnTo="/finance/expenses"
+          showProject
+          emptyText="Nothing is waiting for review or settlement."
+        />
+      </section>
       <div className="split">
         <section className="card form-card">
           <h2>Record an expense</h2>

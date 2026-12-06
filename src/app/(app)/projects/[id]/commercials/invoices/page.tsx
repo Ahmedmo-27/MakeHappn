@@ -3,11 +3,13 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { Banner, PageFallback } from "@/components/banner";
+import { PaymentForm } from "@/components/payment-form";
 import { SubmitButton } from "@/components/submit-button";
 import { formatDate } from "@/lib/format";
 import { getProjectById } from "@/services/projects";
 import { getProjectCommercials } from "@/services/commercial";
-import { createInvoiceFormAction, markInvoicePaidFormAction } from "@/app/actions/commercial";
+import { createInvoiceFormAction } from "@/app/actions/commercial";
+import { collectClientPaymentAction } from "@/app/actions/finance-requests";
 import { INVOICE_STATUS_LABELS, type InvoiceStatus } from "@/models/Invoice";
 
 export default function ProjectCommercialsInvoicesPage({
@@ -145,14 +147,24 @@ async function ProjectCommercialsInvoices({
                     </td>
                     <td style={{ padding: "0.5rem" }}>
                       {inv.status !== "paid" ? (
-                        <form action={markInvoicePaidFormAction}>
-                          <input type="hidden" name="projectId" value={id} />
-                          <input type="hidden" name="invoiceId" value={inv._id.toString()} />
-                          <SubmitButton variant="ghost">Mark Paid ✓</SubmitButton>
-                        </form>
+                        <PaymentForm
+                          action={collectClientPaymentAction}
+                          hidden={{ invoiceId: inv._id.toString(), returnTo: `/projects/${id}/commercials/invoices` }}
+                          total={inv.amount}
+                          remaining={Math.max(0, inv.amount - (inv.amountPaid ?? 0))}
+                          currency={curr}
+                          openLabel={(inv.amountPaid ?? 0) > 0 ? "Record more" : "Record payment"}
+                          question="How much did the client pay?"
+                          submitLabel="Record payment"
+                        />
                       ) : (
-                        <span style={{ color: "var(--good)", fontSize: "0.8rem", fontWeight: 600 }}>Settled</span>
+                        <span style={{ color: "var(--good)", fontSize: "0.8rem", fontWeight: 600 }}>Paid in full</span>
                       )}
+                      {inv.status !== "paid" && (inv.amountPaid ?? 0) > 0 ? (
+                        <p className="hint" style={{ margin: "0.4rem 0 0" }}>
+                          {curr} {inv.amountPaid.toLocaleString()} collected · {curr} {(inv.amount - inv.amountPaid).toLocaleString()} pending
+                        </p>
+                      ) : null}
                     </td>
                   </tr>
                 ))}

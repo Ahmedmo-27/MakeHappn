@@ -58,7 +58,7 @@ export async function saveProposalAction(formData: FormData): Promise<void> {
 const STATUS_NOTICE: Record<string, string> = {
   sent: "Proposal marked as sent to the client",
   negotiating: "Negotiation recorded",
-  approved: "Proposal approved. The contract value was added to the project",
+  approved: "Proposal approved. The quotation total now shows under Finances as money to collect from the client",
   declined: "Proposal marked as declined",
 };
 

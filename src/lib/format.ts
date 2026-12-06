@@ -31,6 +31,20 @@ export function formatCurrency(amount: number, currency = "USD"): string {
   }
 }
 
+/** Like formatCurrency, but keeps cents so part payments and percentages stay exact. */
+export function formatMoney(amount: number, currency = "USD"): string {
+  try {
+    return new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency,
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 2,
+    }).format(amount);
+  } catch {
+    return `${currency} ${amount.toLocaleString()}`;
+  }
+}
+
 export type ExperiencePhase = "live" | "upcoming" | "wrapped";
 
 export function utcToday(now = new Date()): Date {

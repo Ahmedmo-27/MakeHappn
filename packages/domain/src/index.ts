@@ -602,3 +602,106 @@ export interface MarketingWorkspaceDetail {
   canEdit: boolean;
   canReview: boolean;
 }
+
+export const FINANCE_REQUEST_KINDS = ["supplier_quotation", "supplier_payment", "petty_cash"] as const;
+export type FinanceRequestKind = (typeof FINANCE_REQUEST_KINDS)[number];
+export const FINANCE_REQUEST_KIND_LABELS: Record<FinanceRequestKind, string> = {
+  supplier_quotation: "Supplier quotation",
+  supplier_payment: "Pay supplier request",
+  petty_cash: "Expense request (petty cash, no invoice)",
+};
+export const FINANCE_REQUEST_STATUSES = ["pending", "approved", "declined"] as const;
+export type FinanceRequestStatus = (typeof FINANCE_REQUEST_STATUSES)[number];
+export const FINANCE_REQUEST_STATUS_LABELS: Record<FinanceRequestStatus, string> = {
+  pending: "Pending review",
+  approved: "Approved",
+  declined: "Declined",
+};
+
+export function isFinanceRequestKind(value: unknown): value is FinanceRequestKind {
+  return typeof value === "string" && (FINANCE_REQUEST_KINDS as readonly string[]).includes(value);
+}
+
+/** Only requests that spend money are settled; a quotation is just approved or declined. */
+export function financeRequestNeedsSettlement(kind: FinanceRequestKind) {
+  return kind !== "supplier_quotation";
+}
+
+export const PAYMENT_MODES = ["full", "percent", "amount"] as const;
+export type PaymentMode = (typeof PAYMENT_MODES)[number];
+
+export interface PaymentEntry {
+  amount: number;
+  at: string;
+  byName: string;
+}
+
+export interface ClientInvoiceRecord {
+  id: string;
+  invoiceNumber: string;
+  title: string;
+  amount: number;
+  percentage: number | null;
+  collected: number;
+  remaining: number;
+  status: string;
+  dueDate: string | null;
+  payments: PaymentEntry[];
+}
+
+export interface ClientCollections {
+  currency: StudioCurrency;
+  contractValue: number;
+  quotationApproved: boolean;
+  invoiced: number;
+  collected: number;
+  pending: number;
+  stillToCollect: number;
+  notYetInvoiced: number;
+  overInvoiced: number;
+  invoices: ClientInvoiceRecord[];
+  canManage: boolean;
+}
+
+export interface FinanceRequestRecord {
+  id: string;
+  projectId: string;
+  projectCode: string;
+  projectName: string;
+  kind: FinanceRequestKind;
+  title: string;
+  supplierName: string;
+  amount: number;
+  currency: StudioCurrency;
+  linkUrl: string;
+  notes: string;
+  status: FinanceRequestStatus;
+  settled: boolean;
+  settledAt: string | null;
+  settledAmount: number;
+  remainingAmount: number;
+  payments: PaymentEntry[];
+  requestedById: string;
+  requestedByName: string;
+  requestedAt: string;
+  reviewNote: string;
+  reviewedByName: string;
+  reviewedAt: string | null;
+  canReview: boolean;
+}
+
+export interface ProjectFinanceOverview {
+  requests: FinanceRequestRecord[];
+  canReview: boolean;
+  canSubmitSupplier: boolean;
+  seesAll: boolean;
+  currency: StudioCurrency;
+  totals: {
+    pettyCashSettled: number;
+    pettyCashUnsettled: number;
+    supplierPaymentsSettled: number;
+    supplierPaymentsUnsettled: number;
+    pendingReview: number;
+    supplierQuotations: number;
+  };
+}

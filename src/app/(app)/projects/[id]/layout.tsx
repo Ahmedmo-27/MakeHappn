@@ -49,10 +49,12 @@ async function ProjectFrame({
   const clientName = client?.brandName || client?.name || "Client";
   const canEdit = canManageProject(user, project);
   const canSeeProposal = canViewFinancials(user, project);
+  // Every project member can open Finances: anyone on the project may request petty cash.
   const proposalStatus = (project.proposalStatus ?? null) as ProjectProposalStatus | null;
   const sectionTabs = [
     { href: `/projects/${id}/setup`, label: "Setup" },
     ...(canSeeProposal ? [{ href: `/projects/${id}/proposal`, label: "Proposal" }] : []),
+    { href: `/projects/${id}/finances`, label: "Finances" },
     { href: `/projects/${id}/board`, label: "Tasks" },
   ];
 

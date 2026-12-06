@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { Instrument_Serif, JetBrains_Mono, Oooh_Baby } from "next/font/google";
+import { Inter, Instrument_Serif, JetBrains_Mono, Oooh_Baby } from "next/font/google";
 import { Suspense } from "react";
 import Script from "next/script";
 import { Interactions } from "@/components/fx/interactions";
@@ -40,6 +40,9 @@ const script = Oooh_Baby({
 
 const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono" });
 
+// The dashboard uses one plain, classic sans face; the display, script and mono faces stay on the brand pages.
+const classic = Inter({ subsets: ["latin"], variable: "--font-classic", display: "swap" });
+
 export const metadata: Metadata = {
   title: { default: "makehappn", template: "%s · makehappn" },
   description: "The operating system behind MakeHappn: from first inquiry to final applause.",
@@ -58,7 +61,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       data-theme="dark"
       suppressHydrationWarning
-      className={`${display.variable} ${sans.variable} ${script.variable} ${mono.variable}`}
+      className={`${display.variable} ${sans.variable} ${script.variable} ${mono.variable} ${classic.variable}`}
     >
       <body>
         <Script id="mh-theme" strategy="beforeInteractive">
