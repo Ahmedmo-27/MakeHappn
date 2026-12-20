@@ -2,7 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { connection } from "next/server";
-import { Sticker } from "@/components/brand/sticker";
+import { BrandMark } from "@/components/brand/brand-mark";
 import { Banner, PageFallback } from "@/components/banner";
 import { HealthBadge, StageTrack, loadDashboardBundle, money, pct } from "@/components/dashboard/shared";
 import { SubmitButton } from "@/components/submit-button";
@@ -182,7 +182,7 @@ async function DashboardOverview({
             </div>
             {exceptionCount === 0 ? (
               <div className="empty empty-illu">
-                <Sticker name="laptop" className="sticker-plate empty-sticker" />
+                <BrandMark name="grid" className="empty-sticker" />
                 <div><p>Nothing is on fire. Enjoy it.</p></div>
               </div>
             ) : (

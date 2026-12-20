@@ -297,22 +297,20 @@
   position: relative;
   overflow: hidden;
 }
-.sticker.lp-sticky {
+.brand-mark.lp-sticky {
   position: absolute;
   z-index: 2;
   top: 1.25rem;
   left: clamp(1rem, 4vw, 3rem);
-  width: min(220px, 24vw);
-  max-width: 220px;
+  width: min(120px, 24vw);
 }
-.sticker.model-card { width: min(280px, 100%); max-width: 280px; justify-self: start; }
-.sticker.lp-burst {
+.brand-mark.model-card { width: min(180px, 100%); justify-self: start; }
+.brand-mark.lp-burst {
   position: absolute;
   z-index: 2;
   right: clamp(1rem, 4vw, 3rem);
   bottom: 1.75rem;
-  width: min(190px, 22vw);
-  max-width: 190px;
+  width: min(120px, 22vw);
 }
 .lp-closing-title {
   margin: 0;

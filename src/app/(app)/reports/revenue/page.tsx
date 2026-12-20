@@ -24,7 +24,7 @@ async function ReportsRevenue() {
     <div className="card" style={{ padding: "1.5rem" }}>
       <h2 style={{ margin: "0 0 0.5rem", fontSize: "1.15rem" }}>Revenue by Studio Product</h2>
       <p className="hint" style={{ margin: "0 0 1.25rem", fontSize: "0.85rem" }}>
-        Breakdown across MakeHappen&apos;s 6 core service offerings.
+        Breakdown across MakeHappn&apos;s 6 core service offerings.
       </p>
 
       <div className="stack" style={{ gap: "1rem" }}>

@@ -1,4 +1,4 @@
-import { Sticker } from "@/components/brand/sticker";
+import { BrandMark } from "@/components/brand/brand-mark";
 import { ModuleTabs } from "@/components/module-tabs";
 
 const tabs = [
@@ -12,9 +12,8 @@ export default function PeopleLayout({ children }: { children: React.ReactNode }
     <div className="page">
       <header className="page-header">
         <div>
-          <Sticker name="meet-tape" className="people-tape" />
+          <BrandMark name="seal" className="people-tape" />
           <h1 className="title-compact">People</h1>
-          <p className="lede">Add the people who will sign in. A member works on one team, a team has one leader, and an owner sits outside the teams.</p>
         </div>
       </header>
       <ModuleTabs tabs={tabs} ariaLabel="People sections" style={{ marginBottom: "1.5rem" }} />

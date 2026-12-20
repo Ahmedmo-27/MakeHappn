@@ -1,5 +1,5 @@
 import { connection } from "next/server";
-import { Sticker } from "@/components/brand/sticker";
+import { BrandMark } from "@/components/brand/brand-mark";
 import { ModuleTabs } from "@/components/module-tabs";
 
 export default async function SalesLayout({ children }: { children: React.ReactNode }) {
@@ -15,11 +15,8 @@ export default async function SalesLayout({ children }: { children: React.ReactN
         <div>
           <p className="kicker">Studio CRM</p>
           <h1>New Opportunity</h1>
-          <p className="lede">
-            Log new client inquiries and decide on them within one working day.
-          </p>
         </div>
-        <Sticker name="crafting-curating" className="sticker-plate header-oval" />
+        <BrandMark name="seal" className="header-oval" />
       </header>
       <ModuleTabs tabs={tabs} ariaLabel="Sales sections" style={{ marginBottom: "1.5rem" }} />
       {children}

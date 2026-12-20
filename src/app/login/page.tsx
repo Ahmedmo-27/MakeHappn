@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { Sticker } from "@/components/brand/sticker";
+import { BrandMark } from "@/components/brand/brand-mark";
 import { LoginForm } from "@/components/login-form";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Wordmark } from "@/components/wordmark";
@@ -15,8 +15,8 @@ export default function LoginPage({
   return (
     <main className="login-screen">
       <section className="login-copy">
-        <Sticker name="badge-thumbs" className="sticker-plate login-sticker login-sticker-badge" />
-        <Sticker name="spark" className="sticker-plate login-sticker login-sticker-spark" />
+        <BrandMark name="seal" className="login-sticker login-sticker-badge" />
+        <BrandMark name="spark" className="login-sticker login-sticker-spark" />
         <div className="login-top">
           <Wordmark href="/" />
           <div className="login-top-actions">

@@ -33,7 +33,7 @@ async function NewInquiryForm({
       <p className="kicker" style={{ marginBottom: "0.75rem" }}>
         <Link href="/sales/inquiries">← Back to inquiries</Link>
       </p>
-      <div className="card form-card stack" style={{ maxWidth: "720px", gap: "1.25rem" }}>
+      <div className="card form-card stack form-wide" style={{ gap: "1.25rem" }}>
         <div className="form-header">
           <h2 className="form-title">New Inquiry</h2>
           <p className="form-subtitle">
@@ -41,7 +41,7 @@ async function NewInquiryForm({
           </p>
         </div>
         <form action={createInquiryFormAction} className="stack" style={{ gap: "1.15rem" }}>
-          <div className="form-row" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem" }}>
+          <div className="form-cols">
             <div className="form-group">
               <label htmlFor="brandName">Brand Name *</label>
               <input id="brandName" name="brandName" type="text" required maxLength={120} placeholder="e.g. Red Sea Global" className="input" />
@@ -50,9 +50,18 @@ async function NewInquiryForm({
               <label htmlFor="projectName">Project Name *</label>
               <input id="projectName" name="projectName" type="text" required maxLength={160} placeholder="e.g. Summer Pop-Up" className="input" />
             </div>
+            <div className="form-group">
+              <label htmlFor="product">Product *</label>
+              <select id="product" name="product" required defaultValue="" className="select">
+                <option value="" disabled>Select a product</option>
+                {INQUIRY_PRODUCTS.map((product) => (
+                  <option key={product} value={product}>{INQUIRY_PRODUCT_LABELS[product]}</option>
+                ))}
+              </select>
+            </div>
           </div>
 
-          <div className="form-row" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem" }}>
+          <div className="form-cols">
             <div className="form-group">
               <label htmlFor="clientName">Client Name *</label>
               <input id="clientName" name="clientName" type="text" required maxLength={120} placeholder="e.g. Fahad Al-Saud" className="input" />
@@ -61,16 +70,15 @@ async function NewInquiryForm({
               <label htmlFor="clientContact">Client Contact *</label>
               <input id="clientContact" name="clientContact" type="text" required maxLength={160} placeholder="Email or WhatsApp number" className="input" />
             </div>
-          </div>
-
-          <div className="form-group">
-            <label htmlFor="product">Product *</label>
-            <select id="product" name="product" required defaultValue="" className="select">
-              <option value="" disabled>Select a product</option>
-              {INQUIRY_PRODUCTS.map((product) => (
-                <option key={product} value={product}>{INQUIRY_PRODUCT_LABELS[product]}</option>
-              ))}
-            </select>
+            <div className="form-group">
+              <label htmlFor="source">Inquiry Source *</label>
+              <select id="source" name="source" required defaultValue="" className="select">
+                <option value="" disabled>Select a source</option>
+                {INQUIRY_SOURCES.map((source) => (
+                  <option key={source} value={source}>{INQUIRY_SOURCE_LABELS[source]}</option>
+                ))}
+              </select>
+            </div>
           </div>
 
           <div className="form-group">
@@ -85,7 +93,7 @@ async function NewInquiryForm({
             </div>
           </div>
 
-          <div className="form-row" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem" }}>
+          <div className="form-cols form-cols-4">
             <div className="form-group">
               <label htmlFor="deliveryDate">Delivery Date</label>
               <input id="deliveryDate" name="deliveryDate" type="date" className="input" />
@@ -94,9 +102,6 @@ async function NewInquiryForm({
               <label htmlFor="location">Location</label>
               <input id="location" name="location" type="text" maxLength={160} placeholder="e.g. Riyadh" className="input" />
             </div>
-          </div>
-
-          <div className="form-row" style={{ display: "grid", gridTemplateColumns: "1fr 2fr", gap: "1rem" }}>
             <div className="form-group">
               <label htmlFor="currency">Currency</label>
               <select id="currency" name="currency" defaultValue="USD" className="select">
@@ -112,18 +117,8 @@ async function NewInquiryForm({
           </div>
 
           <div className="form-group">
-            <label htmlFor="source">Inquiry Source *</label>
-            <select id="source" name="source" required defaultValue="" className="select">
-              <option value="" disabled>Select a source</option>
-              {INQUIRY_SOURCES.map((source) => (
-                <option key={source} value={source}>{INQUIRY_SOURCE_LABELS[source]}</option>
-              ))}
-            </select>
-          </div>
-
-          <div className="form-group">
             <label htmlFor="notes">Notes</label>
-            <textarea id="notes" name="notes" rows={4} placeholder="Anything the team should know about the brief" className="textarea" />
+            <textarea id="notes" name="notes" rows={3} placeholder="Anything the team should know about the brief" className="textarea" />
           </div>
 
           <div className="form-actions">

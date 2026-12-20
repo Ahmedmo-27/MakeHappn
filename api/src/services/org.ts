@@ -271,8 +271,8 @@ export async function ensureStudioClient() {
   await connectDB();
   if ((await Client.countDocuments()) === 0) {
     await Client.create({
-      name: "MakeHappen Studio Client",
-      brandName: "MakeHappen Partner",
+      name: "MakeHappn Studio Client",
+      brandName: "MakeHappn Partner",
       industry: "Experiential & Creative",
       contacts: [{ name: "Studio Contact", email: "client@makehappen.local", isPrimary: true }],
       status: "active",

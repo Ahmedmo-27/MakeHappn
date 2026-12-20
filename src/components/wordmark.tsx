@@ -5,19 +5,13 @@ type WordmarkProps = {
   href?: string;
 };
 
-/** Two-part lockup: italic serif "make" + sans "happn." in the current ink color. */
+/** The makehappn logo, drawn from the brand PNG as a mask so it takes the current text color. */
 export function Wordmark({ className, href }: WordmarkProps) {
   const classNames = ["wordmark", className].filter(Boolean).join(" ");
-  const mark = (
-    <>
-      <span className="wordmark-make">make</span>
-      <span className="wordmark-happn">happn</span>
-      <span className="dot">.</span>
-    </>
-  );
+  const mark = <span className="wordmark-logo" role="img" aria-label="makehappn" />;
   if (href) {
     return (
-      <Link href={href} className={classNames}>
+      <Link href={href} className={classNames} aria-label="makehappn">
         {mark}
       </Link>
     );

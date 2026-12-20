@@ -214,6 +214,22 @@ studioRouter.patch("/projects/:id/setup", validate(loose), send(async (req) => {
   await loadProject(req.params.id, actor(req), "manage");
   return projects.updateProjectSetup(req.params.id, req.body);
 }));
+studioRouter.patch("/projects/:id/setup/all", validate(z.object({
+  brief: z.string().optional(),
+  scopeItems: z.array(z.string()).optional(),
+  startDate: z.string().nullable().optional(),
+  deliveryDate: z.string().nullable().optional(),
+  teamUserIds: z.array(z.string()).optional(),
+  phases: z.array(z.object({
+    name: z.string(),
+    durationDays: z.number(),
+    ownerId: z.string().nullable().optional(),
+    deliverables: z.string().optional(),
+  })),
+})), send(async (req) => {
+  await loadProject(req.params.id, actor(req), "manage");
+  return projects.saveProjectSetupAll(req.params.id, req.body);
+}));
 studioRouter.patch("/projects/:id/setup/timeline", validate(z.object({
   startDate: z.string().nullable().optional(),
   deliveryDate: z.string().nullable().optional(),

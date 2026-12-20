@@ -28,7 +28,7 @@ export type TestUser = SessionUser & {
 export const TEST_ROSTER: TestUser[] = [
   {
     id: "0000000000000000000000a1",
-    name: "MakeHappen Owner",
+    name: "MakeHappn Owner",
     email: "owner@makehappen.local",
     password: TEST_PASSWORD,
     role: "owner",

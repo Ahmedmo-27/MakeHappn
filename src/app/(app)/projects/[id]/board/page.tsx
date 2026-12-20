@@ -77,7 +77,7 @@ async function ProjectBoard({
           <p>Everyone on this project shares one board. Open a task to read its brief and update its status.</p>
         </div>
         {canManage ? (
-          <Link className="btn btn-ghost" href={`/projects/${id}/setup/team`}>
+          <Link className="btn btn-ghost" href={`/projects/${id}/setup?edit=1`}>
             Manage project members
           </Link>
         ) : null}
@@ -88,7 +88,7 @@ async function ProjectBoard({
           <h3>No project members yet</h3>
           <p>
             {canManage
-              ? "Add members in the Team setup tab before creating project tasks."
+              ? "Add members in the project setup before creating project tasks."
               : "The project lead must add project members before tasks can be assigned."}
           </p>
         </div>

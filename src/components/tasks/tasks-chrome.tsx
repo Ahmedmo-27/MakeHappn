@@ -21,9 +21,6 @@ export function TasksChrome() {
         <div>
           <p className="kicker">Daily execution</p>
           <h1>Tasks &amp; Briefs</h1>
-          <p className="lede">
-            Your work by project. Open a task to read its brief, send work, and keep everyone in the loop.
-          </p>
         </div>
       </header>
       <ModuleTabs tabs={tabs} ariaLabel="Task views" style={{ marginBottom: "1.5rem" }} />
