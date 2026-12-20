@@ -7,6 +7,7 @@ import { canViewFinance, canViewPerformance, type SessionUser } from "@/lib/perm
 import { FUNCTIONAL_ROLE_LABELS, roleLabel } from "@/lib/domain";
 import { logout } from "@/app/actions/auth";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { MusicToggle } from "@/components/music-toggle";
 import { Wordmark } from "@/components/wordmark";
 
 const RAIL_STORAGE_KEY = "mh.rail.collapsed";
@@ -216,6 +217,7 @@ export function Rail({ user }: { user: SessionUser }) {
         </div>
         <div className="rail-foot">
           <ThemeToggle />
+          <MusicToggle />
           <form action={logout}>
             <button className="btn btn-rail" type="submit">Sign out</button>
           </form>

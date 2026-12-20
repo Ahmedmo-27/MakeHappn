@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
 import Link from "next/link";
-import { Sticker } from "@/components/brand/sticker";
+import { BrandMark } from "@/components/brand/brand-mark";
 import { Banner, PageFallback } from "@/components/banner";
 import { DATA_OFFLINE, orEmpty } from "@/lib/db";
 import { readMessage } from "@/lib/format";
@@ -72,7 +72,7 @@ async function CollectiveList({
 
       {members.length === 0 ? (
         <div className="empty empty-illu">
-          <Sticker name="dog" className="sticker-plate empty-sticker" />
+          <BrandMark name="spark" className="empty-sticker" />
           <div>
             <p>No collective partners found.</p>
             <p className="hint">Add artisans, suppliers, or specialized contractors to the studio network.</p>

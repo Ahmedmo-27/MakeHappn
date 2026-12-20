@@ -26,7 +26,6 @@ async function Clients() {
         <div>
           <p className="kicker">Accounts</p>
           <h1>Clients</h1>
-          <p className="lede">Every account, the projects already delivered, and the opportunities still in the pipeline.</p>
         </div>
         <Link className="btn btn-primary" href="/sales">Open pipeline</Link>
       </header>

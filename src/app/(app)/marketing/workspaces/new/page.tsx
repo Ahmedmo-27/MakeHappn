@@ -23,7 +23,7 @@ async function NewProject({ searchParams }: {
     <div className="page stack marketing-workspace">
       <Banner {...flash} />
       <Link href="/marketing">Back to marketing</Link>
-      <header className="page-header"><div><p className="kicker">Independent initiative</p><h1>New marketing project</h1><p className="lede">Create a studio campaign without a client project. Add its plan and content next.</p></div></header>
+      <header className="page-header"><div><p className="kicker">Independent initiative</p><h1>New marketing project</h1></div></header>
       <form action={createIndependentMarketingAction} className="panel stack form-card">
         <label className="field"><span>Project name</span><input name="name" className="input" maxLength={160} required placeholder="e.g. Studio stories - December" /></label>
         <div><SubmitButton>Create marketing project</SubmitButton></div>

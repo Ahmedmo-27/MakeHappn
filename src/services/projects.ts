@@ -46,16 +46,8 @@ export function getProjectTeam(projectId: string) {
   return api<{ members: TeamMember[]; candidates: TeamMember[] }>(`/projects/${projectId}/team`);
 }
 
-export function updateProjectSetup(projectId: string, input: Record<string, unknown>) {
-  return api<any>(`/projects/${projectId}/setup`, { method: "PATCH", body: input });
-}
-
-export function updateProjectTimeline(projectId: string, input: Record<string, unknown>) {
-  return api<unknown>(`/projects/${projectId}/setup/timeline`, { method: "PATCH", body: input });
-}
-
-export function updateProjectSetupDeliverables(projectId: string, phases: Array<{ name: string; deliverables: string }>) {
-  return api<unknown>(`/projects/${projectId}/setup/deliverables`, { method: "PATCH", body: { phases } });
+export function saveProjectSetupAll(projectId: string, input: Record<string, unknown>) {
+  return api<unknown>(`/projects/${projectId}/setup/all`, { method: "PATCH", body: input });
 }
 
 export function updateProjectKickoff(projectId: string, kickoffAt: string) {
@@ -73,14 +65,6 @@ export function getProjectCommunicationDetails(projectId: string) {
 
 export function notifyProjectTeam(projectId: string) {
   return api<{ sentCount: number }>(`/projects/${projectId}/notify-team`, { body: {} });
-}
-
-export function addProjectMember(projectId: string, userId: string) {
-  return api<{ ok: true }>(`/projects/${projectId}/members`, { body: { userId } });
-}
-
-export function removeProjectMember(projectId: string, userId: string) {
-  return api<{ ok: true }>(`/projects/${projectId}/members/remove`, { body: { userId } });
 }
 
 export function getOwnAvailability() {

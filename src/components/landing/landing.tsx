@@ -13,7 +13,7 @@ import {
   useTransform,
   useVelocity,
 } from "motion/react";
-import { Sticker } from "@/components/brand/sticker";
+import { BrandMark } from "@/components/brand/brand-mark";
 import { Wordmark } from "@/components/wordmark";
 import { HeroPicker, HeroVisual } from "./hero-scenes/hero-visual";
 import { PROJECT_STAGES, STAGE_LABELS, STUDIO_PRODUCT_LABELS, STUDIO_PRODUCTS } from "@/lib/domain";
@@ -293,7 +293,7 @@ function Model() {
           No step moves forward without alignment. Every phase knows who owns it, what it needs,
           and what it must hand over.
         </p>
-        <Sticker name="studio-card" className="model-card" />
+        <BrandMark name="grid" className="model-card" />
       </div>
       <div className="lp-phase-list">
         {PHASES.map((phase, i) => (
@@ -572,8 +572,8 @@ function Closing() {
         setPos({ x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100 });
       }}
     >
-      <Sticker name="sticky-manifesto" className="lp-sticky" />
-      <Sticker name="burst-script" className="lp-burst" />
+      <BrandMark name="seal" className="lp-sticky" />
+      <BrandMark name="spark" className="lp-burst" />
       <p className="kicker">Ready when you are</p>
       <h2
         className="lp-closing-title"

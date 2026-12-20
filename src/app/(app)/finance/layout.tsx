@@ -15,7 +15,6 @@ export default function FinanceLayout({ children }: { children: React.ReactNode 
         <div>
           <p className="kicker">Financial control</p>
           <h1>Finance</h1>
-          <p className="lede">Project sales, receivables, payables, expenses and cash position for the selected period.</p>
         </div>
       </header>
       <ModuleTabs tabs={tabs} ariaLabel="Finance sections" style={{ marginBottom: "1.5rem" }} />

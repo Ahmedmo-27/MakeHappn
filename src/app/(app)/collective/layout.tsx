@@ -12,9 +12,6 @@ export default function CollectiveLayout({ children }: { children: React.ReactNo
         <div>
           <p className="kicker">Studio Network</p>
           <h1>The Collective</h1>
-          <p className="lede">
-            MakeHappen&apos;s master directory of artisans, spatial makers, specialized fabricators, venue partners, and technical contractors.
-          </p>
         </div>
       </header>
       <ModuleTabs tabs={tabs} ariaLabel="Collective sections" style={{ marginBottom: "1.5rem" }} />

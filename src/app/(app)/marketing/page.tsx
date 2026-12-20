@@ -38,7 +38,7 @@ async function Marketing({ searchParams }: {
     <div className="page page-wide stack marketing-workspace">
       <Banner error={flash.error ?? (!data || !legacy ? DATA_OFFLINE : undefined)} notice={flash.notice} />
       <header className="page-header">
-        <div><p className="kicker">Studio communication</p><h1>Marketing</h1><p className="lede">Turn project work into meaningful studio communication.</p></div>
+        <div><p className="kicker">Studio communication</p><h1>Marketing</h1></div>
         <Link href="/marketing/workspaces/new" className="btn btn-primary">+ New marketing project</Link>
       </header>
 

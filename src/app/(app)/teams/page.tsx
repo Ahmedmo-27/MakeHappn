@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { createTeamAction, promoteLeaderAction, renameTeamAction } from "@/app/actions/org";
-import { Sticker } from "@/components/brand/sticker";
+import { BrandMark } from "@/components/brand/brand-mark";
 import { Banner, PageFallback } from "@/components/banner";
 import { EmployeeAvatar } from "@/components/employee-avatar";
 import { SubmitButton } from "@/components/submit-button";
@@ -40,15 +40,11 @@ async function Teams({
         <div>
           <p className="kicker">Studio Organization</p>
           <h1 className="title-compact">Lanes & Operating Structure</h1>
-          <p className="lede">
-            A multidisciplinary team built around three connected functions — Vision & Design, Project & Delivery, and Communication.
-            &ldquo;Everyone has a lane · Projects move across lanes · Ownership is clear at every handover.&rdquo;
-          </p>
           <p className="hint">
             Roster edits live in <Link href="/people">People</Link>. Lane load snapshot: <Link href="/dashboard/team">Command Center → Team</Link>.
           </p>
         </div>
-        <Sticker name="checkerboard" className="header-grid" />
+        <BrandMark name="grid" className="header-grid" />
       </header>
       <form action={createTeamAction} className="row card form-card" style={{ maxWidth: "640px", alignItems: "flex-end", gap: "0.85rem" }}>
         <label className="field" style={{ flex: 1 }}>

@@ -13,7 +13,7 @@ export function applyTheme(theme: "light" | "dark") {
   } catch {
     /* Private browsing can block storage. The attribute still switches this visit. */
   }
-  const color = theme === "light" ? "#f6f4f2" : "#000000";
+  const color = theme === "light" ? "#ffffff" : "#000000";
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", color);
   document.querySelector('meta[name="color-scheme"]')?.setAttribute("content", theme);
 }

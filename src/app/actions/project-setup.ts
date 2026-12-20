@@ -10,15 +10,11 @@ import { getCurrentUser } from "@/lib/session";
 import { PROJECT_SETUP_PHASES } from "@/lib/domain";
 import { googleMeetScheduleUrl } from "@/lib/google-meet";
 import {
-  addProjectMember,
   getProjectCommunicationDetails,
   notifyProjectTeam,
-  removeProjectMember,
+  saveProjectSetupAll,
   setOwnAvailability,
   updateProjectKickoff,
-  updateProjectSetupDeliverables,
-  updateProjectSetup,
-  updateProjectTimeline,
 } from "@/services/projects";
 
 function dateOrNull(value: string, label: string) {
@@ -28,62 +24,31 @@ function dateOrNull(value: string, label: string) {
   return date.toISOString();
 }
 
-export async function saveProjectSetupAction(formData: FormData): Promise<void> {
+/** The one-page setup form: overview, scope, dates, team and phases are saved together. */
+export async function saveProjectSetupAllAction(formData: FormData): Promise<void> {
   const projectId = field(formData, "projectId");
   const path = `/projects/${projectId}/setup`;
   try {
     await getCurrentUser();
-    await updateProjectSetup(projectId, {
+    await saveProjectSetupAll(projectId, {
       brief: field(formData, "brief"),
       scopeItems: fieldList(formData, "scopeItems"),
-    });
-    refresh();
-  } catch (error) {
-    unstable_rethrow(error);
-    redirectWith(path, { error: messageOf(error) });
-  }
-  redirectWith(path, { notice: "Overview and scope saved" });
-}
-
-export async function saveProjectTimelineAction(formData: FormData): Promise<void> {
-  const projectId = field(formData, "projectId");
-  const path = `/projects/${projectId}/setup/timeline`;
-  try {
-    await getCurrentUser();
-    await updateProjectTimeline(projectId, {
       startDate: dateOrNull(field(formData, "startDate"), "Start date"),
       deliveryDate: dateOrNull(field(formData, "deliveryDate"), "Delivery date"),
+      teamUserIds: fieldList(formData, "teamUserIds"),
       phases: PROJECT_SETUP_PHASES.map((name, index) => ({
         name,
-        durationDays: field(formData, `duration-${index}`).trim()
-          ? Number(field(formData, `duration-${index}`))
-          : 0,
+        durationDays: field(formData, `duration-${index}`).trim() ? Number(field(formData, `duration-${index}`)) : 0,
         ownerId: field(formData, `owner-${index}`) || null,
+        deliverables: field(formData, `deliverables-${index}`),
       })),
     });
     refresh();
   } catch (error) {
     unstable_rethrow(error);
-    redirectWith(path, { error: messageOf(error) });
+    redirectWith(`${path}?edit=1`, { error: messageOf(error) });
   }
-  redirectWith(path, { notice: "Timeline and phases saved" });
-}
-
-export async function saveProjectDeliverablesAction(formData: FormData): Promise<void> {
-  const projectId = field(formData, "projectId");
-  const path = `/projects/${projectId}/setup/deliverables`;
-  try {
-    await getCurrentUser();
-    await updateProjectSetupDeliverables(projectId, PROJECT_SETUP_PHASES.map((name, index) => ({
-        name,
-        deliverables: field(formData, `deliverables-${index}`),
-      })));
-    refresh();
-  } catch (error) {
-    unstable_rethrow(error);
-    redirectWith(path, { error: messageOf(error) });
-  }
-  redirectWith(path, { notice: "Deliverables saved" });
+  redirectWith(path, { notice: "Project setup saved" });
 }
 
 export async function scheduleProjectKickoffAction(formData: FormData): Promise<void> {
@@ -111,14 +76,14 @@ export async function scheduleProjectKickoffAction(formData: FormData): Promise<
     await updateProjectKickoff(projectId, kickoffAt);
   } catch (error) {
     unstable_rethrow(error);
-    redirectWith(`/projects/${projectId}/setup/deliverables`, { error: messageOf(error) });
+    redirectWith(`/projects/${projectId}/setup`, { error: messageOf(error) });
   }
   redirect(calendarUrl);
 }
 
 export async function notifyProjectTeamAction(formData: FormData): Promise<void> {
   const projectId = field(formData, "projectId");
-  const path = `/projects/${projectId}/setup/deliverables`;
+  const path = `/projects/${projectId}/setup`;
   let sentCount: number;
   try {
     await getCurrentUser();
@@ -130,34 +95,6 @@ export async function notifyProjectTeamAction(formData: FormData): Promise<void>
     redirectWith(path, { error: messageOf(error) });
   }
   redirectWith(path, { notice: `Email sent to ${sentCount} project ${sentCount === 1 ? "member" : "members"}` });
-}
-
-export async function addProjectMemberAction(formData: FormData): Promise<void> {
-  const projectId = field(formData, "projectId");
-  const path = `/projects/${projectId}/setup/team`;
-  try {
-    await getCurrentUser();
-    await addProjectMember(projectId, field(formData, "userId"));
-    refresh();
-  } catch (error) {
-    unstable_rethrow(error);
-    redirectWith(path, { error: messageOf(error) });
-  }
-  redirectWith(path, { notice: "Team member added" });
-}
-
-export async function removeProjectMemberAction(formData: FormData): Promise<void> {
-  const projectId = field(formData, "projectId");
-  const path = `/projects/${projectId}/setup/team`;
-  try {
-    await getCurrentUser();
-    await removeProjectMember(projectId, field(formData, "userId"));
-    refresh();
-  } catch (error) {
-    unstable_rethrow(error);
-    redirectWith(path, { error: messageOf(error) });
-  }
-  redirectWith(path, { notice: "Team member removed" });
 }
 
 export async function setOwnAvailabilityAction(formData: FormData): Promise<void> {

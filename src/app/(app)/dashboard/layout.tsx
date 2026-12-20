@@ -29,7 +29,6 @@ export default async function DashboardLayout({ children }: { children: React.Re
           <h1>
             {greeting}, <span className="accent-text">{user.name.split(" ")[0]}.</span>
           </h1>
-          <p className="lede">Studio perspectives across business, projects, team, and finance.</p>
         </div>
         {canCreateProjectDirectly(user) ? (
           <Link className="btn btn-primary" href="/projects/new">

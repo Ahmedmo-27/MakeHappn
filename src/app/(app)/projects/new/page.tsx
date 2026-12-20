@@ -2,7 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { connection } from "next/server";
-import { Sticker } from "@/components/brand/sticker";
+import { BrandMark } from "@/components/brand/brand-mark";
 import { Banner, PageFallback } from "@/components/banner";
 import { SubmitButton } from "@/components/submit-button";
 import { readMessage } from "@/lib/format";
@@ -49,12 +49,9 @@ async function NewProjectForm({
         <div>
           <p className="kicker">Projects</p>
           <h1>Start a new project</h1>
-          <p className="lede">
-            Configure client, products, project lead, and commercial baseline. Projects are issued a sequential code (e.g. MH-2026-001).
-          </p>
         </div>
         <div className="stack" style={{ alignItems: "flex-end", gap: "0.85rem" }}>
-          <Sticker name="wordmark-sticker" className="header-mark" />
+          <BrandMark name="grid" className="header-mark" />
           <Link className="btn btn-ghost" href="/projects">
             Cancel
           </Link>

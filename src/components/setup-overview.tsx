@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { SubmitButton } from "@/components/submit-button";
 import { EmployeeAvatar } from "@/components/employee-avatar";
 import { SummaryCard, SummaryItem, SummaryText } from "@/components/setup-summary";
@@ -117,9 +116,6 @@ export function SetupOverview({
               <div className="form-actions"><SubmitButton>Schedule in Google Calendar</SubmitButton></div>
             </form>
           </details>
-          <p className="hint" style={{ margin: 0 }}>
-            Something changed? <Link href={`/projects/${id}/setup?edit=1`}>Reopen setup</Link> · <Link href={`/projects/${id}/edit`}>Project name, client or lead</Link>
-          </p>
         </div>
       ) : null}
     </div>

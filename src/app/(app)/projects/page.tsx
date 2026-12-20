@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { connection } from "next/server";
-import { Sticker } from "@/components/brand/sticker";
+import { BrandMark } from "@/components/brand/brand-mark";
 import { Banner, PageFallback } from "@/components/banner";
 import { readMessage } from "@/lib/format";
 import { orEmpty } from "@/lib/db";
@@ -58,9 +58,6 @@ async function ProjectsList({
         <div>
           <p className="kicker">Studio Portfolio</p>
           <h1>Projects</h1>
-          <p className="lede">
-            Enterprise creative and experiential projects. Open a project to set it up, build its proposal, and manage its tasks.
-          </p>
         </div>
         {canCreateProjectDirectly(user) ? (
           <Link className="btn btn-primary" href="/projects/new">
@@ -93,7 +90,7 @@ async function ProjectsList({
 
       {projects.length === 0 ? (
         <div className="empty empty-illu">
-          <Sticker name="dog" className="sticker-plate empty-sticker" />
+          <BrandMark name="spark" className="empty-sticker" />
           <div>
             <p>No projects found matching the filter.</p>
             <p className="hint">

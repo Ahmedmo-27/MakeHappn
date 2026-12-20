@@ -314,6 +314,74 @@ export async function updateProjectSetupDeliverables(
   return updated;
 }
 
+/**
+ * One-page setup: brief, scope, dates, team, and every phase's duration, owner and deliverables
+ * are validated together and written in a single update. A phase owner joins the team automatically.
+ */
+export async function saveProjectSetupAll(
+  projectId: string,
+  input: {
+    brief?: string;
+    scopeItems?: string[];
+    startDate?: string | null;
+    deliveryDate?: string | null;
+    teamUserIds?: string[];
+    phases: Array<{ name: string; durationDays: number; ownerId?: string | null; deliverables?: string }>;
+  },
+) {
+  await connectDB();
+  const start = input.startDate ? new Date(input.startDate) : null;
+  const delivery = input.deliveryDate ? new Date(input.deliveryDate) : null;
+  if (!start || !delivery) throw new Error("Set both the project start date and delivery date");
+  if (Number.isNaN(start.getTime()) || Number.isNaN(delivery.getTime())) throw new Error("Enter valid dates");
+  if (delivery < start) throw new Error("Delivery date can't be before the start date");
+  if (input.phases.length !== PROJECT_SETUP_PHASES.length) throw new Error("All project phases are required");
+
+  const project = await Project.findById(projectId).select("projectLeadId").lean();
+  if (!project) throw new Error("Project not found");
+  const leadId = String(project.projectLeadId);
+
+  const phases = input.phases.map((phase, index) => {
+    if (phase.name !== PROJECT_SETUP_PHASES[index]) throw new Error("Project phases can't be changed");
+    if (!Number.isInteger(phase.durationDays) || phase.durationDays < 0 || phase.durationDays > 3650) {
+      throw new Error(`Enter a valid duration for ${phase.name}`);
+    }
+    if (phase.ownerId && !Types.ObjectId.isValid(phase.ownerId)) throw new Error(`Choose a project member to own ${phase.name}`);
+    return {
+      name: phase.name,
+      durationDays: phase.durationDays,
+      ownerId: phase.ownerId ? new Types.ObjectId(phase.ownerId) : null,
+      deliverables: (phase.deliverables ?? "").trim().slice(0, 5000),
+    };
+  });
+
+  const wanted = new Set([...(input.teamUserIds ?? []), ...phases.flatMap((p) => (p.ownerId ? [String(p.ownerId)] : []))]);
+  wanted.delete(leadId);
+  const ids = [...wanted];
+  if (ids.some((id) => !Types.ObjectId.isValid(id))) throw new Error("Choose valid team members");
+  if (ids.length) {
+    const found = await User.countDocuments({ _id: { $in: ids }, isActive: { $ne: false }, isVacant: { $ne: true } });
+    if (found !== ids.length) throw new Error("One of the selected people is no longer available");
+  }
+
+  const updated = await Project.findByIdAndUpdate(
+    projectId,
+    {
+      $set: {
+        brief: input.brief?.trim() ?? "",
+        scopeItems: [...new Set(input.scopeItems ?? [])],
+        startDate: start,
+        deliveryDate: delivery,
+        teamUserIds: ids.map((id) => new Types.ObjectId(id)),
+        setupPhases: phases,
+      },
+    },
+    { returnDocument: "after", runValidators: true },
+  );
+  if (!updated) throw new Error("Project not found");
+  return updated;
+}
+
 export async function updateProjectKickoff(projectId: string, kickoffAt: string) {
   await connectDB();
   const date = new Date(kickoffAt);

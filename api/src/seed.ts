@@ -124,11 +124,11 @@ async function main() {
   console.log("Seeded lanes:", STUDIO_LANES.join(", "));
 
   // 2. Seed Default Client
-  let defaultClient = await Client.findOne({ name: "MakeHappen Studio Client" });
+  let defaultClient = await Client.findOne({ name: { $in: ["MakeHappn Studio Client", "MakeHappen Studio Client"] } });
   if (!defaultClient) {
     defaultClient = await Client.create({
-      name: "MakeHappen Studio Client",
-      brandName: "MakeHappen Enterprise",
+      name: "MakeHappn Studio Client",
+      brandName: "MakeHappn Enterprise",
       industry: "Experiential & Creative",
       contacts: [
         {
@@ -186,7 +186,7 @@ async function main() {
   const legacyOwner = await User.findOne({ email: legacyEmail });
   if (!legacyOwner) {
     await User.create({
-      name: process.env.SEED_OWNER_NAME || "MakeHappen Owner",
+      name: process.env.SEED_OWNER_NAME || "MakeHappn Owner",
       email: legacyEmail,
       passwordHash,
       role: "owner",
