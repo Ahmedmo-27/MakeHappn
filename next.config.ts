@@ -1,8 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
+  // cacheComponents stays off: OpenNext cannot resume partially prerendered pages on Workers (React #419).
   serverExternalPackages: ["mongoose"],
   async redirects() {
     // Setup used to be four tabs; it is now one page.
