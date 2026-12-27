@@ -50,7 +50,9 @@ export function scheduleInquiryCall(id: string, callAt: string, notes: string) {
 }
 
 export function approveInquiry(id: string, projectLeadIds: string[]) {
-  return api<InquiryRecord>(`/inquiries/${id}/approve`, { body: { projectLeadIds } });
+  return api<{ inquiry: InquiryRecord; emailsSent: number; emailsTotal: number }>(`/inquiries/${id}/approve`, {
+    body: { projectLeadIds },
+  });
 }
 
 export function assignInquiryLeads(id: string, projectLeadIds: string[]) {

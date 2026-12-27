@@ -1,7 +1,7 @@
 import { SubmitButton } from "@/components/submit-button";
 import { EmployeeAvatar } from "@/components/employee-avatar";
 import { SummaryCard, SummaryItem, SummaryText } from "@/components/setup-summary";
-import { notifyProjectTeamAction, scheduleProjectKickoffAction } from "@/app/actions/project-setup";
+import { notifyProjectTeamAction } from "@/app/actions/project-setup";
 import { PROJECT_SETUP_PHASES, STUDIO_PRODUCT_LABELS, type StudioProduct } from "@/lib/domain";
 import { formatDate, formatDateTime, toDateInput } from "@/lib/format";
 import { countWorkingDays } from "@/lib/project-timeline";
@@ -34,7 +34,6 @@ export function SetupOverview({
   const start = project.startDate ? toDateInput(project.startDate) : "";
   const end = project.deliveryDate ? toDateInput(project.deliveryDate) : "";
   const workdays = start && end ? countWorkingDays(start, end) : null;
-  const kickoffAt = project.kickoffAt ? new Date(project.kickoffAt).toISOString().slice(0, 16) : "";
 
   return (
     <div className="stack" style={{ gap: "1.25rem" }}>
@@ -98,26 +97,10 @@ export function SetupOverview({
         {canEdit ? (
           <form action={notifyProjectTeamAction} className="form-actions">
             <input type="hidden" name="projectId" value={id} />
-            <SubmitButton variant="ghost">Notify the team</SubmitButton>
+            <SubmitButton variant="success">Project Kickoff</SubmitButton>
           </form>
         ) : null}
       </SummaryCard>
-
-      {canEdit ? (
-        <div className="stack" style={{ gap: "0.75rem", maxWidth: "900px" }}>
-          <details className="disclosure">
-            <summary>Schedule or change the kick-off meeting</summary>
-            <form action={scheduleProjectKickoffAction} className="stack" style={{ gap: "0.85rem", marginTop: "1rem" }}>
-              <input type="hidden" name="projectId" value={id} />
-              <div className="form-group" style={{ maxWidth: "24rem" }}>
-                <label htmlFor="kickoffAt">Kick-off date and time</label>
-                <input id="kickoffAt" name="kickoffAt" type="datetime-local" required className="input" defaultValue={kickoffAt} />
-              </div>
-              <div className="form-actions"><SubmitButton>Schedule in Google Calendar</SubmitButton></div>
-            </form>
-          </details>
-        </div>
-      ) : null}
     </div>
   );
 }

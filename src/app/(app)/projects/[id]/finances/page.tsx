@@ -148,7 +148,7 @@ async function FinancesTab({
   ];
 
   return (
-    <div className="stack" style={{ gap: "1.5rem" }}>
+    <div className="stack fin-boxed" style={{ gap: "1.5rem" }}>
       <Banner error={flash.error} notice={flash.notice} />
 
       <header>

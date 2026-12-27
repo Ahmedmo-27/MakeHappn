@@ -4,15 +4,17 @@ import { Suspense } from "react";
 import { connection } from "next/server";
 import { BrandMark } from "@/components/brand/brand-mark";
 import { Banner, PageFallback } from "@/components/banner";
-import { HealthBadge, StageTrack, loadDashboardBundle, money, pct } from "@/components/dashboard/shared";
+import { HealthBadge, StageTrack, loadDashboardBundle, money } from "@/components/dashboard/shared";
 import { SubmitButton } from "@/components/submit-button";
 import { InquiryCard } from "@/components/inquiry-card";
+import { ProjectStartItems, type ProjectToStart } from "@/components/project-start-items";
+import { ProjectStartPopup } from "@/components/project-start-popup";
 import { orEmpty } from "@/lib/db";
-import { formatDate, readMessage } from "@/lib/format";
+import { formatCurrency, formatDate, readMessage } from "@/lib/format";
 import { getCurrentUser } from "@/lib/session";
 import { listInquiries } from "@/services/inquiries";
-import { createDecisionFormAction, createGoalFormAction, decideFormAction } from "@/app/actions/studio-ops";
-import { STAGE_LABELS, inquiryNeedsAttention } from "@/lib/domain";
+import { createDecisionFormAction, decideFormAction } from "@/app/actions/studio-ops";
+import { STAGE_LABELS, INQUIRY_PRODUCT_LABELS, inquiryNeedsAttention } from "@/lib/domain";
 
 const LEGACY_VIEWS: Record<string, string> = {
   business: "/dashboard/business",
@@ -49,6 +51,20 @@ async function DashboardOverview({
   const data = await loadDashboardBundle(user);
   const inquiries = await orEmpty(() => listInquiries(), []);
   const checkedAt = new Date();
+  const toStart: ProjectToStart[] = inquiries
+    .filter((inquiry) => inquiry.status === "approved" && !inquiry.convertedProjectId)
+    .map((inquiry) => ({
+      id: inquiry._id,
+      projectName: inquiry.projectName,
+      brandName: inquiry.brandName,
+      product: INQUIRY_PRODUCT_LABELS[inquiry.product],
+      delivery: inquiry.deliveryDate ? formatDate(inquiry.deliveryDate) : "",
+      budget: inquiry.budget ? formatCurrency(inquiry.budget, inquiry.currency) : "",
+      location: inquiry.location,
+      isMine: inquiry.projectLeadIds.some((lead) => String(lead._id) === user.id),
+      leads: inquiry.projectLeadIds.map((lead) => lead.name).join(", "),
+    }))
+    .filter((item) => item.isMine || isExec);
   const pendingInquiries = inquiries
     .filter((inquiry) => inquiry.status === "pending")
     .sort(
@@ -58,14 +74,8 @@ async function DashboardOverview({
     );
   const {
     now,
-    goals,
     decisions,
     activeProjects,
-    openLeads,
-    pipelineLabel,
-    contractedLabel,
-    totalProjectedMargin,
-    totalContractedValue,
     atRiskProjects,
     overdueInvoices,
     overdueTasks,
@@ -78,42 +88,23 @@ async function DashboardOverview({
   return (
     <>
       <Banner error={flash.error} notice={flash.notice} />
+      <ProjectStartPopup items={toStart.filter((item) => item.isMine)} />
       <p className="lede" style={{ marginTop: "-0.5rem", marginBottom: "1.25rem" }}>
         {exceptionCount > 0
           ? `${exceptionCount} thing${exceptionCount === 1 ? "" : "s"} need${exceptionCount === 1 ? "s" : ""} your attention across ${activeProjects.length} live projects.`
           : `Everything is on track across ${activeProjects.length} live projects.`}
       </p>
       <div className="stack" style={{ gap: "1.6rem" }}>
-        <div className="kpi-grid">
-          <div className="kpi">
-            <span className="kpi-label">Active contract value</span>
-            <span className="kpi-value">{contractedLabel}</span>
-            <span className="kpi-sub">{activeProjects.length} live projects</span>
-          </div>
-          <div className="kpi">
-            <span className="kpi-label">Sales pipeline</span>
-            <span className="kpi-value">{pipelineLabel}</span>
-            <span className="kpi-sub">{openLeads.length} open opportunities</span>
-          </div>
-          <div className={`kpi ${atRiskProjects.length > 0 ? "is-danger" : "is-good"}`}>
-            <span className="kpi-label">Portfolio health</span>
-            <span className="kpi-value">{atRiskProjects.length > 0 ? `${atRiskProjects.length} at risk` : "On track"}</span>
-            <span className="kpi-sub">{activeProjects.length - atRiskProjects.length} of {activeProjects.length} healthy</span>
-          </div>
-          {isExec ? (
-            <div className="kpi is-accent">
-              <span className="kpi-label">Projected margin <span>{pct(totalProjectedMargin, totalContractedValue)}%</span></span>
-              <span className="kpi-value">{money(totalProjectedMargin)}</span>
-              <span className="kpi-sub">After committed and actual costs</span>
+        {toStart.length > 0 ? (
+          <section>
+            <div className="section-head">
+              <div>
+                <span className="section-index">Ready to plan</span>
+              </div>
             </div>
-          ) : (
-            <div className="kpi is-accent">
-              <span className="kpi-label">My open tasks</span>
-              <span className="kpi-value">{myTasks.length}</span>
-              <span className="kpi-sub">You are the accountable owner</span>
-            </div>
-          )}
-        </div>
+            <ProjectStartItems items={toStart} glow />
+          </section>
+        ) : null}
 
         {pendingInquiries.length > 0 ? (
           <section>
@@ -133,24 +124,6 @@ async function DashboardOverview({
 
         {isExec ? (
           <div className="split">
-            <section className="panel">
-              <div className="section-head"><h2>Quarterly goals</h2></div>
-              {goals.length === 0 ? <p className="muted">No goals for this year yet.</p> : goals.map((goal) => (
-                <p key={String(goal._id)}><strong>Q{goal.quarter} {goal.year}</strong> · {goal.title} · {goal.progress}% · {goal.target}</p>
-              ))}
-              <form action={createGoalFormAction} className="stack">
-                <div className="form-row form-row-2">
-                  <label className="field"><span>Year</span><input className="input" name="year" type="number" defaultValue={now.getFullYear()} /></label>
-                  <label className="field"><span>Quarter</span><input className="input" name="quarter" type="number" min="1" max="4" defaultValue={Math.floor(now.getMonth() / 3) + 1} /></label>
-                </div>
-                <label className="field"><span>Goal</span><input className="input" name="title" required /></label>
-                <div className="form-row form-row-2">
-                  <label className="field"><span>Target</span><input className="input" name="target" /></label>
-                  <label className="field"><span>Progress %</span><input className="input" name="progress" type="number" min="0" max="100" defaultValue={0} /></label>
-                </div>
-                <SubmitButton>Save goal</SubmitButton>
-              </form>
-            </section>
             <section className="panel">
               <div className="section-head"><h2>Decisions for the founder</h2></div>
               {decisions.filter((item) => item.status === "open").map((item) => (

@@ -73,14 +73,20 @@ export async function scheduleInquiryCallFormAction(formData: FormData): Promise
 export async function approveInquiryFormAction(formData: FormData): Promise<void> {
   const id = field(formData, "inquiryId");
   const path = `${LIST}/${id}`;
+  let notice = "";
   try {
-    await approveInquiry(id, fieldList(formData, "projectLeadIds"));
+    const { emailsSent, emailsTotal } = await approveInquiry(id, fieldList(formData, "projectLeadIds"));
+    notice =
+      "Approved. " +
+      (emailsSent > 0
+        ? `${emailsSent} of ${emailsTotal} project ${emailsTotal === 1 ? "lead was" : "leads were"} emailed. They can start project planning from their dashboard.`
+        : "No email was sent because email is not configured. The project lead will see it on their dashboard.");
     refresh();
   } catch (error) {
     unstable_rethrow(error);
     redirectWith(path, { error: messageOf(error) });
   }
-  redirectWith(path, { notice: "Inquiry approved. Convert it to project setup when ready." });
+  redirectWith(path, { notice });
 }
 
 export async function assignInquiryLeadsFormAction(formData: FormData): Promise<void> {

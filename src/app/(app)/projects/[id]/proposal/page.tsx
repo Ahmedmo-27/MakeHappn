@@ -168,7 +168,7 @@ async function ProposalTab({
             ) : null}
           </div>
 
-          <details className="disclosure">
+          <details className="disclosure" open>
             <summary>Items ({current?.lines.length ?? 0}) · {formatCurrency(proposal.total, proposal.currency)}</summary>
             <div className="table-wrap" style={{ marginTop: "0.75rem" }}>
               <table className="data-table">
@@ -188,7 +188,7 @@ async function ProposalTab({
             {(current?.discountPercent ?? 0) > 0 ? <p className="hint">Includes a {current?.discountPercent}% discount.</p> : null}
           </details>
 
-          <details className="disclosure">
+          <details className="disclosure" open>
             <summary>Scope and payment terms</summary>
             <dl className="ps-list" style={{ marginTop: "0.75rem" }}>
               <SummaryItem label="What the quotation covers"><SummaryText value={proposal.scopeSummary} empty="Not added" /></SummaryItem>

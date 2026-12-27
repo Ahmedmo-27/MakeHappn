@@ -11,11 +11,11 @@ import { getCurrentUser } from "@/lib/session";
 import { getInquiry } from "@/services/inquiries";
 import { listDirectory } from "@/services/org";
 import {
+  approveInquiryFormAction,
   assignInquiryLeadsFormAction,
   convertInquiryFormAction,
   declineInquiryFormAction,
   scheduleInquiryCallFormAction,
-  startProjectPlanningFormAction,
 } from "@/app/actions/inquiries";
 import { inquiryApology } from "@/lib/inquiry-apology";
 import {
@@ -93,7 +93,10 @@ async function InquiryDetail({
       {people.map((person) => (
         <label key={String(person._id)}>
           <input type="checkbox" name="projectLeadIds" value={String(person._id)} defaultChecked={leadIds.has(String(person._id))} />
-          {person.name}{person.title ? ` (${person.title})` : ""}
+          <span className="setup-person">
+            <span>{person.name}</span>
+            {person.title ? <small className="muted">{person.title}</small> : null}
+          </span>
         </label>
       ))}
     </div>
@@ -159,14 +162,14 @@ async function InquiryDetail({
               <p className="hint">Saves the call time, then opens Google Calendar to finish the invite with a Meet link.</p>
             </form>
 
-            <form action={startProjectPlanningFormAction} className="card stack" style={{ gap: "0.85rem" }}>
+            <form action={approveInquiryFormAction} className="card stack" style={{ gap: "0.85rem" }}>
               <h3 style={{ margin: 0 }}>
                 Approved <span style={{ color: "var(--muted)", fontWeight: 400 }}>- Assign Project Lead</span>
               </h3>
               <input type="hidden" name="inquiryId" value={inquiry._id} />
               {leadPicker}
               <div className="form-actions">
-                <SubmitButton variant="success">Start Project Planning</SubmitButton>
+                <SubmitButton variant="success">Approve and notify the project lead</SubmitButton>
               </div>
             </form>
 
@@ -189,19 +192,19 @@ async function InquiryDetail({
             <h3 style={{ margin: 0 }}>Project leads</h3>
             <p className="hint">{inquiry.projectLeadIds.map((lead) => lead.name).join(", ")}</p>
             {decider ? (
-              <>
-                <form action={assignInquiryLeadsFormAction} className="stack" style={{ gap: "0.85rem" }}>
-                  <input type="hidden" name="inquiryId" value={inquiry._id} />
-                  {leadPicker}
-                  <div className="form-actions">
-                    <SubmitButton variant="ghost">Update Project Leads</SubmitButton>
-                  </div>
-                </form>
-                <form action={convertInquiryFormAction}>
-                  <input type="hidden" name="inquiryId" value={inquiry._id} />
-                  <SubmitButton variant="success">Start Project Planning</SubmitButton>
-                </form>
-              </>
+              <form action={assignInquiryLeadsFormAction} className="stack" style={{ gap: "0.85rem" }}>
+                <input type="hidden" name="inquiryId" value={inquiry._id} />
+                {leadPicker}
+                <div className="form-actions">
+                  <SubmitButton variant="ghost">Update Project Leads</SubmitButton>
+                </div>
+              </form>
+            ) : null}
+            {decider || leadIds.has(user.id) ? (
+              <form action={convertInquiryFormAction}>
+                <input type="hidden" name="inquiryId" value={inquiry._id} />
+                <SubmitButton variant="success">Start Project Planning</SubmitButton>
+              </form>
             ) : null}
           </div>
         ) : null}

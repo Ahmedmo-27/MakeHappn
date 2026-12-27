@@ -36,7 +36,7 @@ export function SetupForm({
   const workdays = startDate && deliveryDate ? countWorkingDays(startDate, deliveryDate) : null;
 
   return (
-    <form action={saveProjectSetupAllAction} className="setup-form form-wide">
+    <form id="setup-form" action={saveProjectSetupAllAction} className="setup-form form-wide">
       <input type="hidden" name="projectId" value={id} />
 
       <section className="setup-block">

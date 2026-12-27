@@ -1,7 +1,7 @@
 import "@/models/User"; // registers the schema for populate of user refs
 import { Types } from "mongoose";
 import { connectDB } from "@/lib/db";
-import { sendInquiryDeclinedEmail, sendProjectAssignedEmail } from "@/lib/mail";
+import { sendInquiryDeclinedEmail, sendInquiryLeadAssignedEmail, sendProjectAssignedEmail } from "@/lib/mail";
 import {
   CURRENCIES,
   INQUIRY_PRODUCT_TO_STUDIO,
@@ -124,6 +124,26 @@ export async function scheduleInquiryCall(id: string, callAt: string, notes?: st
   return inquiry;
 }
 
+/** Tells each of these people they are a project lead on the inquiry and points them to their dashboard. */
+async function notifyLeads(inquiry: { projectName: string; brandName: string }, leadIds: Types.ObjectId[]) {
+  if (leadIds.length === 0) return { emailsSent: 0, emailsTotal: 0 };
+  const leads = await User.find({ _id: { $in: leadIds } }).select("name email").lean();
+  const results = await Promise.all(
+    leads
+      .filter((lead) => lead.email)
+      .map((lead) =>
+        sendInquiryLeadAssignedEmail({
+          to: lead.email.toLowerCase(),
+          recipientName: lead.name,
+          projectName: inquiry.projectName,
+          brandName: inquiry.brandName,
+          dashboardPath: "/dashboard",
+        }),
+      ),
+  );
+  return { emailsSent: results.filter((result) => result.sent).length, emailsTotal: leads.length };
+}
+
 export async function approveInquiry(id: string, deciderId: string, projectLeadIds: string[]) {
   const inquiry = await findInquiry(id);
   if (inquiry.status !== "pending") throw new Error("Only a pending inquiry can be approved");
@@ -133,15 +153,18 @@ export async function approveInquiry(id: string, deciderId: string, projectLeadI
   inquiry.decidedById = new Types.ObjectId(deciderId);
   inquiry.decidedAt = new Date();
   await inquiry.save();
-  return inquiry;
+  const emails = await notifyLeads(inquiry, inquiry.projectLeadIds);
+  return { inquiry, ...emails };
 }
 
 export async function assignInquiryLeads(id: string, projectLeadIds: string[]) {
   const inquiry = await findInquiry(id);
   if (inquiry.status !== "approved") throw new Error("Project leads can only be changed on an approved inquiry");
   if (projectLeadIds.length === 0) throw new Error("Assign at least one project lead");
+  const before = new Set(inquiry.projectLeadIds.map(String));
   inquiry.projectLeadIds = objectIds(projectLeadIds);
   await inquiry.save();
+  await notifyLeads(inquiry, inquiry.projectLeadIds.filter((lead) => !before.has(String(lead))));
   return inquiry;
 }
 
@@ -218,14 +241,9 @@ export async function convertInquiryToProject(id: string) {
   await inquiry.save();
 
   const recipients = new Map<string, { name: string; reason: "lead" | "reporter" }>();
-  const leads = await User.find({ _id: { $in: inquiry.projectLeadIds } }).select("name email").lean();
-  for (const lead of leads) {
-    if (lead.email) recipients.set(lead.email.toLowerCase(), { name: lead.name, reason: "lead" });
-  }
+  // Leads were already emailed when they were assigned, so only the reporter hears about the new project.
   const reporterEmail = inquiry.submittedByEmail.toLowerCase();
-  if (reporterEmail && !recipients.has(reporterEmail)) {
-    recipients.set(reporterEmail, { name: inquiry.submittedByName, reason: "reporter" });
-  }
+  if (reporterEmail) recipients.set(reporterEmail, { name: inquiry.submittedByName, reason: "reporter" });
 
   const results = await Promise.all(
     [...recipients].map(([to, who]) =>

@@ -12,7 +12,6 @@ import { getCurrentUser } from "@/lib/session";
 import { getProjectById } from "@/services/projects";
 import {
   PROJECT_PROPOSAL_STATUS_LABELS,
-  STUDIO_PRODUCT_LABELS,
   type ProjectProposalStatus,
 } from "@/lib/domain";
 
@@ -44,9 +43,6 @@ async function ProjectFrame({
   if (!project) notFound();
   if (!canViewProject(user, project)) notFound();
 
-  const client = project.clientId as unknown as { name?: string; brandName?: string } | null;
-  const lead = project.projectLeadId as unknown as { _id?: unknown; name?: string; title?: string } | null;
-  const clientName = client?.brandName || client?.name || "Client";
   const canEdit = canManageProject(user, project);
   const canSeeProposal = canViewFinancials(user, project);
   // Every project member can open Finances: anyone on the project may request petty cash.
@@ -76,18 +72,6 @@ async function ProjectFrame({
             {canSeeProposal && proposalStatus ? (
               <span className="badge badge-info">Proposal: {PROJECT_PROPOSAL_STATUS_LABELS[proposalStatus]}</span>
             ) : null}
-          </div>
-
-          <p className="lede" style={{ margin: "0.25rem 0" }}>
-            <strong>{clientName}</strong> · Project Lead: {lead?.name ?? "Sara M."}
-          </p>
-
-          <div className="pills" style={{ marginTop: "0.5rem" }}>
-            {project.products.map((prod) => (
-              <span key={prod} className="pill">
-                {STUDIO_PRODUCT_LABELS[prod]}
-              </span>
-            ))}
           </div>
         </div>
         {canEdit ? <EditProjectButton projectId={id} setupComplete={isSetupComplete(project)} /> : null}

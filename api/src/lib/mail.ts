@@ -195,6 +195,51 @@ export async function sendProjectAssignedEmail(input: {
   }
 }
 
+export async function sendInquiryLeadAssignedEmail(input: {
+  to: string;
+  recipientName: string;
+  projectName: string;
+  brandName: string;
+  dashboardPath: string;
+}): Promise<MailResult> {
+  const host = process.env.SMTP_HOST;
+  const from = process.env.MAIL_FROM;
+  if (!host || !from) {
+    return { sent: false, error: "Email is not configured" };
+  }
+
+  const headline = `You have been assigned as project lead on ${input.projectName} for ${input.brandName}.`;
+
+  try {
+    const transporter = nodemailer.createTransport({
+      host,
+      port: Number(process.env.SMTP_PORT || 587),
+      secure: process.env.SMTP_SECURE === "true",
+      auth: process.env.SMTP_USER
+        ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS }
+        : undefined,
+    });
+
+    const url = `${appBaseUrl()}${input.dashboardPath}`;
+    await transporter.sendMail({
+      from,
+      to: input.to,
+      subject: `You are the project lead on ${input.projectName}`,
+      text: [`Hello ${input.recipientName},`, "", headline, "", "Open your dashboard and start project planning:", url].join("\n"),
+      html: emailHtml({
+        greeting: `Hello ${input.recipientName},`,
+        headline,
+        button: { label: "Start project planning", url, color: "#1a8f52" },
+      }),
+    });
+    return { sent: true };
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Email failed";
+    console.error("Inquiry lead assigned email failed", message);
+    return { sent: false, error: message };
+  }
+}
+
 export async function sendProjectTeamNotificationEmail(input: {
   to: string[];
   projectName: string;
