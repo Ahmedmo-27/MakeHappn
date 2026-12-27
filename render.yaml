@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: makehappn-api
+    runtime: node
+    region: frankfurt
+    # shortcut: free plan sleeps when idle and blocks SMTP, move to a paid plan when emails or fast first loads matter.
+    plan: free
+    branch: main
+    buildCommand: npm ci --workspace @makehappen/api
+    startCommand: npm run start --workspace @makehappen/api
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: APP_URL
+        value: https://makehappn.makehappn.workers.dev
+      # Copy the generated value to the Cloudflare Worker's AUTH_SECRET; the two must match.
+      - key: AUTH_SECRET
+        generateValue: true
+      - key: MONGODB_URI
+        sync: false
