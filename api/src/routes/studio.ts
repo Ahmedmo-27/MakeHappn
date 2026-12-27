@@ -139,7 +139,13 @@ studioRouter.post("/inquiries/:id/decline", validate(z.object({ reason: z.string
   return { inquiry, reporterNotified: mail.sent };
 }));
 studioRouter.post("/inquiries/:id/convert", send(async (req) => {
-  requireSalesDecider(actor(req));
+  const user = actor(req);
+  if (!canSeeAllSales(user)) {
+    // An assigned project lead starts planning on their own inquiry.
+    const inquiry = await inquiries.getInquiry(req.params.id);
+    const isLead = inquiry?.projectLeadIds.some((lead) => String((lead as { _id?: unknown })._id ?? lead) === user.id);
+    if (!isLead) throw new HttpError(403, "Only a project lead on this inquiry can start planning");
+  }
   return inquiries.convertInquiryToProject(req.params.id);
 }));
 

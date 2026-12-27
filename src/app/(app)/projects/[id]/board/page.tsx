@@ -228,10 +228,6 @@ function TeamSection({
                   <textarea name="description" rows={3} placeholder="What is the goal? What context does the team need?" className="textarea" />
                 </div>
                 <div className="form-group">
-                  <label>Expected deliverables</label>
-                  <textarea name="expectedDeliverables" rows={2} placeholder="e.g. Moodboard, typography, colour palette" className="textarea" />
-                </div>
-                <div className="form-group">
                   <label>Reference files / brand guidelines</label>
                   <textarea name="referenceLinks" rows={2} placeholder={"Brand guidelines | https://drive.google.com/...\nVisual references | https://..."} className="textarea" />
                   <small className="hint">One per line, written as: Label | https://link</small>

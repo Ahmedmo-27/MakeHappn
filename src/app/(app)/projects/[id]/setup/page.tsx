@@ -5,6 +5,7 @@ import { Banner, PageFallback } from "@/components/banner";
 import { ProjectSetupHeader, isSetupComplete } from "@/components/project-setup-header";
 import { SetupForm } from "@/components/setup-form";
 import { SetupOverview } from "@/components/setup-overview";
+import { SetupWelcome } from "@/components/setup-welcome";
 import { readMessage } from "@/lib/format";
 import { canManageProject } from "@/lib/permissions";
 import { getCurrentUser } from "@/lib/session";
@@ -47,12 +48,15 @@ async function SetupPage({
       <Banner error={flash.error} notice={flash.notice} />
       <ProjectSetupHeader project={project} />
       {showForm ? (
-        <SetupForm
-          project={project}
-          members={roster.members}
-          candidates={roster.candidates}
-          cancelHref={complete ? `/projects/${id}/setup` : undefined}
-        />
+        <>
+          {!complete ? <SetupWelcome project={project} memberCount={roster.members.length} /> : null}
+          <SetupForm
+            project={project}
+            members={roster.members}
+            candidates={roster.candidates}
+            cancelHref={complete ? `/projects/${id}/setup` : undefined}
+          />
+        </>
       ) : (
         <SetupOverview project={project} members={roster.members} canEdit={canEdit} />
       )}

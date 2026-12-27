@@ -140,8 +140,6 @@ async function TaskDetail({ params, searchParams }: PageProps) {
           <section className="panel stack">
             <h3>Objective &amp; brief</h3>
             <p className="task-copy">{task.description || "The project lead has not added a brief yet."}</p>
-            <h3>Expected deliverables</h3>
-            <p className="task-copy">{task.expectedDeliverables || "No expected deliverables added yet."}</p>
             <h3>References &amp; inputs</h3>
             {task.referenceLinks.length ? (
               <ul>{task.referenceLinks.map((link, index) => <li key={`${index}-${link.url}`}><a href={link.url} target="_blank" rel="noopener noreferrer">{link.label} ↗</a></li>)}</ul>
@@ -204,13 +202,12 @@ async function TaskDetail({ params, searchParams }: PageProps) {
               <form action={saveTaskBriefAction} className="stack task-call-form">
                 {taskId}
                 <label className="field"><span>Objective &amp; brief</span><textarea className="textarea" name="description" rows={5} defaultValue={task.description} maxLength={8000} /></label>
-                <label className="field"><span>Expected deliverables</span><textarea className="textarea" name="expectedDeliverables" rows={4} defaultValue={task.expectedDeliverables} maxLength={8000} /></label>
                 <label className="field"><span>Reference files / brand guidelines</span><textarea className="textarea" name="referenceLinks" rows={4} defaultValue={task.referenceLinks.map((link) => `${link.label} | ${link.url}`).join("\n")} placeholder={"Brand guidelines | https://drive.google.com/...\nVisual references | https://..."} /><small>One Label | https://link per line. Use shared file or folder links (up to 20).</small></label>
                 <div className="task-filters">
                   <label className="field"><span>Lead time (working days)</span><input className="input" type="number" name="leadTimeDays" min={0} step={1} defaultValue={task.leadTimeDays ?? ""} /></label>
                   <label className="field"><span>Reviewer</span><select className="select" name="reviewerId" defaultValue={task.reviewer?.id ?? ""}><option value="">Project lead</option>{task.members.map((member) => <option key={member.id} value={member.id}>{member.name}{member.title ? ` · ${member.title}` : ""}</option>)}</select></label>
                 </div>
-                <p className="hint">Changing the brief, deliverables, or references resets acknowledgment so the team can review the new version.</p>
+                <p className="hint">Changing the brief or references resets acknowledgment so the team can review the new version.</p>
                 <div><SubmitButton>Save brief</SubmitButton></div>
               </form>
             </details>

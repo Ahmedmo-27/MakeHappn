@@ -359,13 +359,18 @@ export const INQUIRY_PRODUCT_TO_STUDIO: Record<InquiryProduct, StudioProduct> = 
   retail_space: "turnkey_experience",
 };
 
-/** Placeholder scope options until the studio confirms the final list. */
+/** What a client brief can cover. Existing inquiries keep whatever scope they were saved with. */
 export const INQUIRY_SCOPES = [
   "Concept & Creative Direction",
-  "Design Development",
-  "Fabrication & Production",
-  "Installation & Operations",
+  "Brand Identity Development",
+  "Artwork Development",
   "Brand Communication",
+  "Spatial: Art Direction",
+  "Spatial: Layout Development",
+  "3D & Visualization",
+  "Fabrication & Production",
+  "Installation & Delivery",
+  "Operations",
 ] as const;
 
 export const INQUIRY_SOURCES = ["social_media", "referral", "existing_client", "website"] as const;
@@ -386,10 +391,10 @@ export const INQUIRY_STATUSES = ["pending", "approved", "declined", "converted"]
 export type InquiryStatus = (typeof INQUIRY_STATUSES)[number];
 
 export const INQUIRY_STATUS_LABELS: Record<InquiryStatus, string> = {
-  pending: "Pending review",
+  pending: "Waiting approval",
   approved: "Approved",
   declined: "Declined",
-  converted: "Converted to project",
+  converted: "Active project",
 };
 
 export function isInquiryProduct(value: string): value is InquiryProduct {
