@@ -39,6 +39,10 @@
   --danger-soft: rgba(255, 107, 87, 0.1);
   --info: #9db1ff;
   --info-soft: rgba(157, 177, 255, 0.1);
+  --status-blue: #6aa9ff;
+  --status-yellow: #ffd23f;
+  --status-yellow-ink: #ffd23f;
+  --tone-on: #0b0b0b;
 
   /* Legacy aliases still referenced by page markup */
   --paper: var(--bg);
@@ -131,6 +135,10 @@ html[data-theme="light"] {
   --danger-soft: rgba(194, 48, 26, 0.1);
   --info: #2a3d96;
   --info-soft: rgba(42, 61, 150, 0.1);
+  --status-blue: #1b63d6;
+  --status-yellow: #f2b705;
+  --status-yellow-ink: #8a6500;
+  --tone-on: #ffffff;
 
   --rail: #ffffff;
   --shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 18px 40px -28px rgba(0, 0, 0, 0.18);
@@ -695,6 +703,42 @@ html[data-theme="light"] .theme-icon-moon { display: block; }
   transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
 }
 
+/* Projects on My Projects: grouped by status, each group expands and collapses. */
+.status-filter { margin-left: auto; }
+.status-filter .select { width: auto; min-width: 12rem; }
+.status-groups { display: grid; gap: 0.25rem; }
+.status-group { border-top: 1px solid var(--line); }
+.status-group:last-child { border-bottom: 1px solid var(--line); }
+.status-group > summary { list-style: none; display: flex; align-items: center; gap: 0.75rem; padding: 1rem 0.25rem; cursor: pointer; font-size: var(--text-lg); }
+.status-group > summary::-webkit-details-marker { display: none; }
+.status-group > summary::after { content: ""; margin-left: auto; width: 9px; height: 9px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform var(--dur-fast) var(--ease); }
+.status-group[open] > summary::after { transform: rotate(-135deg); }
+.status-group > summary:hover .status-name { text-decoration: underline; text-underline-offset: 4px; }
+.status-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--muted); flex: none; }
+.status-count { font-size: var(--text-sm); color: var(--muted); font-variant-numeric: tabular-nums; }
+.status-group > .start-items { padding: 0.25rem 0 1.25rem; }
+/* Each project card follows its status colour: red at risk or declined, green in progress, blue waiting for the client, yellow not started. */
+.status-group { --tone: var(--ink-2); --tone-line: var(--line-strong); --tone-ink: var(--ink-2); --button-ink: var(--tone-on); }
+.status-group[data-status="in_progress"] { --tone: var(--good); --tone-line: var(--good); --tone-ink: var(--good); }
+.status-group[data-status="at_risk"] { --tone: var(--danger); --tone-line: var(--danger); --tone-ink: var(--danger); }
+.status-group[data-status="waiting_for_client"] { --tone: var(--status-blue); --tone-line: var(--status-blue); --tone-ink: var(--status-blue); }
+.status-group[data-status="not_started"] { --tone: var(--status-yellow); --tone-line: var(--status-yellow); --tone-ink: var(--status-yellow-ink); --button-ink: #1a1400; }
+.status-group[data-status="delivered"], .status-group[data-status="closed"] { --tone: var(--muted); --tone-line: var(--line); --tone-ink: var(--muted); }
+.status-group[data-status="declined"] { --tone: var(--danger); --tone-line: var(--line); --tone-ink: var(--muted); }
+.status-group .status-dot { background: var(--tone); }
+.start-items.is-status .start-item { padding: 1.1rem 1.2rem; border: 1px solid var(--tone-line); border-radius: var(--radius); }
+.start-items.is-status .start-item-flag { color: var(--tone-ink); }
+.start-items.is-status .start-item-flag i { background: var(--tone); }
+.start-items.is-status .start-item-flag i::after { border-color: var(--tone); }
+/* The Open project button takes the highlight colour of its status. */
+.start-items.is-status .btn-success { background: var(--tone); color: var(--button-ink); }
+.start-items.is-status .btn-success:hover { background: var(--tone); color: var(--button-ink); filter: brightness(0.92); box-shadow: 0 0 0 3px var(--tone-line); }
+.status-group[data-status="delivered"] .start-item-flag i::after, .status-group[data-status="closed"] .start-item-flag i::after, .status-group[data-status="declined"] .start-item-flag i::after { display: none; }
+.start-item.is-declined { filter: grayscale(1); background: var(--surface-2); cursor: not-allowed; pointer-events: none; user-select: none; }
+.start-items.is-status .start-item.is-declined { border-color: var(--line); }
+.start-item.is-declined :is(h3, p, dd, dt, .start-item-flag) { color: var(--faint); }
+.start-item.is-declined .start-item-flag i { background: var(--faint); }
+
 /* Open layout: sections sit directly on the page and are separated by hairlines, not boxes. */
 .card, .panel, .event-card { padding: 1.25rem 0; }
 .card:has(> form), .form-card, .card.form-card, form.card { padding: 0.5rem 0 1rem; }
@@ -1193,6 +1237,7 @@ th, td { border-color: var(--line) !important; }
 
 /* On the dashboard the waiting project glows gently until it is started. */
 .start-items.is-glow .start-item { padding: 1.1rem 1.2rem; border: 1px solid var(--good); border-radius: var(--radius); animation: start-rise 480ms var(--ease) both, start-glow 2.6s ease-in-out 600ms infinite; }
+
 
 .start-head { display: flex; align-items: center; gap: 0.9rem; }
 .start-badge { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--good-soft); color: var(--good); animation: start-spin-in 700ms var(--ease) both, start-breathe 2.4s ease-in-out 900ms infinite; }

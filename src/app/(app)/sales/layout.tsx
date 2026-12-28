@@ -1,6 +1,7 @@
 import { connection } from "next/server";
 import { BrandMark } from "@/components/brand/brand-mark";
 import { ModuleTabs } from "@/components/module-tabs";
+import { SalesTitle } from "@/components/sales-title";
 
 export default async function SalesLayout({ children }: { children: React.ReactNode }) {
   await connection();
@@ -14,7 +15,7 @@ export default async function SalesLayout({ children }: { children: React.ReactN
       <header className="page-header">
         <div>
           <p className="kicker">Studio CRM</p>
-          <h1>New Opportunity</h1>
+          <SalesTitle />
         </div>
         <BrandMark name="seal" className="header-oval" />
       </header>

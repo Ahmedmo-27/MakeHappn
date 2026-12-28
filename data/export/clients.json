@@ -1,0 +1,116 @@
+[
+  {
+    "_id": {
+      "$oid": "6b1fa1c3d976fc853fc8240f"
+    },
+    "name": "MakeHappn Studio Client",
+    "brandName": "MakeHappn Enterprise",
+    "industry": "Experiential & Creative",
+    "contacts": [
+      {
+        "name": "Client Director",
+        "email": "client@makehappen.local",
+        "isPrimary": true,
+        "_id": {
+          "$oid": "6b1fa1c3d976fc853fc82410"
+        }
+      }
+    ],
+    "paymentTermsDays": {
+      "$numberInt": "30"
+    },
+    "status": "active",
+    "relationshipOwnerId": null,
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1797235139978"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1797235139978"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b2117f1b4843a04bc83d3c5"
+    },
+    "name": "THE MIND SPACE",
+    "brandName": "THE MIND SPACE",
+    "contacts": [],
+    "paymentTermsDays": {
+      "$numberInt": "30"
+    },
+    "status": "active",
+    "relationshipOwnerId": null,
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1797330929845"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1797330929845"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b2cf8b64a42b13dd4f5bf68"
+    },
+    "name": "KIWI",
+    "brandName": "KIWI",
+    "contacts": [],
+    "paymentTermsDays": {
+      "$numberInt": "30"
+    },
+    "status": "active",
+    "relationshipOwnerId": null,
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1798109366268"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1798109366268"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b311f44f2fc6e83111b6185"
+    },
+    "name": "In Your Shoe",
+    "brandName": "In Your Shoe",
+    "contacts": [],
+    "paymentTermsDays": {
+      "$numberInt": "30"
+    },
+    "status": "active",
+    "relationshipOwnerId": null,
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1798381380211"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1798381380211"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  }
+]

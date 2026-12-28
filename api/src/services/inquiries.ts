@@ -8,6 +8,8 @@ import {
   INQUIRY_SCOPES,
   isInquiryProduct,
   isInquirySource,
+  tidyContact,
+  toTitleCase,
   type InquiryProduct,
   type StudioCurrency,
 } from "@/lib/domain";
@@ -94,17 +96,17 @@ export async function createInquiry(input: InquiryInput, submitter: InquirySubmi
     : "USD";
 
   return Inquiry.create({
-    brandName: requireText(input.brandName, "Brand name"),
-    projectName: requireText(input.projectName, "Project name"),
-    clientName: requireText(input.clientName, "Client name"),
-    clientContact: requireText(input.clientContact, "Client contact"),
+    brandName: toTitleCase(requireText(input.brandName, "Brand name")),
+    projectName: toTitleCase(requireText(input.projectName, "Project name")),
+    clientName: toTitleCase(requireText(input.clientName, "Client name")),
+    clientContact: tidyContact(requireText(input.clientContact, "Client contact")),
     product: input.product,
     source: input.source,
     scope: (input.scope ?? []).filter((item) => (INQUIRY_SCOPES as readonly string[]).includes(item)),
     deliveryDate: parseDate(input.deliveryDate, "Delivery date"),
     budget,
     currency,
-    location: input.location?.trim() ?? "",
+    location: toTitleCase(input.location ?? ""),
     notes: input.notes?.trim() ?? "",
     status: "pending",
     submittedById: new Types.ObjectId(submitter.id),
@@ -209,7 +211,7 @@ export async function convertInquiryToProject(id: string) {
   if (!leadId) throw new Error("Assign a project lead first");
 
   const contactIsEmail = inquiry.clientContact.includes("@");
-  let client = await Client.findOne({ name: inquiry.brandName });
+  let client = await Client.findOne({ name: inquiry.brandName }).collation({ locale: "en", strength: 2 });
   if (!client) {
     client = await Client.create({
       name: inquiry.brandName,

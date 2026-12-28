@@ -79,7 +79,7 @@ async function main() {
         ? "10_delivery_live_operations"
         : "05_kickoff_project_planning";
 
-    const status = isPast ? "delivered" : isCurrent ? "in_progress" : "planning";
+    const status = isPast ? "delivered" : isCurrent ? "in_progress" : "not_started";
 
     const milestones: IProjectMilestone[] = PROJECT_STAGES.map((st) => ({
       stage: st,

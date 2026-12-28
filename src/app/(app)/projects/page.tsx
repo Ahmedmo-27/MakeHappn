@@ -3,17 +3,17 @@ import { Suspense } from "react";
 import { connection } from "next/server";
 import { BrandMark } from "@/components/brand/brand-mark";
 import { Banner, PageFallback } from "@/components/banner";
-import { readMessage } from "@/lib/format";
+import { ProjectStartItems, inquiryToStart, type ProjectToStart } from "@/components/project-start-items";
+import { ProjectStatusGroups, statusFilterOptions, type ProjectListItem } from "@/components/project-status-groups";
+import { ProjectStatusFilter } from "@/components/project-status-filter";
+import { isSetupComplete } from "@/components/project-setup-header";
+import { formatDate, readMessage } from "@/lib/format";
 import { orEmpty } from "@/lib/db";
 import { canCreateProjectDirectly } from "@/lib/permissions";
 import { getCurrentUser } from "@/lib/session";
+import { listInquiries } from "@/services/inquiries";
 import { listProjects } from "@/services/projects";
-import {
-  STUDIO_PRODUCT_LABELS,
-  type ProjectStage,
-  type ProjectStatus,
-  type StudioProduct,
-} from "@/lib/domain";
+import { INQUIRY_PRODUCT_LABELS, STUDIO_PRODUCT_LABELS } from "@/lib/domain";
 
 export default function ProjectsPage({
   searchParams,
@@ -36,28 +36,88 @@ async function ProjectsList({
   const [user, params] = await Promise.all([getCurrentUser(), searchParams]);
   const flash = readMessage(params);
 
-  const stageFilter = typeof params.stage === "string" ? (params.stage as ProjectStage) : undefined;
-  const statusFilter = typeof params.status === "string" ? (params.status as ProjectStatus) : undefined;
-  const productFilter = typeof params.product === "string" ? (params.product as StudioProduct) : undefined;
-
   const projects = await orEmpty(
     () => listProjects({
-      stage: stageFilter,
-      status: statusFilter,
-      product: productFilter,
       userId: user.id,
       isExecutive: user.role === "owner" || !!user.isExecutive,
     }),
     [],
   );
 
+  const inquiries = await orEmpty(() => listInquiries(), []);
+  const ledByMe = (inquiry: (typeof inquiries)[number]) =>
+    inquiry.projectLeadIds.some((lead) => String(lead._id) === user.id);
+
+  // Approved inquiries assigned to me that still need their project created and planned.
+  const toStart: ProjectToStart[] = inquiries
+    .filter((inquiry) => inquiry.status === "approved" && !inquiry.convertedProjectId && ledByMe(inquiry))
+    .map((inquiry) => inquiryToStart(inquiry, user.id));
+
+  // Projects I lead whose setup is not finished also need my attention.
+  const unfinished = projects.filter((proj) => {
+    const lead = proj.projectLeadId as unknown as { _id?: unknown } | null;
+    return String(lead?._id ?? "") === user.id && !isSetupComplete(proj) && proj.status !== "delivered" && proj.status !== "closed";
+  });
+  const unfinishedIds = new Set(unfinished.map((proj) => proj._id.toString()));
+  const toPlan: ProjectToStart[] = [
+    ...toStart,
+    ...unfinished.map((proj) => {
+      const client = proj.clientId as unknown as { name?: string; brandName?: string } | null;
+      const lead = proj.projectLeadId as unknown as { name?: string } | null;
+      return {
+        id: proj._id.toString(),
+        projectName: proj.name,
+        brandName: client?.brandName || client?.name || proj.code,
+        product: proj.products[0] ? STUDIO_PRODUCT_LABELS[proj.products[0]] : "Project",
+        delivery: proj.deliveryDate ? formatDate(proj.deliveryDate) : "",
+        budget: "",
+        location: "",
+        isMine: true,
+        leads: lead?.name ?? "",
+        href: `/projects/${proj._id.toString()}/setup`,
+      };
+    }),
+  ];
+  const activeProjects: ProjectListItem[] = projects
+    .filter((proj) => !unfinishedIds.has(proj._id.toString()))
+    .map((proj) => {
+      const client = proj.clientId as unknown as { name?: string; brandName?: string } | null;
+      const lead = proj.projectLeadId as unknown as { name?: string } | null;
+      return {
+        id: proj._id.toString(),
+        name: proj.name,
+        brand: client?.brandName || client?.name || "",
+        product: proj.products[0] ? STUDIO_PRODUCT_LABELS[proj.products[0]] : "Project",
+        code: proj.code,
+        lead: lead?.name ?? "",
+        delivery: proj.deliveryDate ? formatDate(proj.deliveryDate) : "",
+        status: proj.status,
+      };
+    });
+
+  // Declined inquiries I submitted or was assigned to stay visible, greyed out and closed.
+  const declined = inquiries.filter(
+    (inquiry) => inquiry.status === "declined" && (ledByMe(inquiry) || String(inquiry.submittedById) === user.id),
+  );
+  const declinedItems = declined.map((inquiry) => ({
+    id: inquiry._id,
+    name: inquiry.projectName,
+    brand: inquiry.brandName,
+    product: INQUIRY_PRODUCT_LABELS[inquiry.product],
+    reason: inquiry.declineReason,
+  }));
+
+  const filterOptions = statusFilterOptions(activeProjects, declinedItems.length);
+  const requested = typeof params.status === "string" ? params.status : "";
+  const filter = filterOptions.some((option) => option.value === requested) ? requested : "";
+
   return (
     <div className="page">
       <Banner error={flash.error} notice={flash.notice} />
       <header className="page-header">
         <div>
-          <p className="kicker">Studio Portfolio</p>
-          <h1>Projects</h1>
+          <p className="kicker">My workspace</p>
+          <h1>My Projects</h1>
         </div>
         {canCreateProjectDirectly(user) ? (
           <Link className="btn btn-primary" href="/projects/new">
@@ -66,37 +126,22 @@ async function ProjectsList({
         ) : null}
       </header>
 
-      {/* Filter chips */}
-      <nav className="chip-bar" aria-label="Filter projects by product">
-        <span className="chip-bar-label">Product</span>
-        <Link
-          href="/projects"
-          className={`chip${!productFilter ? " active" : ""}`}
-          aria-current={!productFilter ? "true" : undefined}
-        >
-          All products
-        </Link>
-        {(Object.keys(STUDIO_PRODUCT_LABELS) as StudioProduct[]).map((prod) => (
-          <Link
-            key={prod}
-            href={`/projects?product=${prod}`}
-            className={`chip${productFilter === prod ? " active" : ""}`}
-            aria-current={productFilter === prod ? "true" : undefined}
-          >
-            {STUDIO_PRODUCT_LABELS[prod]}
-          </Link>
-        ))}
-      </nav>
+      {toPlan.length > 0 ? (
+        <section className="stack" style={{ gap: "0.75rem", marginBottom: "2rem" }}>
+          <div className="section-head"><h2>Ready to plan</h2></div>
+          <ProjectStartItems items={toPlan} glow />
+        </section>
+      ) : null}
 
-      {projects.length === 0 ? (
+      {activeProjects.length === 0 && toPlan.length === 0 && declinedItems.length === 0 ? (
         <div className="empty empty-illu">
           <BrandMark name="spark" className="empty-sticker" />
           <div>
-            <p>No projects found matching the filter.</p>
+            <p>No projects yet.</p>
             <p className="hint">
               {canCreateProjectDirectly(user)
-                ? "Start a new project or clear the current product/stage filters."
-                : "Projects you lead or belong to show up here. Clear the current product or stage filters to see them."}
+                ? "Start a new project to see it here."
+                : "Projects you lead or belong to show up here."}
             </p>
             {canCreateProjectDirectly(user) ? (
               <p className="row">
@@ -105,35 +150,15 @@ async function ProjectsList({
             ) : null}
           </div>
         </div>
-      ) : (
-        <div className="card-grid project-grid">
-          {projects.map((proj) => {
-            const product = proj.products[0];
-            const client = proj.clientId as unknown as { name?: string; brandName?: string } | null;
-            const lead = proj.projectLeadId as unknown as { name?: string } | null;
-
-            return (
-              <Link
-                key={proj._id.toString()}
-                className="card project-card"
-                href={`/projects/${proj._id.toString()}`}
-              >
-                <div className="project-card-top">
-                  <span className="project-card-type">{product ? STUDIO_PRODUCT_LABELS[product] : "Project"}</span>
-                </div>
-                <h2>{proj.name}</h2>
-                {client?.brandName || client?.name ? (
-                  <p className="project-card-client">{client.brandName || client.name}</p>
-                ) : null}
-                <div className="project-card-foot">
-                  <span className="mono">{proj.code}</span>
-                  {lead?.name ? <span>Lead · {lead.name}</span> : null}
-                </div>
-              </Link>
-            );
-          })}
-        </div>
-      )}
+      ) : activeProjects.length > 0 || declinedItems.length > 0 ? (
+        <section className="stack" style={{ gap: "0.75rem" }}>
+          <div className="section-head">
+            <h2>Projects</h2>
+            <ProjectStatusFilter options={filterOptions} value={filter} />
+          </div>
+          <ProjectStatusGroups items={activeProjects} declined={declinedItems} filter={filter} />
+        </section>
+      ) : null}
     </div>
   );
 }

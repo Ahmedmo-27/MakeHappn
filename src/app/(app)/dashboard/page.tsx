@@ -7,14 +7,14 @@ import { Banner, PageFallback } from "@/components/banner";
 import { HealthBadge, StageTrack, loadDashboardBundle, money } from "@/components/dashboard/shared";
 import { SubmitButton } from "@/components/submit-button";
 import { InquiryCard } from "@/components/inquiry-card";
-import { ProjectStartItems, type ProjectToStart } from "@/components/project-start-items";
+import { ProjectStartItems, inquiryToStart, type ProjectToStart } from "@/components/project-start-items";
 import { ProjectStartPopup } from "@/components/project-start-popup";
 import { orEmpty } from "@/lib/db";
-import { formatCurrency, formatDate, readMessage } from "@/lib/format";
+import { formatDate, readMessage } from "@/lib/format";
 import { getCurrentUser } from "@/lib/session";
 import { listInquiries } from "@/services/inquiries";
 import { createDecisionFormAction, decideFormAction } from "@/app/actions/studio-ops";
-import { STAGE_LABELS, INQUIRY_PRODUCT_LABELS, inquiryNeedsAttention } from "@/lib/domain";
+import { STAGE_LABELS, inquiryNeedsAttention } from "@/lib/domain";
 
 const LEGACY_VIEWS: Record<string, string> = {
   business: "/dashboard/business",
@@ -53,17 +53,7 @@ async function DashboardOverview({
   const checkedAt = new Date();
   const toStart: ProjectToStart[] = inquiries
     .filter((inquiry) => inquiry.status === "approved" && !inquiry.convertedProjectId)
-    .map((inquiry) => ({
-      id: inquiry._id,
-      projectName: inquiry.projectName,
-      brandName: inquiry.brandName,
-      product: INQUIRY_PRODUCT_LABELS[inquiry.product],
-      delivery: inquiry.deliveryDate ? formatDate(inquiry.deliveryDate) : "",
-      budget: inquiry.budget ? formatCurrency(inquiry.budget, inquiry.currency) : "",
-      location: inquiry.location,
-      isMine: inquiry.projectLeadIds.some((lead) => String(lead._id) === user.id),
-      leads: inquiry.projectLeadIds.map((lead) => lead.name).join(", "),
-    }))
+    .map((inquiry) => inquiryToStart(inquiry, user.id))
     .filter((item) => item.isMine || isExec);
   const pendingInquiries = inquiries
     .filter((inquiry) => inquiry.status === "pending")
@@ -114,9 +104,9 @@ async function DashboardOverview({
               </div>
               <Link href="/sales/inquiries" className="btn btn-ghost">All inquiries <span className="arrow">→</span></Link>
             </div>
-            <div className="card-grid">
-              {pendingInquiries.map((inquiry) => (
-                <InquiryCard key={inquiry._id} inquiry={inquiry} />
+            <div className="start-items is-status">
+              {pendingInquiries.map((inquiry, index) => (
+                <InquiryCard key={inquiry._id} inquiry={inquiry} index={index} />
               ))}
             </div>
           </section>

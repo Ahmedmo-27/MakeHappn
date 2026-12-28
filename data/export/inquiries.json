@@ -1,0 +1,636 @@
+[
+  {
+    "_id": {
+      "$oid": "6b211754b4843a04bc83d3c4"
+    },
+    "brandName": "THE MIND SPACE",
+    "projectName": "AM Party",
+    "clientName": "Ali Ahmed",
+    "clientContact": "01284961078",
+    "product": "turnkey_experience",
+    "source": "social_media",
+    "scope": [
+      "Concept & Creative Direction"
+    ],
+    "deliveryDate": {
+      "$date": {
+        "$numberLong": "1798675200000"
+      }
+    },
+    "budget": {
+      "$numberInt": "500"
+    },
+    "currency": "EGP",
+    "location": "La vista Bay",
+    "notes": "",
+    "status": "converted",
+    "submittedById": {
+      "$oid": "0000000000000000000000a1"
+    },
+    "submittedByName": "MakeHappn Owner",
+    "submittedByEmail": "owner@makehappen.local",
+    "callScheduledAt": null,
+    "callNotes": "",
+    "projectLeadIds": [
+      {
+        "$oid": "6b1fa1c4d976fc853fc82416"
+      }
+    ],
+    "decidedById": {
+      "$oid": "0000000000000000000000a1"
+    },
+    "decidedAt": {
+      "$date": {
+        "$numberLong": "1797330929800"
+      }
+    },
+    "declineReason": "",
+    "convertedProjectId": {
+      "$oid": "6b2117f1b4843a04bc83d3c6"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1797330773148"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1797330930032"
+      }
+    },
+    "__v": {
+      "$numberInt": "1"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b2cf7e34a42b13dd4f5bf67"
+    },
+    "brandName": "KIWI",
+    "projectName": "Launch event",
+    "clientName": "Mina",
+    "clientContact": "01284961078",
+    "product": "turnkey_experience",
+    "source": "referral",
+    "scope": [
+      "Concept & Creative Direction",
+      "3D & Visualization"
+    ],
+    "deliveryDate": {
+      "$date": {
+        "$numberLong": "1798675200000"
+      }
+    },
+    "budget": {
+      "$numberInt": "100000"
+    },
+    "currency": "EGP",
+    "location": "Maison 69",
+    "notes": "Need approval by today!",
+    "status": "converted",
+    "submittedById": {
+      "$oid": "0000000000000000000000a1"
+    },
+    "submittedByName": "MakeHappn Owner",
+    "submittedByEmail": "owner@makehappen.local",
+    "callScheduledAt": null,
+    "callNotes": "",
+    "projectLeadIds": [
+      {
+        "$oid": "6b1fa1c4d976fc853fc82416"
+      }
+    ],
+    "decidedById": {
+      "$oid": "0000000000000000000000a1"
+    },
+    "decidedAt": {
+      "$date": {
+        "$numberLong": "1798109365420"
+      }
+    },
+    "declineReason": "",
+    "convertedProjectId": {
+      "$oid": "6b2cf8b64a42b13dd4f5bf69"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1798109155863"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1798109371476"
+      }
+    },
+    "__v": {
+      "$numberInt": "1"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b2fc8ae6e8877cd6dceb2e4"
+    },
+    "brandName": "THE MIND SPACE",
+    "projectName": "AM Party",
+    "clientName": "Ali Ahmed",
+    "clientContact": "01284961078",
+    "product": "turnkey_experience",
+    "source": "existing_client",
+    "scope": [
+      "Concept & Creative Direction",
+      "Spatial: Art Direction",
+      "3D & Visualization"
+    ],
+    "deliveryDate": {
+      "$date": {
+        "$numberLong": "1798675200000"
+      }
+    },
+    "budget": {
+      "$numberInt": "500"
+    },
+    "currency": "EGP",
+    "location": "La vista Bay",
+    "notes": "ttest",
+    "status": "converted",
+    "submittedById": {
+      "$oid": "0000000000000000000000a1"
+    },
+    "submittedByName": "MakeHappen Owner",
+    "submittedByEmail": "owner@makehappen.local",
+    "callScheduledAt": null,
+    "callNotes": "",
+    "projectLeadIds": [
+      {
+        "$oid": "6b1fa1c4d976fc853fc8241a"
+      }
+    ],
+    "decidedById": {
+      "$oid": "0000000000000000000000a1"
+    },
+    "decidedAt": {
+      "$date": {
+        "$numberLong": "1798293691271"
+      }
+    },
+    "declineReason": "",
+    "convertedProjectId": {
+      "$oid": "6b30d5a46e8877cd6dceb2e5"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1798293678162"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1798362532821"
+      }
+    },
+    "__v": {
+      "$numberInt": "1"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b311b75f2fc6e83111b6184"
+    },
+    "brandName": "In Your Shoe",
+    "projectName": "8th anniversary",
+    "clientName": "Ezz Tarek",
+    "clientContact": "01284961078",
+    "product": "turnkey_experience",
+    "source": "referral",
+    "scope": [
+      "Artwork Development",
+      "Spatial: Art Direction",
+      "Spatial: Layout Development",
+      "3D & Visualization",
+      "Fabrication & Production",
+      "Installation & Delivery"
+    ],
+    "deliveryDate": {
+      "$date": {
+        "$numberLong": "1799971200000"
+      }
+    },
+    "budget": {
+      "$numberInt": "100000"
+    },
+    "currency": "EGP",
+    "location": "UpTown Cairo",
+    "notes": "We need to deliver one day before the event.",
+    "status": "converted",
+    "submittedById": {
+      "$oid": "0000000000000000000000a1"
+    },
+    "submittedByName": "MakeHappen Owner",
+    "submittedByEmail": "owner@makehappen.local",
+    "callScheduledAt": null,
+    "callNotes": "",
+    "projectLeadIds": [
+      {
+        "$oid": "6b1fa1c4d976fc853fc8241a"
+      }
+    ],
+    "decidedById": {
+      "$oid": "0000000000000000000000a1"
+    },
+    "decidedAt": {
+      "$date": {
+        "$numberLong": "1798381122680"
+      }
+    },
+    "declineReason": "",
+    "convertedProjectId": {
+      "$oid": "6b311f44f2fc6e83111b6186"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1798380405332"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1798381380264"
+      }
+    },
+    "__v": {
+      "$numberInt": "1"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b31212cf2fc6e83111b6194"
+    },
+    "brandName": "In Your Shoe",
+    "projectName": "AM Party",
+    "clientName": "Ali Ahmed",
+    "clientContact": "01284961078",
+    "product": "turnkey_experience",
+    "source": "social_media",
+    "scope": [
+      "Spatial: Layout Development",
+      "Installation & Delivery",
+      "Operations"
+    ],
+    "deliveryDate": {
+      "$date": {
+        "$numberLong": "1798675200000"
+      }
+    },
+    "budget": {
+      "$numberInt": "100000"
+    },
+    "currency": "EGP",
+    "location": "UpTown Cairo",
+    "notes": "Yarab",
+    "status": "converted",
+    "submittedById": {
+      "$oid": "0000000000000000000000a1"
+    },
+    "submittedByName": "MakeHappen Owner",
+    "submittedByEmail": "owner@makehappen.local",
+    "callScheduledAt": null,
+    "callNotes": "",
+    "projectLeadIds": [
+      {
+        "$oid": "6b1fa1c4d976fc853fc8241a"
+      }
+    ],
+    "decidedById": {
+      "$oid": "0000000000000000000000a1"
+    },
+    "decidedAt": {
+      "$date": {
+        "$numberLong": "1798382191272"
+      }
+    },
+    "declineReason": "",
+    "convertedProjectId": {
+      "$oid": "6b312591f2fc6e83111b6195"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1798381868158"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1798382993956"
+      }
+    },
+    "__v": {
+      "$numberInt": "1"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b312cd989c20dc20a67fa90"
+    },
+    "brandName": "In Your Shoe",
+    "projectName": "adf",
+    "clientName": "Ali Ahmed",
+    "clientContact": "01284961078",
+    "product": "brand_identity",
+    "source": "social_media",
+    "scope": [
+      "3D & Visualization",
+      "Operations"
+    ],
+    "deliveryDate": {
+      "$date": {
+        "$numberLong": "1796342400000"
+      }
+    },
+    "budget": {
+      "$numberInt": "100000"
+    },
+    "currency": "EGP",
+    "location": "La vista Bay",
+    "notes": "fdasdfaw",
+    "status": "pending",
+    "submittedById": {
+      "$oid": "0000000000000000000000a1"
+    },
+    "submittedByName": "MakeHappen Owner",
+    "submittedByEmail": "owner@makehappen.local",
+    "callScheduledAt": null,
+    "callNotes": "",
+    "projectLeadIds": [],
+    "decidedById": null,
+    "decidedAt": null,
+    "declineReason": "",
+    "convertedProjectId": null,
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1798384857971"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1798384857971"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b3137742cec4a3c743475bb"
+    },
+    "brandName": "Demo Brand",
+    "projectName": "Demo · awaiting start",
+    "clientName": "Ali Ahmed",
+    "clientContact": "01284961078",
+    "product": "turnkey_experience",
+    "source": "social_media",
+    "scope": [
+      "Concept & Creative Direction"
+    ],
+    "deliveryDate": {
+      "$date": {
+        "$numberLong": "1798675200000"
+      }
+    },
+    "budget": {
+      "$numberInt": "500"
+    },
+    "currency": "EGP",
+    "location": "La vista Bay",
+    "notes": "",
+    "status": "approved",
+    "submittedById": {
+      "$oid": "0000000000000000000000a1"
+    },
+    "submittedByName": "MakeHappn Owner",
+    "submittedByEmail": "owner@makehappen.local",
+    "callScheduledAt": null,
+    "callNotes": "",
+    "projectLeadIds": [
+      {
+        "$oid": "6b1fa1c4d976fc853fc82411"
+      },
+      {
+        "$oid": "6b1fa1c4d976fc853fc8241a"
+      }
+    ],
+    "decidedById": {
+      "$oid": "0000000000000000000000a1"
+    },
+    "decidedAt": {
+      "$date": {
+        "$numberLong": "1797330929800"
+      }
+    },
+    "declineReason": "",
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1798387572582"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1798387572582"
+      }
+    },
+    "__v": {
+      "$numberInt": "1"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b3137742cec4a3c743475bc"
+    },
+    "brandName": "Demo Brand",
+    "projectName": "Demo · declined",
+    "clientName": "Ali Ahmed",
+    "clientContact": "01284961078",
+    "product": "turnkey_experience",
+    "source": "social_media",
+    "scope": [
+      "Concept & Creative Direction"
+    ],
+    "deliveryDate": {
+      "$date": {
+        "$numberLong": "1798675200000"
+      }
+    },
+    "budget": {
+      "$numberInt": "500"
+    },
+    "currency": "EGP",
+    "location": "La vista Bay",
+    "notes": "",
+    "status": "declined",
+    "submittedById": {
+      "$oid": "6b1fa1c4d976fc853fc8241a"
+    },
+    "submittedByName": "MakeHappn Owner",
+    "submittedByEmail": "owner@makehappen.local",
+    "callScheduledAt": null,
+    "callNotes": "",
+    "projectLeadIds": [
+      {
+        "$oid": "6b1fa1c4d976fc853fc82411"
+      },
+      {
+        "$oid": "6b1fa1c4d976fc853fc8241a"
+      }
+    ],
+    "decidedById": {
+      "$oid": "0000000000000000000000a1"
+    },
+    "decidedAt": {
+      "$date": {
+        "$numberLong": "1797330929800"
+      }
+    },
+    "declineReason": "Budget too low for the scope",
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1798387572582"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1798387572582"
+      }
+    },
+    "__v": {
+      "$numberInt": "1"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b313f994b721b534c97b31f"
+    },
+    "brandName": "Demo Brand",
+    "projectName": "Demo · declined (timeline)",
+    "clientName": "Ali Ahmed",
+    "clientContact": "01284961078",
+    "product": "pop_shop",
+    "source": "social_media",
+    "scope": [
+      "Concept & Creative Direction"
+    ],
+    "deliveryDate": {
+      "$date": {
+        "$numberLong": "1798675200000"
+      }
+    },
+    "budget": {
+      "$numberInt": "25000"
+    },
+    "currency": "EGP",
+    "location": "La vista Bay",
+    "notes": "",
+    "status": "declined",
+    "submittedById": {
+      "$oid": "6b1fa1c4d976fc853fc8241a"
+    },
+    "submittedByName": "MakeHappn Owner",
+    "submittedByEmail": "owner@makehappen.local",
+    "callScheduledAt": null,
+    "callNotes": "",
+    "projectLeadIds": [
+      {
+        "$oid": "6b1fa1c4d976fc853fc82411"
+      },
+      {
+        "$oid": "6b1fa1c4d976fc853fc8241a"
+      }
+    ],
+    "decidedById": {
+      "$oid": "0000000000000000000000a1"
+    },
+    "decidedAt": {
+      "$date": {
+        "$numberLong": "1797330929800"
+      }
+    },
+    "declineReason": "Delivery date is too close for the scope",
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1798389657346"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1798389657346"
+      }
+    },
+    "__v": {
+      "$numberInt": "1"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b3144d0f22da85da3bc9c82"
+    },
+    "brandName": "In Your Shoe",
+    "projectName": "Anniversary",
+    "clientName": "Ezz Tarek",
+    "clientContact": "01284961078",
+    "product": "turnkey_experience",
+    "source": "referral",
+    "scope": [
+      "Concept & Creative Direction",
+      "Brand Identity Development",
+      "Artwork Development"
+    ],
+    "deliveryDate": {
+      "$date": {
+        "$numberLong": "1799280000000"
+      }
+    },
+    "budget": {
+      "$numberInt": "100000"
+    },
+    "currency": "EGP",
+    "location": "Uptown Cairo",
+    "notes": "test tes test test tes test tes test tes test",
+    "status": "converted",
+    "submittedById": {
+      "$oid": "6b1fa1c4d976fc853fc8241a"
+    },
+    "submittedByName": "MakeHappen Owner",
+    "submittedByEmail": "owner@makehappen.local",
+    "callScheduledAt": null,
+    "callNotes": "",
+    "projectLeadIds": [
+      {
+        "$oid": "6b1fa1c4d976fc853fc8241a"
+      },
+      {
+        "$oid": "6b1fa1c4d976fc853fc82413"
+      }
+    ],
+    "decidedById": {
+      "$oid": "6b1fa1c4d976fc853fc8241a"
+    },
+    "decidedAt": {
+      "$date": {
+        "$numberLong": "1798391040691"
+      }
+    },
+    "declineReason": "",
+    "convertedProjectId": {
+      "$oid": "6b314597f22da85da3bc9c83"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1798390992767"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1798391191926"
+      }
+    },
+    "__v": {
+      "$numberInt": "1"
+    }
+  }
+]

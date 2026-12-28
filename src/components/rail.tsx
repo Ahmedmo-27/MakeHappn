@@ -13,11 +13,11 @@ import { Wordmark } from "@/components/wordmark";
 const RAIL_STORAGE_KEY = "mh.rail.collapsed";
 
 const links = [
-  { href: "/dashboard", label: "Founder Dashboard", ownerOnly: false, group: "Workspace", icon: "dashboard" },
+  { href: "/dashboard", label: "My Dashboard", ownerOnly: false, group: "Workspace", icon: "dashboard" },
   { href: "/profile", label: "My Profile", ownerOnly: false, group: "Workspace", icon: "profile" },
-  { href: "/projects", label: "Projects", ownerOnly: false, group: "Workspace", icon: "projects" },
+  { href: "/projects", label: "My Projects", ownerOnly: false, group: "Workspace", icon: "projects" },
   { href: "/tasks", label: "Tasks", ownerOnly: false, group: "Workspace", icon: "tasks" },
-  { href: "/sales/inquiries", label: "New Opportunity", ownerOnly: false, group: "Business", icon: "opportunity" },
+  { href: "/sales/inquiries", label: "New Inquiry", ownerOnly: false, group: "Business", icon: "opportunity" },
   { href: "/clients", label: "Clients", ownerOnly: false, group: "Business", icon: "clients" },
   { href: "/finance", label: "Finance", ownerOnly: false, group: "Business", icon: "finance" },
   { href: "/marketing", label: "Marketing", ownerOnly: false, group: "Business", icon: "marketing" },
@@ -168,7 +168,7 @@ export function Rail({ user }: { user: SessionUser }) {
     <aside className="rail" id="app-rail">
       <div className="rail-brand">
         <div className="rail-brand-row">
-          <p className="brand-kicker">Studio OS · live</p>
+          <p className="brand-kicker">Virtual HQ</p>
           <button
             type="button"
             className="rail-collapse"

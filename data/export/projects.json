@@ -1,0 +1,3221 @@
+[
+  {
+    "_id": {
+      "$oid": "6b2117f1b4843a04bc83d3c6"
+    },
+    "code": "MH-2026-001",
+    "name": "AM Party",
+    "clientId": {
+      "$oid": "6b2117f1b4843a04bc83d3c5"
+    },
+    "projectLeadId": {
+      "$oid": "6b1fa1c4d976fc853fc82416"
+    },
+    "products": [
+      "turnkey_experience"
+    ],
+    "stage": "01_lead_inquiry",
+    "bypassedStages": [
+      "06_creative_concept_development",
+      "07_design_development_refinement",
+      "08_planning_pre_production",
+      "09_production_execution",
+      "10_delivery_live_operations"
+    ],
+    "status": "not_started",
+    "health": "on_track",
+    "brief": "asda",
+    "objectives": "",
+    "audience": "",
+    "location": "La vista Bay",
+    "projectType": "",
+    "keyRequirements": "",
+    "scopeIncluded": "",
+    "scopeItems": [
+      "Concept & Creative Direction"
+    ],
+    "scopeExcluded": "",
+    "mainContactName": "",
+    "leadSource": "",
+    "paymentTerms": "",
+    "contingencyAmount": {
+      "$numberInt": "0"
+    },
+    "internalEffortHours": {
+      "$numberInt": "0"
+    },
+    "externalCostEstimate": {
+      "$numberInt": "0"
+    },
+    "depositReceived": false,
+    "budgetApproved": false,
+    "confirmationNotes": "",
+    "fxRateToBase": {
+      "$numberInt": "1"
+    },
+    "revisionFeeRevenue": {
+      "$numberInt": "0"
+    },
+    "revisionFeeCost": {
+      "$numberInt": "0"
+    },
+    "revisionFeeDays": {
+      "$numberInt": "0"
+    },
+    "clientFeedback": "",
+    "assetLinks": [],
+    "workstreams": [
+      {
+        "key": "delivery",
+        "name": "Delivery",
+        "lane": "project_delivery",
+        "_id": {
+          "$oid": "6b2117f1b4843a04bc83d3c7"
+        }
+      },
+      {
+        "key": "communication",
+        "name": "Communication",
+        "lane": "communication",
+        "_id": {
+          "$oid": "6b2117f1b4843a04bc83d3c8"
+        }
+      }
+    ],
+    "startDate": {
+      "$date": {
+        "$numberLong": "1797379200000"
+      }
+    },
+    "deliveryDate": {
+      "$date": {
+        "$numberLong": "1798675200000"
+      }
+    },
+    "kickoffAt": null,
+    "closeDate": null,
+    "isDelivered": false,
+    "currency": "EGP",
+    "quotedValue": {
+      "$numberInt": "500"
+    },
+    "approvedContractValue": {
+      "$numberInt": "0"
+    },
+    "contractedRevisionRounds": {
+      "$numberInt": "2"
+    },
+    "estimatedTotalCost": {
+      "$numberInt": "0"
+    },
+    "committedTotalCost": {
+      "$numberInt": "0"
+    },
+    "actualTotalCost": {
+      "$numberInt": "0"
+    },
+    "milestones": [
+      {
+        "stage": "01_lead_inquiry",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "02_qualification_discovery",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "03_scope_proposal_quotation",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "04_project_confirmation_handover",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "05_kickoff_project_planning",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "06_creative_concept_development",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "07_design_development_refinement",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "08_planning_pre_production",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "09_production_execution",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "10_delivery_live_operations",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "11_financial_project_close",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      }
+    ],
+    "teamUserIds": [
+      {
+        "$oid": "6b1fa1c4d976fc853fc82417"
+      }
+    ],
+    "teamIds": [],
+    "qualityChecklist": [],
+    "setupPhases": [
+      {
+        "name": "Discovery and alignment",
+        "durationDays": {
+          "$numberInt": "5"
+        },
+        "ownerId": {
+          "$oid": "6b1fa1c4d976fc853fc82416"
+        },
+        "deliverables": "",
+        "_id": {
+          "$oid": "6b27b0e7d2dd557378697b45"
+        }
+      },
+      {
+        "name": "Creative and curation",
+        "durationDays": {
+          "$numberInt": "0"
+        },
+        "ownerId": null,
+        "deliverables": "",
+        "_id": {
+          "$oid": "6b27b0e7d2dd557378697b46"
+        }
+      },
+      {
+        "name": "Branding – Artwork development",
+        "durationDays": {
+          "$numberInt": "0"
+        },
+        "ownerId": {
+          "$oid": "6b1fa1c4d976fc853fc82416"
+        },
+        "deliverables": "",
+        "_id": {
+          "$oid": "6b27b0e7d2dd557378697b47"
+        }
+      },
+      {
+        "name": "Spatial design & 3D",
+        "durationDays": {
+          "$numberInt": "0"
+        },
+        "ownerId": null,
+        "deliverables": "",
+        "_id": {
+          "$oid": "6b27b0e7d2dd557378697b48"
+        }
+      },
+      {
+        "name": "Production & Delivery",
+        "durationDays": {
+          "$numberInt": "0"
+        },
+        "ownerId": null,
+        "deliverables": "",
+        "_id": {
+          "$oid": "6b27b0e7d2dd557378697b49"
+        }
+      },
+      {
+        "name": "Installation & Operation",
+        "durationDays": {
+          "$numberInt": "0"
+        },
+        "ownerId": null,
+        "deliverables": "",
+        "_id": {
+          "$oid": "6b27b0e7d2dd557378697b4a"
+        }
+      }
+    ],
+    "teamAssignments": [],
+    "closeoutChecklist": {
+      "clientWalkthroughSigned": false,
+      "punchListCleared": false,
+      "postMortemCompleted": false,
+      "archiveDelivered": false,
+      "archivedAssetsUrl": "",
+      "lessonsLearned": "",
+      "closedById": null,
+      "closedAt": null
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1797330929890"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1797763303979"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b2cf8b64a42b13dd4f5bf69"
+    },
+    "code": "MH-2026-002",
+    "name": "Launch event",
+    "clientId": {
+      "$oid": "6b2cf8b64a42b13dd4f5bf68"
+    },
+    "projectLeadId": {
+      "$oid": "6b1fa1c4d976fc853fc82416"
+    },
+    "products": [
+      "turnkey_experience"
+    ],
+    "stage": "01_lead_inquiry",
+    "bypassedStages": [],
+    "status": "not_started",
+    "health": "on_track",
+    "brief": "Need approval by today!",
+    "objectives": "",
+    "audience": "",
+    "location": "Maison 69",
+    "projectType": "",
+    "keyRequirements": "",
+    "scopeIncluded": "",
+    "scopeItems": [
+      "Concept & Creative Direction",
+      "3D & Visualization"
+    ],
+    "scopeExcluded": "",
+    "mainContactName": "",
+    "leadSource": "",
+    "paymentTerms": "",
+    "contingencyAmount": {
+      "$numberInt": "0"
+    },
+    "internalEffortHours": {
+      "$numberInt": "0"
+    },
+    "externalCostEstimate": {
+      "$numberInt": "0"
+    },
+    "depositReceived": false,
+    "budgetApproved": false,
+    "confirmationNotes": "",
+    "fxRateToBase": {
+      "$numberInt": "1"
+    },
+    "revisionFeeRevenue": {
+      "$numberInt": "0"
+    },
+    "revisionFeeCost": {
+      "$numberInt": "0"
+    },
+    "revisionFeeDays": {
+      "$numberInt": "0"
+    },
+    "clientFeedback": "",
+    "assetLinks": [],
+    "workstreams": [
+      {
+        "key": "delivery",
+        "name": "Delivery",
+        "lane": "project_delivery",
+        "_id": {
+          "$oid": "6b2cf8b64a42b13dd4f5bf6a"
+        }
+      },
+      {
+        "key": "communication",
+        "name": "Communication",
+        "lane": "communication",
+        "_id": {
+          "$oid": "6b2cf8b64a42b13dd4f5bf6b"
+        }
+      }
+    ],
+    "startDate": null,
+    "deliveryDate": {
+      "$date": {
+        "$numberLong": "1798675200000"
+      }
+    },
+    "kickoffAt": null,
+    "closeDate": null,
+    "isDelivered": false,
+    "currency": "EGP",
+    "quotedValue": {
+      "$numberInt": "100000"
+    },
+    "approvedContractValue": {
+      "$numberInt": "0"
+    },
+    "contractedRevisionRounds": {
+      "$numberInt": "2"
+    },
+    "estimatedTotalCost": {
+      "$numberInt": "0"
+    },
+    "committedTotalCost": {
+      "$numberInt": "0"
+    },
+    "actualTotalCost": {
+      "$numberInt": "0"
+    },
+    "milestones": [
+      {
+        "stage": "01_lead_inquiry",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "02_qualification_discovery",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "03_scope_proposal_quotation",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "04_project_confirmation_handover",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "05_kickoff_project_planning",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "06_creative_concept_development",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "07_design_development_refinement",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "08_planning_pre_production",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "09_production_execution",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "10_delivery_live_operations",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "11_financial_project_close",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      }
+    ],
+    "teamUserIds": [],
+    "teamIds": [],
+    "qualityChecklist": [],
+    "setupPhases": [],
+    "teamAssignments": [],
+    "closeoutChecklist": {
+      "clientWalkthroughSigned": false,
+      "punchListCleared": false,
+      "postMortemCompleted": false,
+      "archiveDelivered": false,
+      "archivedAssetsUrl": "",
+      "lessonsLearned": "",
+      "closedById": null,
+      "closedAt": null
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1798109367598"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1798109367598"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b30d5a46e8877cd6dceb2e5"
+    },
+    "code": "MH-2026-003",
+    "name": "AM Party",
+    "clientId": {
+      "$oid": "6b2117f1b4843a04bc83d3c5"
+    },
+    "projectLeadId": {
+      "$oid": "6b1fa1c4d976fc853fc8241a"
+    },
+    "products": [
+      "turnkey_experience"
+    ],
+    "stage": "01_lead_inquiry",
+    "bypassedStages": [],
+    "status": "not_started",
+    "health": "on_track",
+    "brief": "ttest",
+    "objectives": "",
+    "audience": "",
+    "location": "La vista Bay",
+    "projectType": "",
+    "keyRequirements": "",
+    "scopeIncluded": "",
+    "scopeItems": [
+      "Concept & Creative Direction",
+      "Spatial: Art Direction",
+      "3D & Visualization"
+    ],
+    "scopeExcluded": "",
+    "mainContactName": "",
+    "leadSource": "",
+    "paymentTerms": "",
+    "contingencyAmount": {
+      "$numberInt": "0"
+    },
+    "internalEffortHours": {
+      "$numberInt": "0"
+    },
+    "externalCostEstimate": {
+      "$numberInt": "0"
+    },
+    "depositReceived": false,
+    "budgetApproved": false,
+    "confirmationNotes": "",
+    "fxRateToBase": {
+      "$numberInt": "1"
+    },
+    "revisionFeeRevenue": {
+      "$numberInt": "0"
+    },
+    "revisionFeeCost": {
+      "$numberInt": "0"
+    },
+    "revisionFeeDays": {
+      "$numberInt": "0"
+    },
+    "clientFeedback": "",
+    "assetLinks": [],
+    "workstreams": [
+      {
+        "key": "delivery",
+        "name": "Delivery",
+        "lane": "project_delivery",
+        "_id": {
+          "$oid": "6b30d5a46e8877cd6dceb2e6"
+        }
+      },
+      {
+        "key": "communication",
+        "name": "Communication",
+        "lane": "communication",
+        "_id": {
+          "$oid": "6b30d5a46e8877cd6dceb2e7"
+        }
+      }
+    ],
+    "startDate": {
+      "$date": {
+        "$numberLong": "1798502400000"
+      }
+    },
+    "deliveryDate": {
+      "$date": {
+        "$numberLong": "1799193600000"
+      }
+    },
+    "kickoffAt": null,
+    "closeDate": null,
+    "isDelivered": false,
+    "currency": "EGP",
+    "quotedValue": {
+      "$numberInt": "1400"
+    },
+    "approvedContractValue": {
+      "$numberInt": "1400"
+    },
+    "contractedRevisionRounds": {
+      "$numberInt": "2"
+    },
+    "estimatedTotalCost": {
+      "$numberInt": "0"
+    },
+    "committedTotalCost": {
+      "$numberInt": "0"
+    },
+    "actualTotalCost": {
+      "$numberInt": "0"
+    },
+    "milestones": [
+      {
+        "stage": "01_lead_inquiry",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "02_qualification_discovery",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "03_scope_proposal_quotation",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "04_project_confirmation_handover",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "05_kickoff_project_planning",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "06_creative_concept_development",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "07_design_development_refinement",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "08_planning_pre_production",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "09_production_execution",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "10_delivery_live_operations",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "11_financial_project_close",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      }
+    ],
+    "teamUserIds": [
+      {
+        "$oid": "6b1fa1c4d976fc853fc82415"
+      },
+      {
+        "$oid": "6b1fa1c4d976fc853fc82417"
+      },
+      {
+        "$oid": "6b1fa1c4d976fc853fc82419"
+      },
+      {
+        "$oid": "6b1fa1c4d976fc853fc82413"
+      },
+      {
+        "$oid": "6b1fa1c4d976fc853fc82412"
+      },
+      {
+        "$oid": "6b1fa1c4d976fc853fc82411"
+      },
+      {
+        "$oid": "6b1fa1c4d976fc853fc82416"
+      },
+      {
+        "$oid": "6b1fa1c4d976fc853fc82414"
+      }
+    ],
+    "teamIds": [],
+    "qualityChecklist": [],
+    "setupPhases": [
+      {
+        "name": "Discovery and alignment",
+        "durationDays": {
+          "$numberInt": "2"
+        },
+        "ownerId": {
+          "$oid": "6b1fa1c4d976fc853fc82417"
+        },
+        "deliverables": "lkm",
+        "_id": {
+          "$oid": "6b30e5388c240e3a957aa078"
+        }
+      },
+      {
+        "name": "Creative and curation",
+        "durationDays": {
+          "$numberInt": "9"
+        },
+        "ownerId": {
+          "$oid": "6b1fa1c4d976fc853fc82413"
+        },
+        "deliverables": "2",
+        "_id": {
+          "$oid": "6b30e5388c240e3a957aa079"
+        }
+      },
+      {
+        "name": "Branding – Artwork development",
+        "durationDays": {
+          "$numberInt": "2"
+        },
+        "ownerId": {
+          "$oid": "6b1fa1c4d976fc853fc82412"
+        },
+        "deliverables": "11",
+        "_id": {
+          "$oid": "6b30e5388c240e3a957aa07a"
+        }
+      },
+      {
+        "name": "Spatial design & 3D",
+        "durationDays": {
+          "$numberInt": "1"
+        },
+        "ownerId": {
+          "$oid": "6b1fa1c4d976fc853fc82415"
+        },
+        "deliverables": "32",
+        "_id": {
+          "$oid": "6b30e5388c240e3a957aa07b"
+        }
+      },
+      {
+        "name": "Production & Delivery",
+        "durationDays": {
+          "$numberInt": "1"
+        },
+        "ownerId": {
+          "$oid": "6b1fa1c4d976fc853fc82412"
+        },
+        "deliverables": "mkn",
+        "_id": {
+          "$oid": "6b30e5388c240e3a957aa07c"
+        }
+      },
+      {
+        "name": "Installation & Operation",
+        "durationDays": {
+          "$numberInt": "4"
+        },
+        "ownerId": {
+          "$oid": "6b1fa1c4d976fc853fc82416"
+        },
+        "deliverables": "nj",
+        "_id": {
+          "$oid": "6b30e5388c240e3a957aa07d"
+        }
+      }
+    ],
+    "teamAssignments": [],
+    "closeoutChecklist": {
+      "clientWalkthroughSigned": false,
+      "punchListCleared": false,
+      "postMortemCompleted": false,
+      "archiveDelivered": false,
+      "archivedAssetsUrl": "",
+      "lessonsLearned": "",
+      "closedById": null,
+      "closedAt": null
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1798362532782"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1798366647195"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b311f44f2fc6e83111b6186"
+    },
+    "code": "MH-2026-004",
+    "name": "8th anniversary",
+    "clientId": {
+      "$oid": "6b311f44f2fc6e83111b6185"
+    },
+    "projectLeadId": {
+      "$oid": "6b1fa1c4d976fc853fc8241a"
+    },
+    "products": [
+      "turnkey_experience"
+    ],
+    "stage": "01_lead_inquiry",
+    "bypassedStages": [],
+    "status": "not_started",
+    "health": "on_track",
+    "brief": "We need to deliver one day before the event.",
+    "objectives": "",
+    "audience": "",
+    "location": "UpTown Cairo",
+    "projectType": "",
+    "keyRequirements": "",
+    "scopeIncluded": "",
+    "scopeItems": [
+      "Artwork Development",
+      "Spatial: Art Direction",
+      "Spatial: Layout Development",
+      "3D & Visualization",
+      "Fabrication & Production",
+      "Installation & Delivery"
+    ],
+    "scopeExcluded": "",
+    "mainContactName": "",
+    "leadSource": "",
+    "paymentTerms": "",
+    "contingencyAmount": {
+      "$numberInt": "0"
+    },
+    "internalEffortHours": {
+      "$numberInt": "0"
+    },
+    "externalCostEstimate": {
+      "$numberInt": "0"
+    },
+    "depositReceived": false,
+    "budgetApproved": false,
+    "confirmationNotes": "",
+    "fxRateToBase": {
+      "$numberInt": "1"
+    },
+    "revisionFeeRevenue": {
+      "$numberInt": "0"
+    },
+    "revisionFeeCost": {
+      "$numberInt": "0"
+    },
+    "revisionFeeDays": {
+      "$numberInt": "0"
+    },
+    "clientFeedback": "",
+    "assetLinks": [],
+    "workstreams": [
+      {
+        "key": "delivery",
+        "name": "Delivery",
+        "lane": "project_delivery",
+        "_id": {
+          "$oid": "6b311f44f2fc6e83111b6187"
+        }
+      },
+      {
+        "key": "communication",
+        "name": "Communication",
+        "lane": "communication",
+        "_id": {
+          "$oid": "6b311f44f2fc6e83111b6188"
+        }
+      }
+    ],
+    "startDate": null,
+    "deliveryDate": {
+      "$date": {
+        "$numberLong": "1799971200000"
+      }
+    },
+    "kickoffAt": null,
+    "closeDate": null,
+    "isDelivered": false,
+    "currency": "EGP",
+    "quotedValue": {
+      "$numberInt": "100000"
+    },
+    "approvedContractValue": {
+      "$numberInt": "0"
+    },
+    "contractedRevisionRounds": {
+      "$numberInt": "2"
+    },
+    "estimatedTotalCost": {
+      "$numberInt": "0"
+    },
+    "committedTotalCost": {
+      "$numberInt": "0"
+    },
+    "actualTotalCost": {
+      "$numberInt": "0"
+    },
+    "milestones": [
+      {
+        "stage": "01_lead_inquiry",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "02_qualification_discovery",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "03_scope_proposal_quotation",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "04_project_confirmation_handover",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "05_kickoff_project_planning",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "06_creative_concept_development",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "07_design_development_refinement",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "08_planning_pre_production",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "09_production_execution",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "10_delivery_live_operations",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "11_financial_project_close",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      }
+    ],
+    "teamUserIds": [],
+    "teamIds": [],
+    "qualityChecklist": [],
+    "setupPhases": [],
+    "teamAssignments": [],
+    "closeoutChecklist": {
+      "clientWalkthroughSigned": false,
+      "punchListCleared": false,
+      "postMortemCompleted": false,
+      "archiveDelivered": false,
+      "archivedAssetsUrl": "",
+      "lessonsLearned": "",
+      "closedById": null,
+      "closedAt": null
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1798381380232"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1798381380232"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b312591f2fc6e83111b6195"
+    },
+    "code": "MH-2026-005",
+    "name": "AM Party",
+    "clientId": {
+      "$oid": "6b311f44f2fc6e83111b6185"
+    },
+    "projectLeadId": {
+      "$oid": "6b1fa1c4d976fc853fc8241a"
+    },
+    "products": [
+      "turnkey_experience"
+    ],
+    "stage": "01_lead_inquiry",
+    "bypassedStages": [],
+    "status": "not_started",
+    "health": "on_track",
+    "brief": "Yarab",
+    "objectives": "",
+    "audience": "",
+    "location": "UpTown Cairo",
+    "projectType": "",
+    "keyRequirements": "",
+    "scopeIncluded": "",
+    "scopeItems": [
+      "Spatial: Layout Development",
+      "Installation & Delivery",
+      "Operations"
+    ],
+    "scopeExcluded": "",
+    "mainContactName": "",
+    "leadSource": "",
+    "paymentTerms": "",
+    "contingencyAmount": {
+      "$numberInt": "0"
+    },
+    "internalEffortHours": {
+      "$numberInt": "0"
+    },
+    "externalCostEstimate": {
+      "$numberInt": "0"
+    },
+    "depositReceived": false,
+    "budgetApproved": false,
+    "confirmationNotes": "",
+    "fxRateToBase": {
+      "$numberInt": "1"
+    },
+    "revisionFeeRevenue": {
+      "$numberInt": "0"
+    },
+    "revisionFeeCost": {
+      "$numberInt": "0"
+    },
+    "revisionFeeDays": {
+      "$numberInt": "0"
+    },
+    "clientFeedback": "",
+    "assetLinks": [],
+    "workstreams": [
+      {
+        "key": "delivery",
+        "name": "Delivery",
+        "lane": "project_delivery",
+        "_id": {
+          "$oid": "6b312591f2fc6e83111b6196"
+        }
+      },
+      {
+        "key": "communication",
+        "name": "Communication",
+        "lane": "communication",
+        "_id": {
+          "$oid": "6b312591f2fc6e83111b6197"
+        }
+      }
+    ],
+    "startDate": null,
+    "deliveryDate": {
+      "$date": {
+        "$numberLong": "1798675200000"
+      }
+    },
+    "kickoffAt": null,
+    "closeDate": null,
+    "isDelivered": false,
+    "currency": "EGP",
+    "quotedValue": {
+      "$numberInt": "100000"
+    },
+    "approvedContractValue": {
+      "$numberInt": "0"
+    },
+    "contractedRevisionRounds": {
+      "$numberInt": "2"
+    },
+    "estimatedTotalCost": {
+      "$numberInt": "0"
+    },
+    "committedTotalCost": {
+      "$numberInt": "0"
+    },
+    "actualTotalCost": {
+      "$numberInt": "0"
+    },
+    "milestones": [
+      {
+        "stage": "01_lead_inquiry",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "02_qualification_discovery",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "03_scope_proposal_quotation",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "04_project_confirmation_handover",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "05_kickoff_project_planning",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "06_creative_concept_development",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "07_design_development_refinement",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "08_planning_pre_production",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "09_production_execution",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "10_delivery_live_operations",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "11_financial_project_close",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      }
+    ],
+    "teamUserIds": [],
+    "teamIds": [],
+    "qualityChecklist": [],
+    "setupPhases": [],
+    "teamAssignments": [],
+    "closeoutChecklist": {
+      "clientWalkthroughSigned": false,
+      "punchListCleared": false,
+      "postMortemCompleted": false,
+      "archiveDelivered": false,
+      "archivedAssetsUrl": "",
+      "lessonsLearned": "",
+      "closedById": null,
+      "closedAt": null
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1798382993938"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1798382993938"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b3137742cec4a3c743475b2"
+    },
+    "code": "DEMO-1",
+    "name": "Demo · not started",
+    "clientId": {
+      "$oid": "6b311f44f2fc6e83111b6185"
+    },
+    "projectLeadId": {
+      "$oid": "6b1fa1c4d976fc853fc82411"
+    },
+    "products": [
+      "turnkey_experience"
+    ],
+    "stage": "01_lead_inquiry",
+    "bypassedStages": [],
+    "status": "not_started",
+    "health": "on_track",
+    "brief": "Demo brief to check the status layout.",
+    "objectives": "",
+    "audience": "",
+    "location": "UpTown Cairo",
+    "projectType": "",
+    "keyRequirements": "",
+    "scopeIncluded": "",
+    "scopeItems": [
+      "Concept & Creative Direction",
+      "3D & Visualization"
+    ],
+    "scopeExcluded": "",
+    "mainContactName": "",
+    "leadSource": "",
+    "paymentTerms": "",
+    "contingencyAmount": {
+      "$numberInt": "0"
+    },
+    "internalEffortHours": {
+      "$numberInt": "0"
+    },
+    "externalCostEstimate": {
+      "$numberInt": "0"
+    },
+    "depositReceived": false,
+    "budgetApproved": false,
+    "confirmationNotes": "",
+    "fxRateToBase": {
+      "$numberInt": "1"
+    },
+    "revisionFeeRevenue": {
+      "$numberInt": "0"
+    },
+    "revisionFeeCost": {
+      "$numberInt": "0"
+    },
+    "revisionFeeDays": {
+      "$numberInt": "0"
+    },
+    "clientFeedback": "",
+    "assetLinks": [],
+    "workstreams": [
+      {
+        "key": "delivery",
+        "name": "Delivery",
+        "lane": "project_delivery",
+        "_id": {
+          "$oid": "6b312591f2fc6e83111b6196"
+        }
+      },
+      {
+        "key": "communication",
+        "name": "Communication",
+        "lane": "communication",
+        "_id": {
+          "$oid": "6b312591f2fc6e83111b6197"
+        }
+      }
+    ],
+    "startDate": {
+      "$date": {
+        "$numberLong": "1797523572582"
+      }
+    },
+    "deliveryDate": {
+      "$date": {
+        "$numberLong": "1799856372582"
+      }
+    },
+    "kickoffAt": null,
+    "closeDate": null,
+    "isDelivered": false,
+    "currency": "EGP",
+    "quotedValue": {
+      "$numberInt": "100000"
+    },
+    "approvedContractValue": {
+      "$numberInt": "0"
+    },
+    "contractedRevisionRounds": {
+      "$numberInt": "2"
+    },
+    "estimatedTotalCost": {
+      "$numberInt": "0"
+    },
+    "committedTotalCost": {
+      "$numberInt": "0"
+    },
+    "actualTotalCost": {
+      "$numberInt": "0"
+    },
+    "milestones": [
+      {
+        "stage": "01_lead_inquiry",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "02_qualification_discovery",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "03_scope_proposal_quotation",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "04_project_confirmation_handover",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "05_kickoff_project_planning",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "06_creative_concept_development",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "07_design_development_refinement",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "08_planning_pre_production",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "09_production_execution",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "10_delivery_live_operations",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "11_financial_project_close",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      }
+    ],
+    "teamUserIds": [
+      {
+        "$oid": "6b1fa1c4d976fc853fc82411"
+      }
+    ],
+    "teamIds": [],
+    "qualityChecklist": [],
+    "setupPhases": [
+      {
+        "key": "concept",
+        "durationDays": {
+          "$numberInt": "5"
+        }
+      }
+    ],
+    "teamAssignments": [],
+    "closeoutChecklist": {
+      "clientWalkthroughSigned": false,
+      "punchListCleared": false,
+      "postMortemCompleted": false,
+      "archiveDelivered": false,
+      "archivedAssetsUrl": "",
+      "lessonsLearned": "",
+      "closedById": null,
+      "closedAt": null
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1798387572582"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1798387572582"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b3137742cec4a3c743475b4"
+    },
+    "code": "DEMO-3",
+    "name": "Demo · in progress",
+    "clientId": {
+      "$oid": "6b311f44f2fc6e83111b6185"
+    },
+    "projectLeadId": {
+      "$oid": "6b1fa1c4d976fc853fc82411"
+    },
+    "products": [
+      "turnkey_experience"
+    ],
+    "stage": "01_lead_inquiry",
+    "bypassedStages": [],
+    "status": "in_progress",
+    "health": "on_track",
+    "brief": "Demo brief to check the status layout.",
+    "objectives": "",
+    "audience": "",
+    "location": "UpTown Cairo",
+    "projectType": "",
+    "keyRequirements": "",
+    "scopeIncluded": "",
+    "scopeItems": [
+      "Concept & Creative Direction",
+      "3D & Visualization"
+    ],
+    "scopeExcluded": "",
+    "mainContactName": "",
+    "leadSource": "",
+    "paymentTerms": "",
+    "contingencyAmount": {
+      "$numberInt": "0"
+    },
+    "internalEffortHours": {
+      "$numberInt": "0"
+    },
+    "externalCostEstimate": {
+      "$numberInt": "0"
+    },
+    "depositReceived": false,
+    "budgetApproved": false,
+    "confirmationNotes": "",
+    "fxRateToBase": {
+      "$numberInt": "1"
+    },
+    "revisionFeeRevenue": {
+      "$numberInt": "0"
+    },
+    "revisionFeeCost": {
+      "$numberInt": "0"
+    },
+    "revisionFeeDays": {
+      "$numberInt": "0"
+    },
+    "clientFeedback": "",
+    "assetLinks": [],
+    "workstreams": [
+      {
+        "key": "delivery",
+        "name": "Delivery",
+        "lane": "project_delivery",
+        "_id": {
+          "$oid": "6b312591f2fc6e83111b6196"
+        }
+      },
+      {
+        "key": "communication",
+        "name": "Communication",
+        "lane": "communication",
+        "_id": {
+          "$oid": "6b312591f2fc6e83111b6197"
+        }
+      }
+    ],
+    "startDate": {
+      "$date": {
+        "$numberLong": "1797523572582"
+      }
+    },
+    "deliveryDate": {
+      "$date": {
+        "$numberLong": "1801065972582"
+      }
+    },
+    "kickoffAt": null,
+    "closeDate": null,
+    "isDelivered": false,
+    "currency": "EGP",
+    "quotedValue": {
+      "$numberInt": "100000"
+    },
+    "approvedContractValue": {
+      "$numberInt": "0"
+    },
+    "contractedRevisionRounds": {
+      "$numberInt": "2"
+    },
+    "estimatedTotalCost": {
+      "$numberInt": "0"
+    },
+    "committedTotalCost": {
+      "$numberInt": "0"
+    },
+    "actualTotalCost": {
+      "$numberInt": "0"
+    },
+    "milestones": [
+      {
+        "stage": "01_lead_inquiry",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "02_qualification_discovery",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "03_scope_proposal_quotation",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "04_project_confirmation_handover",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "05_kickoff_project_planning",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "06_creative_concept_development",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "07_design_development_refinement",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "08_planning_pre_production",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "09_production_execution",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "10_delivery_live_operations",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "11_financial_project_close",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      }
+    ],
+    "teamUserIds": [
+      {
+        "$oid": "6b1fa1c4d976fc853fc82411"
+      }
+    ],
+    "teamIds": [],
+    "qualityChecklist": [],
+    "setupPhases": [
+      {
+        "key": "concept",
+        "durationDays": {
+          "$numberInt": "5"
+        }
+      }
+    ],
+    "teamAssignments": [],
+    "closeoutChecklist": {
+      "clientWalkthroughSigned": false,
+      "punchListCleared": false,
+      "postMortemCompleted": false,
+      "archiveDelivered": false,
+      "archivedAssetsUrl": "",
+      "lessonsLearned": "",
+      "closedById": null,
+      "closedAt": null
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1798387572582"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1798387572582"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b3137742cec4a3c743475b5"
+    },
+    "code": "DEMO-4",
+    "name": "Demo · waiting for client",
+    "clientId": {
+      "$oid": "6b311f44f2fc6e83111b6185"
+    },
+    "projectLeadId": {
+      "$oid": "6b1fa1c4d976fc853fc82411"
+    },
+    "products": [
+      "turnkey_experience"
+    ],
+    "stage": "01_lead_inquiry",
+    "bypassedStages": [],
+    "status": "waiting_for_client",
+    "health": "on_track",
+    "brief": "Demo brief to check the status layout.",
+    "objectives": "",
+    "audience": "",
+    "location": "UpTown Cairo",
+    "projectType": "",
+    "keyRequirements": "",
+    "scopeIncluded": "",
+    "scopeItems": [
+      "Concept & Creative Direction",
+      "3D & Visualization"
+    ],
+    "scopeExcluded": "",
+    "mainContactName": "",
+    "leadSource": "",
+    "paymentTerms": "",
+    "contingencyAmount": {
+      "$numberInt": "0"
+    },
+    "internalEffortHours": {
+      "$numberInt": "0"
+    },
+    "externalCostEstimate": {
+      "$numberInt": "0"
+    },
+    "depositReceived": false,
+    "budgetApproved": false,
+    "confirmationNotes": "",
+    "fxRateToBase": {
+      "$numberInt": "1"
+    },
+    "revisionFeeRevenue": {
+      "$numberInt": "0"
+    },
+    "revisionFeeCost": {
+      "$numberInt": "0"
+    },
+    "revisionFeeDays": {
+      "$numberInt": "0"
+    },
+    "clientFeedback": "",
+    "assetLinks": [],
+    "workstreams": [
+      {
+        "key": "delivery",
+        "name": "Delivery",
+        "lane": "project_delivery",
+        "_id": {
+          "$oid": "6b312591f2fc6e83111b6196"
+        }
+      },
+      {
+        "key": "communication",
+        "name": "Communication",
+        "lane": "communication",
+        "_id": {
+          "$oid": "6b312591f2fc6e83111b6197"
+        }
+      }
+    ],
+    "startDate": {
+      "$date": {
+        "$numberLong": "1797523572582"
+      }
+    },
+    "deliveryDate": {
+      "$date": {
+        "$numberLong": "1801670772582"
+      }
+    },
+    "kickoffAt": null,
+    "closeDate": null,
+    "isDelivered": false,
+    "currency": "EGP",
+    "quotedValue": {
+      "$numberInt": "100000"
+    },
+    "approvedContractValue": {
+      "$numberInt": "0"
+    },
+    "contractedRevisionRounds": {
+      "$numberInt": "2"
+    },
+    "estimatedTotalCost": {
+      "$numberInt": "0"
+    },
+    "committedTotalCost": {
+      "$numberInt": "0"
+    },
+    "actualTotalCost": {
+      "$numberInt": "0"
+    },
+    "milestones": [
+      {
+        "stage": "01_lead_inquiry",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "02_qualification_discovery",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "03_scope_proposal_quotation",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "04_project_confirmation_handover",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "05_kickoff_project_planning",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "06_creative_concept_development",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "07_design_development_refinement",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "08_planning_pre_production",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "09_production_execution",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "10_delivery_live_operations",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "11_financial_project_close",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      }
+    ],
+    "teamUserIds": [
+      {
+        "$oid": "6b1fa1c4d976fc853fc82411"
+      }
+    ],
+    "teamIds": [],
+    "qualityChecklist": [],
+    "setupPhases": [
+      {
+        "key": "concept",
+        "durationDays": {
+          "$numberInt": "5"
+        }
+      }
+    ],
+    "teamAssignments": [],
+    "closeoutChecklist": {
+      "clientWalkthroughSigned": false,
+      "punchListCleared": false,
+      "postMortemCompleted": false,
+      "archiveDelivered": false,
+      "archivedAssetsUrl": "",
+      "lessonsLearned": "",
+      "closedById": null,
+      "closedAt": null
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1798387572582"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1798387572582"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b3137742cec4a3c743475b6"
+    },
+    "code": "DEMO-5",
+    "name": "Demo · at risk",
+    "clientId": {
+      "$oid": "6b311f44f2fc6e83111b6185"
+    },
+    "projectLeadId": {
+      "$oid": "6b1fa1c4d976fc853fc82411"
+    },
+    "products": [
+      "turnkey_experience"
+    ],
+    "stage": "01_lead_inquiry",
+    "bypassedStages": [],
+    "status": "at_risk",
+    "health": "on_track",
+    "brief": "Demo brief to check the status layout.",
+    "objectives": "",
+    "audience": "",
+    "location": "UpTown Cairo",
+    "projectType": "",
+    "keyRequirements": "",
+    "scopeIncluded": "",
+    "scopeItems": [
+      "Concept & Creative Direction",
+      "3D & Visualization"
+    ],
+    "scopeExcluded": "",
+    "mainContactName": "",
+    "leadSource": "",
+    "paymentTerms": "",
+    "contingencyAmount": {
+      "$numberInt": "0"
+    },
+    "internalEffortHours": {
+      "$numberInt": "0"
+    },
+    "externalCostEstimate": {
+      "$numberInt": "0"
+    },
+    "depositReceived": false,
+    "budgetApproved": false,
+    "confirmationNotes": "",
+    "fxRateToBase": {
+      "$numberInt": "1"
+    },
+    "revisionFeeRevenue": {
+      "$numberInt": "0"
+    },
+    "revisionFeeCost": {
+      "$numberInt": "0"
+    },
+    "revisionFeeDays": {
+      "$numberInt": "0"
+    },
+    "clientFeedback": "",
+    "assetLinks": [],
+    "workstreams": [
+      {
+        "key": "delivery",
+        "name": "Delivery",
+        "lane": "project_delivery",
+        "_id": {
+          "$oid": "6b312591f2fc6e83111b6196"
+        }
+      },
+      {
+        "key": "communication",
+        "name": "Communication",
+        "lane": "communication",
+        "_id": {
+          "$oid": "6b312591f2fc6e83111b6197"
+        }
+      }
+    ],
+    "startDate": {
+      "$date": {
+        "$numberLong": "1797523572582"
+      }
+    },
+    "deliveryDate": {
+      "$date": {
+        "$numberLong": "1802275572582"
+      }
+    },
+    "kickoffAt": null,
+    "closeDate": null,
+    "isDelivered": false,
+    "currency": "EGP",
+    "quotedValue": {
+      "$numberInt": "100000"
+    },
+    "approvedContractValue": {
+      "$numberInt": "0"
+    },
+    "contractedRevisionRounds": {
+      "$numberInt": "2"
+    },
+    "estimatedTotalCost": {
+      "$numberInt": "0"
+    },
+    "committedTotalCost": {
+      "$numberInt": "0"
+    },
+    "actualTotalCost": {
+      "$numberInt": "0"
+    },
+    "milestones": [
+      {
+        "stage": "01_lead_inquiry",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "02_qualification_discovery",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "03_scope_proposal_quotation",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "04_project_confirmation_handover",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "05_kickoff_project_planning",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "06_creative_concept_development",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "07_design_development_refinement",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "08_planning_pre_production",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "09_production_execution",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "10_delivery_live_operations",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "11_financial_project_close",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      }
+    ],
+    "teamUserIds": [
+      {
+        "$oid": "6b1fa1c4d976fc853fc82411"
+      }
+    ],
+    "teamIds": [],
+    "qualityChecklist": [],
+    "setupPhases": [
+      {
+        "key": "concept",
+        "durationDays": {
+          "$numberInt": "5"
+        }
+      }
+    ],
+    "teamAssignments": [],
+    "closeoutChecklist": {
+      "clientWalkthroughSigned": false,
+      "punchListCleared": false,
+      "postMortemCompleted": false,
+      "archiveDelivered": false,
+      "archivedAssetsUrl": "",
+      "lessonsLearned": "",
+      "closedById": null,
+      "closedAt": null
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1798387572582"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1798387572582"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b3137742cec4a3c743475b8"
+    },
+    "code": "DEMO-7",
+    "name": "Demo · delivered",
+    "clientId": {
+      "$oid": "6b311f44f2fc6e83111b6185"
+    },
+    "projectLeadId": {
+      "$oid": "6b1fa1c4d976fc853fc82411"
+    },
+    "products": [
+      "turnkey_experience"
+    ],
+    "stage": "01_lead_inquiry",
+    "bypassedStages": [],
+    "status": "delivered",
+    "health": "on_track",
+    "brief": "Demo brief to check the status layout.",
+    "objectives": "",
+    "audience": "",
+    "location": "UpTown Cairo",
+    "projectType": "",
+    "keyRequirements": "",
+    "scopeIncluded": "",
+    "scopeItems": [
+      "Concept & Creative Direction",
+      "3D & Visualization"
+    ],
+    "scopeExcluded": "",
+    "mainContactName": "",
+    "leadSource": "",
+    "paymentTerms": "",
+    "contingencyAmount": {
+      "$numberInt": "0"
+    },
+    "internalEffortHours": {
+      "$numberInt": "0"
+    },
+    "externalCostEstimate": {
+      "$numberInt": "0"
+    },
+    "depositReceived": false,
+    "budgetApproved": false,
+    "confirmationNotes": "",
+    "fxRateToBase": {
+      "$numberInt": "1"
+    },
+    "revisionFeeRevenue": {
+      "$numberInt": "0"
+    },
+    "revisionFeeCost": {
+      "$numberInt": "0"
+    },
+    "revisionFeeDays": {
+      "$numberInt": "0"
+    },
+    "clientFeedback": "",
+    "assetLinks": [],
+    "workstreams": [
+      {
+        "key": "delivery",
+        "name": "Delivery",
+        "lane": "project_delivery",
+        "_id": {
+          "$oid": "6b312591f2fc6e83111b6196"
+        }
+      },
+      {
+        "key": "communication",
+        "name": "Communication",
+        "lane": "communication",
+        "_id": {
+          "$oid": "6b312591f2fc6e83111b6197"
+        }
+      }
+    ],
+    "startDate": {
+      "$date": {
+        "$numberLong": "1797523572582"
+      }
+    },
+    "deliveryDate": {
+      "$date": {
+        "$numberLong": "1803485172582"
+      }
+    },
+    "kickoffAt": null,
+    "closeDate": null,
+    "isDelivered": false,
+    "currency": "EGP",
+    "quotedValue": {
+      "$numberInt": "100000"
+    },
+    "approvedContractValue": {
+      "$numberInt": "0"
+    },
+    "contractedRevisionRounds": {
+      "$numberInt": "2"
+    },
+    "estimatedTotalCost": {
+      "$numberInt": "0"
+    },
+    "committedTotalCost": {
+      "$numberInt": "0"
+    },
+    "actualTotalCost": {
+      "$numberInt": "0"
+    },
+    "milestones": [
+      {
+        "stage": "01_lead_inquiry",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "02_qualification_discovery",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "03_scope_proposal_quotation",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "04_project_confirmation_handover",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "05_kickoff_project_planning",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "06_creative_concept_development",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "07_design_development_refinement",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "08_planning_pre_production",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "09_production_execution",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "10_delivery_live_operations",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "11_financial_project_close",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      }
+    ],
+    "teamUserIds": [
+      {
+        "$oid": "6b1fa1c4d976fc853fc82411"
+      }
+    ],
+    "teamIds": [],
+    "qualityChecklist": [],
+    "setupPhases": [
+      {
+        "key": "concept",
+        "durationDays": {
+          "$numberInt": "5"
+        }
+      }
+    ],
+    "teamAssignments": [],
+    "closeoutChecklist": {
+      "clientWalkthroughSigned": false,
+      "punchListCleared": false,
+      "postMortemCompleted": false,
+      "archiveDelivered": false,
+      "archivedAssetsUrl": "",
+      "lessonsLearned": "",
+      "closedById": null,
+      "closedAt": null
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1798387572582"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1798387572582"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b3137742cec4a3c743475b9"
+    },
+    "code": "DEMO-8",
+    "name": "Demo · closed",
+    "clientId": {
+      "$oid": "6b311f44f2fc6e83111b6185"
+    },
+    "projectLeadId": {
+      "$oid": "6b1fa1c4d976fc853fc82411"
+    },
+    "products": [
+      "turnkey_experience"
+    ],
+    "stage": "01_lead_inquiry",
+    "bypassedStages": [],
+    "status": "closed",
+    "health": "on_track",
+    "brief": "Demo brief to check the status layout.",
+    "objectives": "",
+    "audience": "",
+    "location": "UpTown Cairo",
+    "projectType": "",
+    "keyRequirements": "",
+    "scopeIncluded": "",
+    "scopeItems": [
+      "Concept & Creative Direction",
+      "3D & Visualization"
+    ],
+    "scopeExcluded": "",
+    "mainContactName": "",
+    "leadSource": "",
+    "paymentTerms": "",
+    "contingencyAmount": {
+      "$numberInt": "0"
+    },
+    "internalEffortHours": {
+      "$numberInt": "0"
+    },
+    "externalCostEstimate": {
+      "$numberInt": "0"
+    },
+    "depositReceived": false,
+    "budgetApproved": false,
+    "confirmationNotes": "",
+    "fxRateToBase": {
+      "$numberInt": "1"
+    },
+    "revisionFeeRevenue": {
+      "$numberInt": "0"
+    },
+    "revisionFeeCost": {
+      "$numberInt": "0"
+    },
+    "revisionFeeDays": {
+      "$numberInt": "0"
+    },
+    "clientFeedback": "",
+    "assetLinks": [],
+    "workstreams": [
+      {
+        "key": "delivery",
+        "name": "Delivery",
+        "lane": "project_delivery",
+        "_id": {
+          "$oid": "6b312591f2fc6e83111b6196"
+        }
+      },
+      {
+        "key": "communication",
+        "name": "Communication",
+        "lane": "communication",
+        "_id": {
+          "$oid": "6b312591f2fc6e83111b6197"
+        }
+      }
+    ],
+    "startDate": {
+      "$date": {
+        "$numberLong": "1797523572582"
+      }
+    },
+    "deliveryDate": {
+      "$date": {
+        "$numberLong": "1804089972582"
+      }
+    },
+    "kickoffAt": null,
+    "closeDate": null,
+    "isDelivered": false,
+    "currency": "EGP",
+    "quotedValue": {
+      "$numberInt": "100000"
+    },
+    "approvedContractValue": {
+      "$numberInt": "0"
+    },
+    "contractedRevisionRounds": {
+      "$numberInt": "2"
+    },
+    "estimatedTotalCost": {
+      "$numberInt": "0"
+    },
+    "committedTotalCost": {
+      "$numberInt": "0"
+    },
+    "actualTotalCost": {
+      "$numberInt": "0"
+    },
+    "milestones": [
+      {
+        "stage": "01_lead_inquiry",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "02_qualification_discovery",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "03_scope_proposal_quotation",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "04_project_confirmation_handover",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "05_kickoff_project_planning",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "06_creative_concept_development",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "07_design_development_refinement",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "08_planning_pre_production",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "09_production_execution",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "10_delivery_live_operations",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "11_financial_project_close",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      }
+    ],
+    "teamUserIds": [
+      {
+        "$oid": "6b1fa1c4d976fc853fc82411"
+      }
+    ],
+    "teamIds": [],
+    "qualityChecklist": [],
+    "setupPhases": [
+      {
+        "key": "concept",
+        "durationDays": {
+          "$numberInt": "5"
+        }
+      }
+    ],
+    "teamAssignments": [],
+    "closeoutChecklist": {
+      "clientWalkthroughSigned": false,
+      "punchListCleared": false,
+      "postMortemCompleted": false,
+      "archiveDelivered": false,
+      "archivedAssetsUrl": "",
+      "lessonsLearned": "",
+      "closedById": null,
+      "closedAt": null
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1798387572582"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1798387572582"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b3137742cec4a3c743475ba"
+    },
+    "code": "DEMO-9",
+    "name": "Demo · needs setup",
+    "clientId": {
+      "$oid": "6b311f44f2fc6e83111b6185"
+    },
+    "projectLeadId": {
+      "$oid": "6b1fa1c4d976fc853fc82411"
+    },
+    "products": [
+      "turnkey_experience"
+    ],
+    "stage": "01_lead_inquiry",
+    "bypassedStages": [],
+    "status": "not_started",
+    "health": "on_track",
+    "brief": "",
+    "objectives": "",
+    "audience": "",
+    "location": "UpTown Cairo",
+    "projectType": "",
+    "keyRequirements": "",
+    "scopeIncluded": "",
+    "scopeItems": [],
+    "scopeExcluded": "",
+    "mainContactName": "",
+    "leadSource": "",
+    "paymentTerms": "",
+    "contingencyAmount": {
+      "$numberInt": "0"
+    },
+    "internalEffortHours": {
+      "$numberInt": "0"
+    },
+    "externalCostEstimate": {
+      "$numberInt": "0"
+    },
+    "depositReceived": false,
+    "budgetApproved": false,
+    "confirmationNotes": "",
+    "fxRateToBase": {
+      "$numberInt": "1"
+    },
+    "revisionFeeRevenue": {
+      "$numberInt": "0"
+    },
+    "revisionFeeCost": {
+      "$numberInt": "0"
+    },
+    "revisionFeeDays": {
+      "$numberInt": "0"
+    },
+    "clientFeedback": "",
+    "assetLinks": [],
+    "workstreams": [
+      {
+        "key": "delivery",
+        "name": "Delivery",
+        "lane": "project_delivery",
+        "_id": {
+          "$oid": "6b312591f2fc6e83111b6196"
+        }
+      },
+      {
+        "key": "communication",
+        "name": "Communication",
+        "lane": "communication",
+        "_id": {
+          "$oid": "6b312591f2fc6e83111b6197"
+        }
+      }
+    ],
+    "startDate": null,
+    "deliveryDate": {
+      "$date": {
+        "$numberLong": "1801843572582"
+      }
+    },
+    "kickoffAt": null,
+    "closeDate": null,
+    "isDelivered": false,
+    "currency": "EGP",
+    "quotedValue": {
+      "$numberInt": "100000"
+    },
+    "approvedContractValue": {
+      "$numberInt": "0"
+    },
+    "contractedRevisionRounds": {
+      "$numberInt": "2"
+    },
+    "estimatedTotalCost": {
+      "$numberInt": "0"
+    },
+    "committedTotalCost": {
+      "$numberInt": "0"
+    },
+    "actualTotalCost": {
+      "$numberInt": "0"
+    },
+    "milestones": [
+      {
+        "stage": "01_lead_inquiry",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "02_qualification_discovery",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "03_scope_proposal_quotation",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "04_project_confirmation_handover",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "05_kickoff_project_planning",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "06_creative_concept_development",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "07_design_development_refinement",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "08_planning_pre_production",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "09_production_execution",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "10_delivery_live_operations",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "11_financial_project_close",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      }
+    ],
+    "teamUserIds": [
+      {
+        "$oid": "6b1fa1c4d976fc853fc82411"
+      }
+    ],
+    "teamIds": [],
+    "qualityChecklist": [],
+    "setupPhases": [],
+    "teamAssignments": [],
+    "closeoutChecklist": {
+      "clientWalkthroughSigned": false,
+      "punchListCleared": false,
+      "postMortemCompleted": false,
+      "archiveDelivered": false,
+      "archivedAssetsUrl": "",
+      "lessonsLearned": "",
+      "closedById": null,
+      "closedAt": null
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1798387572582"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1798387572582"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b314597f22da85da3bc9c83"
+    },
+    "code": "MH-2026-006",
+    "name": "Anniversary",
+    "clientId": {
+      "$oid": "6b311f44f2fc6e83111b6185"
+    },
+    "projectLeadId": {
+      "$oid": "6b1fa1c4d976fc853fc8241a"
+    },
+    "products": [
+      "turnkey_experience"
+    ],
+    "stage": "01_lead_inquiry",
+    "bypassedStages": [],
+    "status": "not_started",
+    "health": "on_track",
+    "brief": "test tes test test tes test tes test tes test",
+    "objectives": "",
+    "audience": "",
+    "location": "Uptown Cairo",
+    "projectType": "",
+    "keyRequirements": "",
+    "scopeIncluded": "",
+    "scopeItems": [
+      "Concept & Creative Direction",
+      "Brand Identity Development",
+      "Artwork Development"
+    ],
+    "scopeExcluded": "",
+    "mainContactName": "",
+    "leadSource": "",
+    "paymentTerms": "",
+    "contingencyAmount": {
+      "$numberInt": "0"
+    },
+    "internalEffortHours": {
+      "$numberInt": "0"
+    },
+    "externalCostEstimate": {
+      "$numberInt": "0"
+    },
+    "depositReceived": false,
+    "budgetApproved": false,
+    "confirmationNotes": "",
+    "fxRateToBase": {
+      "$numberInt": "1"
+    },
+    "revisionFeeRevenue": {
+      "$numberInt": "0"
+    },
+    "revisionFeeCost": {
+      "$numberInt": "0"
+    },
+    "revisionFeeDays": {
+      "$numberInt": "0"
+    },
+    "clientFeedback": "",
+    "assetLinks": [],
+    "workstreams": [
+      {
+        "key": "delivery",
+        "name": "Delivery",
+        "lane": "project_delivery",
+        "_id": {
+          "$oid": "6b314597f22da85da3bc9c84"
+        }
+      },
+      {
+        "key": "communication",
+        "name": "Communication",
+        "lane": "communication",
+        "_id": {
+          "$oid": "6b314597f22da85da3bc9c85"
+        }
+      }
+    ],
+    "startDate": null,
+    "deliveryDate": {
+      "$date": {
+        "$numberLong": "1799280000000"
+      }
+    },
+    "kickoffAt": null,
+    "closeDate": null,
+    "isDelivered": false,
+    "currency": "EGP",
+    "quotedValue": {
+      "$numberInt": "100000"
+    },
+    "approvedContractValue": {
+      "$numberInt": "0"
+    },
+    "contractedRevisionRounds": {
+      "$numberInt": "2"
+    },
+    "estimatedTotalCost": {
+      "$numberInt": "0"
+    },
+    "committedTotalCost": {
+      "$numberInt": "0"
+    },
+    "actualTotalCost": {
+      "$numberInt": "0"
+    },
+    "milestones": [
+      {
+        "stage": "01_lead_inquiry",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "02_qualification_discovery",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "03_scope_proposal_quotation",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "04_project_confirmation_handover",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "05_kickoff_project_planning",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "06_creative_concept_development",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "07_design_development_refinement",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "08_planning_pre_production",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "09_production_execution",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "10_delivery_live_operations",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      },
+      {
+        "stage": "11_financial_project_close",
+        "targetDate": null,
+        "completedAt": null,
+        "isGateApproved": false,
+        "approvedById": null,
+        "approvalNotes": ""
+      }
+    ],
+    "teamUserIds": [
+      {
+        "$oid": "6b1fa1c4d976fc853fc82413"
+      }
+    ],
+    "teamIds": [],
+    "qualityChecklist": [],
+    "setupPhases": [],
+    "teamAssignments": [],
+    "closeoutChecklist": {
+      "clientWalkthroughSigned": false,
+      "punchListCleared": false,
+      "postMortemCompleted": false,
+      "archiveDelivered": false,
+      "archivedAssetsUrl": "",
+      "lessonsLearned": "",
+      "closedById": null,
+      "closedAt": null
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1798391191799"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1798391191799"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  }
+]

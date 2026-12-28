@@ -4,6 +4,7 @@ import { connection } from "next/server";
 import { Banner, PageFallback } from "@/components/banner";
 import { createInquiryFormAction } from "@/app/actions/inquiries";
 import { SubmitButton } from "@/components/submit-button";
+import { AutoCorrectInput } from "@/components/autocorrect-input";
 import { readMessage } from "@/lib/format";
 import { CURRENCIES, INQUIRY_PRODUCTS, INQUIRY_PRODUCT_LABELS, INQUIRY_SCOPES, INQUIRY_SOURCES, INQUIRY_SOURCE_LABELS } from "@/lib/domain";
 
@@ -44,11 +45,11 @@ async function NewInquiryForm({
           <div className="form-cols">
             <div className="form-group">
               <label htmlFor="brandName">Brand Name *</label>
-              <input id="brandName" name="brandName" type="text" required maxLength={120} placeholder="e.g. Red Sea Global" className="input" />
+              <AutoCorrectInput id="brandName" name="brandName" required maxLength={120} placeholder="e.g. Red Sea Global" />
             </div>
             <div className="form-group">
               <label htmlFor="projectName">Project Name *</label>
-              <input id="projectName" name="projectName" type="text" required maxLength={160} placeholder="e.g. Summer Pop-Up" className="input" />
+              <AutoCorrectInput id="projectName" name="projectName" required maxLength={160} placeholder="e.g. Summer Pop-Up" />
             </div>
             <div className="form-group">
               <label htmlFor="product">Product *</label>
@@ -64,11 +65,11 @@ async function NewInquiryForm({
           <div className="form-cols">
             <div className="form-group">
               <label htmlFor="clientName">Client Name *</label>
-              <input id="clientName" name="clientName" type="text" required maxLength={120} placeholder="e.g. Fahad Al-Saud" className="input" />
+              <AutoCorrectInput id="clientName" name="clientName" required maxLength={120} placeholder="e.g. Fahad Al-Saud" />
             </div>
             <div className="form-group">
               <label htmlFor="clientContact">Client Contact *</label>
-              <input id="clientContact" name="clientContact" type="text" required maxLength={160} placeholder="Email or WhatsApp number" className="input" />
+              <AutoCorrectInput id="clientContact" name="clientContact" kind="contact" required maxLength={160} placeholder="Email or WhatsApp number" />
             </div>
             <div className="form-group">
               <label htmlFor="source">Inquiry Source *</label>
@@ -100,7 +101,7 @@ async function NewInquiryForm({
             </div>
             <div className="form-group">
               <label htmlFor="location">Location</label>
-              <input id="location" name="location" type="text" maxLength={160} placeholder="e.g. Riyadh" className="input" />
+              <AutoCorrectInput id="location" name="location" maxLength={160} placeholder="e.g. Riyadh" />
             </div>
             <div className="form-group">
               <label htmlFor="currency">Currency</label>

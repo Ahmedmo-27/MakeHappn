@@ -13,7 +13,16 @@ export const getCurrentUser = cache(async (): Promise<SessionUser> => {
   if (!session?.user?.id) redirect("/login");
 
   const testUser = findTestUserById(session.user.id);
-  if (testUser) return sessionFromTestUser(testUser);
+  if (testUser) {
+    const person = sessionFromTestUser(testUser);
+    try {
+      // The studio API knows the stored id of this person, which is what assignments point to.
+      const me = await api<{ id?: string }>("/auth/me");
+      return { ...person, id: me.id || person.id };
+    } catch {
+      return person;
+    }
+  }
 
   try {
     return await api<SessionUser>("/auth/me");

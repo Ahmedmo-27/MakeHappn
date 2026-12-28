@@ -138,7 +138,7 @@ export async function convertLeadToConfirmedProject(leadId: string, actorId: str
   await Project.findByIdAndUpdate(project._id, {
     $set: {
       stage: "04_project_confirmation_handover",
-      status: "planning",
+      status: "in_progress",
     },
   });
 

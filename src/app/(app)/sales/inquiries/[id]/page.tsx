@@ -152,8 +152,8 @@ async function InquiryDetail({
                   <input id="callAt" name="callAt" type="datetime-local" required defaultValue={toDateTimeInput(inquiry.callScheduledAt)} className="input" />
                 </div>
                 <div className="form-group">
-                  <label htmlFor="callNotes">Call notes</label>
-                  <input id="callNotes" name="callNotes" type="text" defaultValue={inquiry.callNotes} placeholder="Agenda or who joins" className="input" />
+                  <label htmlFor="callNotes">Call objective</label>
+                  <input id="callNotes" name="callNotes" type="text" defaultValue={inquiry.callNotes} placeholder="What the call should achieve, and who joins" className="input" />
                 </div>
               </div>
               <div className="form-actions">
@@ -169,7 +169,7 @@ async function InquiryDetail({
               <input type="hidden" name="inquiryId" value={inquiry._id} />
               {leadPicker}
               <div className="form-actions">
-                <SubmitButton variant="success">Approve and notify the project lead</SubmitButton>
+                <SubmitButton variant="success">Approved. Start Planning</SubmitButton>
               </div>
             </form>
 

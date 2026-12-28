@@ -20,8 +20,19 @@ export async function requireUser(req: Request, _res: Response, next: NextFuncti
     if (!token) throw new HttpError(401, "Unauthorized");
     const claims = verifyToken(token, secret());
     if (claims.test) {
+      // Test accounts have fixed ids, so match them to the stored person by email to keep assignments (project lead, submitter) working.
+      let id = claims.sub;
+      if (claims.email) {
+        try {
+          await connectDB();
+          const stored = await User.findOne({ email: claims.email.toLowerCase() }).select("_id");
+          if (stored) id = String(stored._id);
+        } catch {
+          // Fall back to the fixed test id when the database cannot be reached.
+        }
+      }
       (req as AuthedRequest).user = {
-        id: claims.sub,
+        id,
         name: claims.name ?? "Test user",
         email: claims.email ?? "",
         role: (claims.role as SessionUser["role"]) ?? "member",

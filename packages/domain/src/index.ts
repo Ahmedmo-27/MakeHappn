@@ -223,11 +223,9 @@ export const STAGE_LABELS: Record<
 
 export const PROJECT_STATUSES = [
   "not_started",
-  "planning",
   "in_progress",
   "waiting_for_client",
   "at_risk",
-  "on_hold",
   "delivered",
   "closed",
 ] as const;
@@ -235,13 +233,11 @@ export type ProjectStatus = (typeof PROJECT_STATUSES)[number];
 
 export const PROJECT_STATUS_LABELS: Record<ProjectStatus, string> = {
   not_started: "Not started",
-  planning: "Planning",
   in_progress: "In progress",
   waiting_for_client: "Waiting for client",
   at_risk: "At risk",
-  on_hold: "On hold",
   delivered: "Delivered",
-  closed: "Closed",
+  closed: "Completed",
 };
 
 export const STUDIO_PRODUCTS = [
@@ -372,6 +368,22 @@ export const INQUIRY_SCOPES = [
   "Installation & Delivery",
   "Operations",
 ] as const;
+
+/** Capitalises the first letter of each word and lowercases the rest, e.g. "THE MIND SPACE" becomes "The Mind Space". */
+export function toTitleCase(value: string) {
+  return value
+    .trim()
+    .replace(/\s+/g, " ")
+    .split(/([\s&/-])/)
+    .map((part) => (part.length > 0 ? part.charAt(0).toUpperCase() + part.slice(1).toLowerCase() : part))
+    .join("");
+}
+
+/** Contacts are an email or a phone number, so only trim spaces and lowercase emails. */
+export function tidyContact(value: string) {
+  const trimmed = value.trim().replace(/\s+/g, " ");
+  return trimmed.includes("@") ? trimmed.replace(/\s/g, "").toLowerCase() : trimmed;
+}
 
 export const INQUIRY_SOURCES = ["social_media", "referral", "existing_client", "website"] as const;
 export type InquirySource = (typeof INQUIRY_SOURCES)[number];

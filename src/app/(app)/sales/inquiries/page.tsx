@@ -4,7 +4,6 @@ import { connection } from "next/server";
 import { Banner, PageFallback } from "@/components/banner";
 import { DATA_OFFLINE, orEmpty } from "@/lib/db";
 import { formatCurrency, formatDate, formatDateTime, readMessage } from "@/lib/format";
-import { getCurrentUser } from "@/lib/session";
 import { listInquiries, type InquiryRecord } from "@/services/inquiries";
 import {
   INQUIRY_PRODUCT_LABELS,
@@ -38,15 +37,12 @@ async function Inquiries({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   await connection();
-  const [user, params] = await Promise.all([getCurrentUser(), searchParams]);
+  const params = await searchParams;
   const inquiries = await orEmpty(() => listInquiries(), null);
   const list = inquiries ?? [];
   const flash = readMessage(params);
   const now = new Date();
   const attention = list.filter((inquiry) => inquiryNeedsAttention(inquiry, now));
-  const declinedForMe = list.filter(
-    (inquiry) => inquiry.status === "declined" && String(inquiry.submittedById) === user.id,
-  );
 
   return (
     <>
@@ -63,13 +59,6 @@ async function Inquiries({
           + New Inquiry
         </Link>
       </div>
-
-      {declinedForMe.map((inquiry) => (
-        <div key={inquiry._id} className="banner banner-error" role="alert" style={{ marginBottom: "0.75rem" }}>
-          <strong>Project declined:</strong> {inquiry.projectName} ({inquiry.brandName}). {inquiry.declineReason}{" "}
-          <Link href={`/sales/inquiries/${inquiry._id}`}>View response steps →</Link>
-        </div>
-      ))}
 
       {list.length === 0 ? (
         <div className="empty">
@@ -96,8 +85,8 @@ async function Inquiries({
                 return (
                   <tr key={inquiry._id}>
                     <td>
-                      <Link className="row-link" href={`/sales/inquiries/${inquiry._id}`}>{inquiry.projectName}</Link>
-                      <div className="muted" style={{ fontSize: "0.8rem" }}>{inquiry.brandName} · {inquiry.clientName}</div>
+                      <Link className="row-link" href={`/sales/inquiries/${inquiry._id}`}>{inquiry.brandName}</Link>
+                      <div className="muted" style={{ fontSize: "0.8rem" }}>{inquiry.projectName} · {inquiry.clientName}</div>
                     </td>
                     <td>{INQUIRY_PRODUCT_LABELS[inquiry.product]}</td>
                     <td>{inquiry.budget ? formatCurrency(inquiry.budget, inquiry.currency) : "—"}</td>

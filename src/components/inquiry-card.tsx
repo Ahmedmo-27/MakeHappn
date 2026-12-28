@@ -1,51 +1,32 @@
 import Link from "next/link";
-import { formatCurrency, formatDate } from "@/lib/format";
-import { INQUIRY_PRODUCT_LABELS, inquiryNeedsAttention, inquiryStatusLabel } from "@/lib/domain";
+import { formatCurrency, formatDate, formatDateTime } from "@/lib/format";
+import { INQUIRY_PRODUCT_LABELS, inquiryDecisionDue, inquiryNeedsAttention, inquiryStatusLabel } from "@/lib/domain";
 import type { InquiryRecord } from "@/services/inquiries";
 
-const STATUS_BADGE: Record<InquiryRecord["status"], string> = {
-  pending: "badge-review",
-  approved: "badge-good",
-  declined: "badge-danger",
-  converted: "badge-done",
-};
-
-export function InquiryCard({ inquiry }: { inquiry: InquiryRecord }) {
-  const attention = inquiryNeedsAttention(inquiry);
-  const rows: Array<[string, string]> = [
-    ["Product", INQUIRY_PRODUCT_LABELS[inquiry.product]],
-    ["Delivery date", inquiry.deliveryDate ? formatDate(inquiry.deliveryDate) : "—"],
-    ["Budget", inquiry.budget ? formatCurrency(inquiry.budget, inquiry.currency) : "—"],
-    ["Location", inquiry.location || "—"],
-  ];
+/** A new inquiry waiting for a decision, in the same card format as the projects ready to plan. Blue while waiting, red once overdue. */
+export function InquiryCard({ inquiry, index = 0 }: { inquiry: InquiryRecord; index?: number }) {
+  const overdue = inquiryNeedsAttention(inquiry);
+  const tone = overdue ? "var(--danger)" : "var(--status-blue)";
 
   return (
-    <Link
-      href={`/sales/inquiries/${inquiry._id}`}
-      className="card stack"
-      style={{
-        gap: "0.65rem",
-        color: "inherit",
-        borderColor: attention ? "var(--danger)" : undefined,
-      }}
+    <article
+      className="start-item"
+      style={{ "--i": index, "--tone": tone, "--tone-line": tone, "--tone-ink": tone, "--button-ink": "var(--tone-on)" } as React.CSSProperties}
     >
-      <div className="row" style={{ justifyContent: "space-between", alignItems: "flex-start" }}>
-        <div>
-          <strong style={{ fontSize: "1.05rem" }}>{inquiry.brandName}</strong>
-          <div className="muted" style={{ fontSize: "0.9rem" }}>{inquiry.projectName}</div>
-        </div>
-        <span className={`badge ${attention ? "badge-danger" : STATUS_BADGE[inquiry.status]}`}>
-          {inquiryStatusLabel(inquiry)}
-        </span>
+      <div className="start-item-body">
+        <span className="start-item-flag"><i aria-hidden="true" />{inquiryStatusLabel(inquiry)}</span>
+        <h3>{inquiry.projectName}</h3>
+        <p className="muted">{inquiry.brandName} · {INQUIRY_PRODUCT_LABELS[inquiry.product]}</p>
+        <dl className="start-meta">
+          {inquiry.deliveryDate ? <div><dt>Delivery</dt><dd>{formatDate(inquiry.deliveryDate)}</dd></div> : null}
+          {inquiry.budget ? <div><dt>Budget</dt><dd>{formatCurrency(inquiry.budget, inquiry.currency)}</dd></div> : null}
+          {inquiry.location ? <div><dt>Location</dt><dd>{inquiry.location}</dd></div> : null}
+          <div><dt>Decide by</dt><dd>{formatDateTime(inquiryDecisionDue(inquiry.createdAt))}</dd></div>
+        </dl>
       </div>
-      <dl style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: "0.3rem 0.9rem", margin: 0, fontSize: "0.85rem" }}>
-        {rows.map(([label, value]) => (
-          <div key={label} style={{ display: "contents" }}>
-            <dt className="muted">{label}</dt>
-            <dd style={{ margin: 0 }}>{value}</dd>
-          </div>
-        ))}
-      </dl>
-    </Link>
+      <div>
+        <Link href={`/sales/inquiries/${inquiry._id}`} className="btn btn-success">Review inquiry</Link>
+      </div>
+    </article>
   );
 }
